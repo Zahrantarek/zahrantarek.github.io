@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zahrantarek.github.io/sitemap.xml

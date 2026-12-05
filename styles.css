@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-background: oklch(0.155 0.006 250);
+  --color-foreground: oklch(0.965 0.004 250);
+  --color-surface: oklch(0.195 0.007 250);
+  --color-card: oklch(0.19 0.007 250);
+  --color-primary: oklch(0.64 0.135 50);
+  --color-primary-foreground: oklch(0.14 0.006 250);
+  --color-muted-foreground: oklch(0.71 0.01 250);
+  --color-border: oklch(0.29 0.008 250);
+  --color-paper: oklch(0.985 0.002 90);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+}
+
+.engineering-grid {
+  background-image: linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.drawing-frame { background-color: var(--color-paper); color: oklch(0.18 0.006 250); }
+
+[data-edit-active="true"] { outline: 1px dashed oklch(0.64 0.135 50 / 70%); outline-offset: 2px; cursor: text; min-width: 1ch; }
+[data-edit-active="true"]:focus { outline: 2px solid var(--color-primary); background: oklch(0.64 0.135 50 / 12%); }
+[data-edit-changed="true"] { background: oklch(0.64 0.135 50 / 10%); }
