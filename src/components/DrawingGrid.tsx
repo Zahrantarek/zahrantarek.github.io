@@ -16,7 +16,7 @@ function DrawingCard({ it, pos, showProject, onOpen }: CardProps) {
   const frame = Math.min(Math.max(ratio, 0.8), 3.2);
   const wide = ratio > 1.9;
   return (
-    <li className={`flex flex-col border border-border bg-card ${wide ? "sm:col-span-2" : ""}`}>
+    <li className={`group flex flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10 ${wide ? "sm:col-span-2" : ""}`}>
       <button
         type="button"
         onClick={() => onOpen(pos)}
@@ -32,25 +32,25 @@ function DrawingCard({ it, pos, showProject, onOpen }: CardProps) {
             const el = e.currentTarget;
             if (el.naturalWidth && el.naturalHeight) setRatio(el.naturalWidth / el.naturalHeight);
           }}
-          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+          className="h-full w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.025]"
         />
-        <span className="absolute right-2 top-2 inline-flex items-center gap-1 bg-background/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 className="h-3 w-3" />
           {c.gallery.openLightbox}
         </span>
       </button>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="font-mono text-[10px] uppercase tracking-wider text-primary">
           {c.tags[d.tag as keyof typeof c.tags]}
           {showProject && project ? ` · ${project.buildingType}` : ""}
         </p>
-        <h3 className="mt-1.5 text-base font-semibold leading-snug">
+        <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight">
           <Ed k={`drawings.${it.i}.title`} />
         </h3>
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">
           <Ed k={`drawings.${it.i}.description`} />
         </p>
-        <div className="mt-4 flex items-center justify-between border-t border-border pt-3 font-mono text-xs uppercase tracking-wider">
+        <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4 font-mono text-xs font-semibold uppercase tracking-wider">
           <button type="button" onClick={() => onOpen(pos)} className="text-primary hover:underline">{c.gallery.openLightbox}</button>
           <a href={d.file} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
             {c.gallery.openFullSize}
@@ -101,7 +101,7 @@ function Lightbox({ items, start, onClose }: { items: Item[]; start: number; onC
     };
   }, [go, onClose]);
 
-  const btn = "inline-flex h-9 w-9 items-center justify-center border border-border bg-background/90 text-foreground hover:border-primary hover:text-primary";
+  const btn = "inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/90 text-foreground backdrop-blur transition hover:border-primary hover:text-primary";
   return (
     <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[90] flex flex-col bg-black/95">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-background px-4 py-2">

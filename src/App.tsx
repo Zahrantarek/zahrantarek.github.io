@@ -1,6 +1,27 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
-import { ArrowRight, Download, Mail, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Box,
+  Calculator,
+  Check,
+  ClipboardList,
+  Download,
+  Droplets,
+  Flame,
+  GraduationCap,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Phone,
+  Sun,
+  Wind,
+  Wrench,
+  X,
+} from "lucide-react";
 import { Ed, useC } from "./edit";
 import { counts, drawingsOf, fmt } from "./content";
 import { DrawingGrid } from "./components/DrawingGrid";
@@ -18,47 +39,127 @@ function usePageMeta(key: PageKey) {
   }, [title, description]);
 }
 
-const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const eyebrow = "font-mono text-xs uppercase tracking-widest text-primary";
+const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
+const eyebrow = "font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-accent";
+const primaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25";
+const secondaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent";
+
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
 
 function Header() {
   const { c } = useC();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Theme persistence is optional; the toggle still works for this visit.
+    }
+  }, [theme]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className={`${wrap} flex h-16 items-center justify-between`}>
-        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Ed k="site.brandMark" className="flex h-8 w-8 items-center justify-center border border-primary font-mono text-xs font-semibold tracking-wider text-primary" />
+    <header className="glass sticky top-0 z-40 border-b border-border/80">
+      <div className={`${wrap} flex h-[72px] items-center justify-between gap-4`}>
+        <Link to="/" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <Ed
+            k="site.brandMark"
+            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-primary font-mono text-sm font-bold tracking-wider text-primary-foreground shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+          />
           <span className="leading-tight">
-            <Ed k="site.brandName" as="span" className="block text-sm font-semibold tracking-tight" />
-            <Ed k="site.brandRole" as="span" className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground" />
+            <Ed k="site.brandName" as="span" className="block text-[15px] font-bold tracking-tight" />
+            <Ed k="site.brandRole" as="span" className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground" />
           </span>
         </Link>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {c.nav.links.map((l, i) => (
-            <Link key={l.to} to={l.to} activeOptions={{ exact: l.to === "/" }} activeProps={{ className: "text-primary" }} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            <Link
+              key={l.to}
+              to={l.to}
+              activeOptions={{ exact: l.to === "/" }}
+              activeProps={{ className: "bg-surface text-foreground shadow-inner" }}
+              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition hover:bg-surface hover:text-foreground"
+            >
               <Ed k={`nav.links.${i}.label`} />
             </Link>
           ))}
-          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="inline-flex items-center gap-2 border border-primary bg-primary px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-primary-foreground hover:opacity-90">
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            aria-label={c.nav.themeLabel}
+            title={c.nav.themeLabel}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 text-muted-foreground transition hover:border-accent hover:text-accent"
+          >
+            {theme === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+          </button>
+          <a
+            href={c.profile.pdfFile}
+            download={c.profile.pdfDownloadName}
+            className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-foreground shadow-md shadow-primary/20 transition hover:-translate-y-0.5 sm:inline-flex"
+          >
             <Download className="h-3.5 w-3.5" />
             <Ed k="nav.pdfButton" />
           </a>
-        </nav>
-        <button type="button" className="inline-flex items-center justify-center border border-border p-2 md:hidden" aria-label={open ? c.nav.closeMenuLabel : c.nav.openMenuLabel} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 lg:hidden"
+            aria-label={open ? c.nav.closeMenuLabel : c.nav.openMenuLabel}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
       {open && (
-        <nav className="border-t border-border bg-surface px-4 py-4 md:hidden" aria-label="Mobile">
-          <div className="flex flex-col gap-3">
+        <nav className="border-t border-border bg-background/95 px-4 py-4 backdrop-blur lg:hidden" aria-label="Mobile">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {c.nav.links.map((l, i) => (
-              <Link key={l.to} to={l.to} activeOptions={{ exact: l.to === "/" }} activeProps={{ className: "text-primary" }} className="py-1 text-sm font-medium text-muted-foreground" onClick={() => setOpen(false)}>
+              <Link
+                key={l.to}
+                to={l.to}
+                activeOptions={{ exact: l.to === "/" }}
+                activeProps={{ className: "bg-surface text-foreground" }}
+                className="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground"
+                onClick={() => setOpen(false)}
+              >
                 <Ed k={`nav.links.${i}.label`} />
               </Link>
             ))}
-            <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="mt-2 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-primary-foreground">
-              <Download className="h-3.5 w-3.5" />
+            <a
+              href={c.profile.pdfFile}
+              download={c.profile.pdfDownloadName}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-primary-foreground"
+            >
+              <Download className="h-4 w-4" />
               <Ed k="nav.pdfButtonMobile" />
             </a>
           </div>
@@ -71,17 +172,24 @@ function Header() {
 function Footer() {
   const { c } = useC();
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className={`${wrap} flex flex-col gap-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between`}>
+    <footer className="relative overflow-hidden border-t border-border bg-surface/70">
+      <div className="engineering-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div className={`${wrap} relative grid gap-10 py-12 md:grid-cols-[1.4fr_1fr] md:items-end`}>
         <div>
-          <Ed k="footer.line1" as="p" className="font-medium text-foreground" />
-          <Ed k="footer.line2" as="p" className="font-mono text-xs" />
-          <Ed k="footer.note" as="p" className="mt-2 text-xs" />
+          <Ed k="footer.line1" as="p" className="block text-2xl font-bold tracking-tight" />
+          <Ed k="footer.line2" as="p" className="mt-2 block font-mono text-xs uppercase tracking-wider text-muted-foreground" />
+          <Ed k="footer.note" as="p" className="mt-4 block max-w-xl text-sm leading-relaxed text-muted-foreground" />
         </div>
-        <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
-          <a href={c.profile.emailHref} className="hover:text-foreground"><Ed k="footer.emailLabel" /></a>
-          <a href={c.profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground"><Ed k="footer.linkedinLabel" /></a>
-          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="hover:text-foreground"><Ed k="footer.pdfLabel" /></a>
+        <div className="flex flex-wrap gap-3 md:justify-end">
+          <a href={c.profile.emailHref} className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <Ed k="footer.emailLabel" />
+          </a>
+          <a href={c.profile.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <Ed k="footer.linkedinLabel" />
+          </a>
+          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <Ed k="footer.pdfLabel" />
+          </a>
         </div>
       </div>
     </footer>
@@ -92,7 +200,9 @@ function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
-      <main className="flex-1"><Outlet /></main>
+      <main className="flex-1">
+        <Outlet />
+      </main>
       <Footer />
     </div>
   );
@@ -101,10 +211,13 @@ function Layout() {
 function NotFound() {
   usePageMeta("notFound");
   return (
-    <div className={`${wrap} py-24 text-center`}>
-      <Ed k="notFound.heading" as="h1" className="text-4xl font-bold" />
-      <Ed k="notFound.text" as="p" className="mt-3 text-muted-foreground" />
-      <Link to="/" className="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-primary hover:underline"><Ed k="notFound.link" /></Link>
+    <div className={`${wrap} engineering-grid py-28 text-center`}>
+      <Ed k="notFound.heading" as="h1" className="block text-5xl font-bold tracking-tight" />
+      <Ed k="notFound.text" as="p" className="mt-4 block text-muted-foreground" />
+      <Link to="/" className={`${primaryButton} mt-8`}>
+        <Ed k="notFound.link" />
+        <ArrowRight className="h-4 w-4" />
+      </Link>
     </div>
   );
 }
@@ -115,17 +228,37 @@ function ProjectCard({ index }: { index: number }) {
   const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings.find((d) => d.project === p.slug)!;
   const n = drawingsOf(c, p.slug).length;
   return (
-    <article className="flex flex-col border border-border bg-card">
-      <Link to="/projects/$slug" params={{ slug: p.slug }} className="drawing-frame block aspect-[16/10] border-b border-border">
-        <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-3" />
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
+      <Link to="/projects/$slug" params={{ slug: p.slug }} className="drawing-frame relative block aspect-[16/10] overflow-hidden border-b border-border">
+        <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-[1.035]" />
+        <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
+          {String(index + 1).padStart(2, "0")} · {p.category}
+        </span>
+        <span className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <ArrowUpRight className="h-5 w-5" />
+        </span>
       </Link>
-      <div className="flex flex-1 flex-col p-6">
-        <p className={`${eyebrow} tracking-wider`}>{p.category} · {p.buildingType}</p>
-        <h3 className="mt-2 text-xl font-semibold"><Ed k={`projects.${index}.title`} /></h3>
-        <Ed k={`projects.${index}.summary`} as="p" className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground" />
-        <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="text-2xl font-bold leading-tight tracking-tight">
+          <Ed k={`projects.${index}.title`} />
+        </h3>
+        <p className="mt-2 text-sm font-medium text-muted-foreground">
+          <Ed k={`projects.${index}.buildingType`} />
+        </p>
+        <div className="mt-6 flex-1">
+          <Ed k="projectPage.scopeOfWorkLabel" as="h4" className="block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent" />
+          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+            {p.scopeItems.map((_, itemIndex) => (
+              <li key={itemIndex} className="flex gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Ed k={`projects.${index}.scopeItems.${itemIndex}`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
           <span className="font-mono text-xs text-muted-foreground">{fmt(c.projectsPage.drawingCount, { count: n })}</span>
-          <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-primary hover:underline">
+          <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-2.5">
             <Ed k="projectsPage.projectLink" />
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -139,79 +272,209 @@ function Home() {
   usePageMeta("home");
   const { c } = useC();
   const n = counts(c);
+  const workflowIcons = [Wrench, ClipboardList, Layers];
+
   return (
     <div>
-      <section className="engineering-grid border-b border-border">
-        <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12 lg:items-center lg:py-20`}>
+      <section className="engineering-grid relative overflow-hidden border-b border-border">
+        <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
+        <div className={`${wrap} relative grid items-center gap-14 py-16 lg:grid-cols-12 lg:py-24`}>
           <div className="lg:col-span-6">
-            <p className={`${eyebrow} tracking-[0.2em]`}><Ed k="home.eyebrow" /> · <Ed k="profile.location" /></p>
-            <Ed k="profile.name" as="h1" className="mt-4 block text-5xl font-bold tracking-tight sm:text-6xl" />
-            <p className="mt-3 font-mono text-sm uppercase tracking-wider text-muted-foreground"><Ed k="profile.title" /> · <Ed k="profile.subtitle" /></p>
-            <Ed k="profile.intro" as="p" className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground" />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/projects" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"><Ed k="home.primaryButton" /><ArrowRight className="h-4 w-4" /></Link>
-              <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="inline-flex items-center gap-2 border border-border bg-surface px-5 py-3 text-sm font-medium hover:border-primary hover:text-primary"><Download className="h-4 w-4" /><Ed k="home.pdfButton" /></a>
-              <Link to="/contact" className="inline-flex items-center gap-2 border border-border px-5 py-3 text-sm font-medium text-muted-foreground hover:border-foreground hover:text-foreground"><Mail className="h-4 w-4" /><Ed k="home.contactButton" /></Link>
-            </div>
+            <Reveal>
+              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
+                <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_0_5px_color-mix(in_oklch,var(--color-primary)_18%,transparent)]" />
+                <Ed k="home.eyebrow" /> · <Ed k="profile.location" />
+              </p>
+              <Ed k="profile.name" as="h1" className="mt-7 block text-6xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-7xl xl:text-8xl" />
+              <p className="gradient-text mt-5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <Ed k="profile.title" />
+              </p>
+              <Ed k="profile.subtitle" as="p" className="mt-3 block font-mono text-xs font-medium uppercase leading-relaxed tracking-[0.18em] text-muted-foreground" />
+              <Ed k="profile.intro" as="p" className="mt-7 block max-w-xl text-base leading-8 text-muted-foreground sm:text-lg" />
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link to="/projects" className={primaryButton}>
+                  <Ed k="home.primaryButton" />
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className={secondaryButton}>
+                  <Download className="h-4 w-4" />
+                  <Ed k="home.pdfButton" />
+                </a>
+                <Link to="/contact" className={secondaryButton}>
+                  <Mail className="h-4 w-4" />
+                  <Ed k="home.contactButton" />
+                </Link>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {c.home.marquee.slice(0, 5).map((item, i) => (
+                  <span key={item} className="rounded-full border border-border bg-background/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <Ed k={`home.marquee.${i}`} />
+                  </span>
+                ))}
+              </div>
+            </Reveal>
           </div>
-          <div className="lg:col-span-6">
-            <div className="drawing-frame border border-border p-3">
-              <img src={c.home.heroImage} alt={c.home.heroAlt} className="block h-auto w-full object-contain" />
-            </div>
-            <Ed k="home.heroCaption" as="p" className="mt-2 block font-mono text-xs text-muted-foreground" />
+
+          <div className="relative lg:col-span-6">
+            <Reveal delay={120}>
+              <div className="relative rounded-[2rem] border border-border bg-card/80 p-3 shadow-2xl shadow-black/20 backdrop-blur">
+                <div className="flex items-center justify-between px-3 pb-3 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <Ed k="site.brandRole" />
+                  <span className="flex gap-1.5" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-primary" />
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="h-2 w-2 rounded-full bg-border" />
+                  </span>
+                </div>
+                <div className="drawing-frame overflow-hidden rounded-[1.45rem]">
+                  <img src={c.home.heroImage} alt={c.home.heroAlt} className="block h-auto w-full object-contain" />
+                </div>
+                <div className="glass float-slow absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl border border-border px-5 py-4 shadow-xl">
+                  <Ed k="home.experienceValue" as="span" className="block text-4xl font-bold leading-none text-primary" />
+                  <Ed k="home.experienceLabel" as="span" className="block max-w-[110px] text-xs font-semibold leading-snug" />
+                </div>
+              </div>
+              <Ed k="home.heroCaption" as="p" className="mt-10 block max-w-xl font-mono text-xs leading-relaxed text-muted-foreground" />
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-surface">
-        <div className={`${wrap} grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0`}>
+      <section className="border-b border-border bg-surface/60">
+        <div className={`${wrap} grid grid-cols-2 lg:grid-cols-4`}>
+          <div className="border-r border-border p-6 sm:p-8">
+            <p className="font-mono text-4xl font-bold text-primary sm:text-5xl">
+              <Ed k="home.experienceValue" />
+            </p>
+            <Ed k="home.experienceLabel" as="p" className="mt-2 block text-sm text-muted-foreground" />
+          </div>
           {c.home.metrics.map((m, i) => (
-            <div key={m.kind} className="p-6 sm:p-8">
-              <p className="font-mono text-3xl font-semibold text-primary sm:text-4xl">{n[m.kind]}</p>
-              <Ed k={`home.metrics.${i}.label`} as="p" className="mt-2 block text-xs leading-relaxed text-muted-foreground sm:text-sm" />
+            <div key={m.kind} className="border-border p-6 odd:border-r sm:p-8 lg:border-r lg:last:border-r-0">
+              <p className="font-mono text-4xl font-bold text-foreground sm:text-5xl">{n[m.kind]}</p>
+              <Ed k={`home.metrics.${i}.label`} as="p" className="mt-2 block text-sm text-muted-foreground" />
             </div>
           ))}
         </div>
       </section>
 
-      <section className={`${wrap} py-16`}>
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
-          <div>
-            <Ed k="home.featuredEyebrow" as="p" className={eyebrow} />
-            <Ed k="home.featuredHeading" as="h2" className="mt-2 block text-3xl font-bold tracking-tight" />
-          </div>
-          <Link to="/projects" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary hover:underline">
-            <Ed k="home.viewAllLink" vars={{ projects: n.projects }} /><ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+      <div className="overflow-hidden border-b border-border bg-background py-4" aria-label={c.home.marquee.join(", ")}>
+        <div className="marquee-track flex w-max items-center gap-8 pr-8">
+          {[...c.home.marquee, ...c.home.marquee].map((item, i) => (
+            <span key={`${item}-${i}`} className="flex items-center gap-8 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground" aria-hidden={i >= c.home.marquee.length}>
+              {item}
+              <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
+            </span>
+          ))}
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {c.projects.slice(0, 4).map((p, i) => <ProjectCard key={p.slug} index={i} />)}
+      </div>
+
+      <section className={`${wrap} py-20 lg:py-24`}>
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 sm:flex-row sm:items-end">
+            <div>
+              <Ed k="home.featuredEyebrow" as="p" className={eyebrow} />
+              <Ed k="home.featuredHeading" as="h2" className="mt-3 block max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl" />
+            </div>
+            <Link to="/projects" className="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-3">
+              <Ed k="home.viewAllLink" vars={{ projects: n.projects }} />
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {c.projects.slice(0, 4).map((p, i) => (
+            <Reveal key={p.slug} delay={i * 70} className="h-full">
+              <ProjectCard index={i} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface">
-        <div className={`${wrap} grid gap-8 py-14 lg:grid-cols-2`}>
-          <div>
+      <section className="border-y border-border bg-surface/60">
+        <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-[0.9fr_1.4fr] lg:py-24`}>
+          <Reveal>
             <Ed k="home.capabilitiesEyebrow" as="p" className={eyebrow} />
-            <Ed k="home.capabilitiesHeading" as="h2" className="mt-2 block text-2xl font-bold" />
-            <Ed k="home.capabilitiesText" as="p" className="mt-3 text-sm leading-relaxed text-muted-foreground" />
-            <Link to="/skills" className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary hover:underline"><Ed k="home.skillsLink" /><ArrowRight className="h-3.5 w-3.5" /></Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <Ed k="home.bimColumnHeading" as="h3" className="font-mono text-xs uppercase tracking-wider" />
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {c.skillsPage.bim.slice(0, 4).map((_, i) => <li key={i} className="border-l-2 border-primary pl-3"><Ed k={`skillsPage.bim.${i}`} /></li>)}
-              </ul>
-            </div>
-            <div>
-              <Ed k="home.designColumnHeading" as="h3" className="font-mono text-xs uppercase tracking-wider" />
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {c.skillsPage.design.slice(0, 4).map((_, i) => <li key={i} className="border-l-2 border-border pl-3"><Ed k={`skillsPage.design.${i}`} /></li>)}
-              </ul>
-            </div>
+            <Ed k="home.capabilitiesHeading" as="h2" className="mt-3 block text-4xl font-bold leading-tight tracking-tight" />
+            <Ed k="home.capabilitiesText" as="p" className="mt-5 block leading-8 text-muted-foreground" />
+            <Link to="/skills" className="mt-7 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-3">
+              <Ed k="home.skillsLink" />
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {[
+              { heading: "home.bimColumnHeading", items: c.skillsPage.bim, path: "skillsPage.bim", icon: Box },
+              { heading: "home.designColumnHeading", items: c.skillsPage.design, path: "skillsPage.design", icon: Calculator },
+            ].map((group) => (
+              <Reveal key={group.path} className="h-full">
+                <div className="h-full rounded-[1.75rem] border border-border bg-card p-6 shadow-sm sm:p-7">
+                  <group.icon className="h-7 w-7 text-accent" />
+                  <Ed k={group.heading} as="h3" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.18em]" />
+                  <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-muted-foreground">
+                    {group.items.slice(0, 4).map((_, i) => (
+                      <li key={i} className="flex gap-3">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <Ed k={`${group.path}.${i}`} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
+      </section>
+
+      <section className={`${wrap} py-20 lg:py-24`}>
+        <Reveal>
+          <div className="max-w-3xl">
+            <Ed k="home.workflowEyebrow" as="p" className={eyebrow} />
+            <Ed k="home.workflowHeading" as="h2" className="mt-3 block text-4xl font-bold leading-tight tracking-tight sm:text-5xl" />
+            <Ed k="home.workflowText" as="p" className="mt-5 block leading-8 text-muted-foreground" />
+          </div>
+        </Reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {c.about.focusAreas.map((_, i) => {
+            const Icon = workflowIcons[i] ?? Layers;
+            return (
+              <Reveal key={i} delay={i * 80} className="h-full">
+                <div className="group h-full rounded-[1.75rem] border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/10">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-accent transition group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="font-mono text-sm font-bold text-muted-foreground">0{i + 1}</span>
+                  </div>
+                  <Ed k={`about.focusAreas.${i}.title`} as="h3" className="mt-7 block text-2xl font-bold tracking-tight" />
+                  <Ed k={`about.focusAreas.${i}.description`} as="p" className="mt-3 block text-sm leading-7 text-muted-foreground" />
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className={`${wrap} pb-20 lg:pb-24`}>
+        <Reveal>
+          <div className="engineering-grid relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-12 text-center shadow-xl sm:px-12 lg:py-16">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative mx-auto max-w-3xl">
+              <Ed k="contactPage.ctaHeading" as="h2" className="block text-4xl font-bold leading-tight tracking-tight sm:text-5xl" />
+              <Ed k="contactPage.ctaText" as="p" className="mt-4 block text-muted-foreground" />
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link to="/contact" className={primaryButton}>
+                  <Ed k="home.contactButton" />
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className={secondaryButton}>
+                  <Download className="h-4 w-4" />
+                  <Ed k="home.pdfButton" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -219,43 +482,72 @@ function Home() {
 
 function PageHead({ k, children }: { k: string; children?: ReactNode }) {
   return (
-    <div className="border-b border-border pb-6">
-      <Ed k={`${k}.eyebrow`} as="p" className={eyebrow} />
-      <Ed k={`${k}.heading`} as="h1" className="mt-2 block text-4xl font-bold tracking-tight" />
-      {children}
-    </div>
+    <Reveal>
+      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/70 px-6 py-10 sm:px-10 lg:py-14">
+        <div className="engineering-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
+        <div className="relative">
+          <Ed k={`${k}.eyebrow`} as="p" className={eyebrow} />
+          <Ed k={`${k}.heading`} as="h1" className="mt-4 block max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl" />
+          {children}
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
 function About() {
   usePageMeta("about");
   const { c } = useC();
+  const icons = [Wrench, ClipboardList, Layers];
   return (
-    <div className={`${wrap} py-14`}>
+    <div className={`${wrap} py-10 lg:py-14`}>
       <PageHead k="about" />
-      <div className="mt-8 grid gap-10 lg:grid-cols-3">
-        <div className="space-y-4 text-base leading-relaxed text-muted-foreground lg:col-span-2">
-          {c.about.paragraphs.map((_, i) => <Ed key={i} k={`about.paragraphs.${i}`} as="p" />)}
-        </div>
-        <div className="border border-border bg-card p-6">
-          <Ed k="about.educationHeading" as="h2" className="font-mono text-xs uppercase tracking-wider text-primary" />
-          <Ed k="profile.education" as="p" className="mt-3 text-sm" />
-          <Ed k="profile.location" as="p" className="mt-2 font-mono text-xs text-muted-foreground" />
-        </div>
-      </div>
-      <Ed k="about.focusHeading" as="h2" className="mt-14 block text-2xl font-bold" />
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {c.about.focusAreas.map((_, i) => (
-          <div key={i} className="border border-border bg-card p-6">
-            <Ed k={`about.focusAreas.${i}.title`} as="h3" className="block text-lg font-semibold" />
-            <Ed k={`about.focusAreas.${i}.description`} as="p" className="mt-2 text-sm leading-relaxed text-muted-foreground" />
+      <div className="mt-10 grid gap-8 lg:grid-cols-3">
+        <Reveal className="lg:col-span-2">
+          <div className="space-y-6 text-lg leading-9 text-muted-foreground">
+            {c.about.paragraphs.map((_, i) => (
+              <Ed key={i} k={`about.paragraphs.${i}`} as="p" className="block" />
+            ))}
           </div>
-        ))}
+        </Reveal>
+        <Reveal delay={100}>
+          <aside className="rounded-[1.75rem] border border-border bg-card p-7 shadow-sm">
+            <GraduationCap className="h-8 w-8 text-accent" />
+            <Ed k="about.educationHeading" as="h2" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary" />
+            <Ed k="profile.education" as="p" className="mt-3 block leading-7" />
+            <div className="mt-6 flex items-center gap-2 border-t border-border pt-5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <MapPin className="h-4 w-4 text-accent" />
+              <Ed k="profile.location" />
+            </div>
+            <Ed k="profile.title" as="p" className="mt-3 block text-sm font-semibold" />
+            <Ed k="profile.subtitle" as="p" className="mt-1 block text-sm leading-relaxed text-muted-foreground" />
+          </aside>
+        </Reveal>
       </div>
-      <div className="mt-14 border border-border bg-surface p-6">
-        <Ed k="about.noteHeading" as="h2" className="font-mono text-xs uppercase tracking-wider text-primary" />
-        <Ed k="about.noteText" as="p" className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground" />
+
+      <Ed k="about.focusHeading" as="h2" className="mt-16 block text-3xl font-bold tracking-tight sm:text-4xl" />
+      <div className="mt-7 grid gap-5 md:grid-cols-3">
+        {c.about.focusAreas.map((_, i) => {
+          const Icon = icons[i] ?? Layers;
+          return (
+            <Reveal key={i} delay={i * 80} className="h-full">
+              <div className="h-full rounded-[1.75rem] border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
+                <Icon className="h-7 w-7 text-primary" />
+                <Ed k={`about.focusAreas.${i}.title`} as="h3" className="mt-6 block text-xl font-bold" />
+                <Ed k={`about.focusAreas.${i}.description`} as="p" className="mt-3 block text-sm leading-7 text-muted-foreground" />
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
+
+      <Reveal>
+        <div className="mt-10 rounded-[1.75rem] border border-primary/40 bg-primary/10 p-7 sm:p-8">
+          <Ed k="about.noteHeading" as="h2" className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary" />
+          <Ed k="about.noteText" as="p" className="mt-3 block max-w-4xl leading-8 text-muted-foreground" />
+        </div>
+      </Reveal>
     </div>
   );
 }
@@ -263,11 +555,37 @@ function About() {
 function Projects() {
   usePageMeta("projects");
   const { c } = useC();
+  const [category, setCategory] = useState("All");
+  const categories = ["All", ...Array.from(new Set(c.projects.map((p) => p.category)))];
+  const visible = c.projects.map((p, i) => ({ p, i })).filter(({ p }) => category === "All" || p.category === category);
   return (
-    <div className={`${wrap} py-14`}>
-      <PageHead k="projectsPage"><Ed k="projectsPage.intro" as="p" className="mt-3 block max-w-2xl text-muted-foreground" /></PageHead>
+    <div className={`${wrap} py-10 lg:py-14`}>
+      <PageHead k="projectsPage">
+        <Ed k="projectsPage.intro" as="p" className="mt-5 block max-w-2xl leading-8 text-muted-foreground" />
+      </PageHead>
+      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Project filters">
+        {categories.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setCategory(item)}
+            aria-pressed={category === item}
+            className={`rounded-full border px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition ${
+              category === item
+                ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                : "border-border bg-card text-muted-foreground hover:border-accent hover:text-accent"
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {c.projects.map((p, i) => <ProjectCard key={p.slug} index={i} />)}
+        {visible.map(({ p, i }) => (
+          <Reveal key={p.slug} className="h-full">
+            <ProjectCard index={i} />
+          </Reveal>
+        ))}
       </div>
     </div>
   );
@@ -280,37 +598,53 @@ function ProjectDetail() {
   const p = c.projects[index];
   useEffect(() => {
     if (!p) return;
-    const t = `${p.title} | ${c.profile.name}`;
-    document.title = t;
+    document.title = `${p.title} | ${c.profile.name}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", p.summary);
   }, [p, c.profile.name]);
+
   if (!p) {
     return (
-      <div className={`${wrap} py-24 text-center`}>
-        <Ed k="projectPage.notFoundHeading" as="h1" className="text-3xl font-bold" />
-        <Ed k="projectPage.notFoundText" as="p" className="mt-3 text-muted-foreground" />
-        <Link to="/projects" className="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-primary hover:underline"><Ed k="projectPage.notFoundLink" /></Link>
+      <div className={`${wrap} py-28 text-center`}>
+        <Ed k="projectPage.notFoundHeading" as="h1" className="block text-4xl font-bold" />
+        <Ed k="projectPage.notFoundText" as="p" className="mt-3 block text-muted-foreground" />
+        <Link to="/projects" className={`${primaryButton} mt-8`}>
+          <Ed k="projectPage.notFoundLink" />
+        </Link>
       </div>
     );
   }
+
   const items = drawingsOf(c, slug);
+  const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings[items[0]?.i];
   return (
-    <div className={`${wrap} py-14`}>
-      <Link to="/projects" className="font-mono text-xs uppercase tracking-wider text-primary hover:underline">← <Ed k="projectPage.backLink" /></Link>
-      <p className={`${eyebrow} mt-6 tracking-wider`}>{p.category} · {p.buildingType}</p>
-      <Ed k={`projects.${index}.title`} as="h1" className="mt-2 block max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl" />
-      <Ed k={`projects.${index}.summary`} as="p" className="mt-4 block max-w-3xl text-base leading-relaxed text-muted-foreground" />
-      <dl className="mt-8 grid gap-6 border-y border-border py-6 sm:grid-cols-2">
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-primary"><Ed k={p.verified ? "projectPage.scopeLabel" : "projectPage.scopeLabelUnverified"} /></dt>
-          <dd className="mt-2 text-sm leading-relaxed text-muted-foreground"><Ed k={`projects.${index}.scope`} /></dd>
-        </div>
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-primary"><Ed k="projectPage.systemsLabel" /></dt>
-          <dd className="mt-2 text-sm leading-relaxed text-muted-foreground"><Ed k={`projects.${index}.systems`} /></dd>
-        </div>
-      </dl>
-      <Ed k="projectPage.drawingsHeading" as="h2" className="mb-6 mt-10 block text-2xl font-bold" />
+    <div className={`${wrap} py-10 lg:py-14`}>
+      <Link to="/projects" className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-3">
+        ← <Ed k="projectPage.backLink" />
+      </Link>
+      <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
+        <Reveal>
+          <Ed k={`projects.${index}.title`} as="h1" className="block text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl" />
+          <Ed k={`projects.${index}.buildingType`} as="p" className="mt-4 block text-lg font-medium text-muted-foreground" />
+          <Ed k="projectPage.scopeOfWorkLabel" as="h2" className="mt-9 block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
+          <ul className="mt-4 space-y-3 leading-7 text-muted-foreground">
+            {p.scopeItems.map((_, itemIndex) => (
+              <li key={itemIndex} className="flex gap-3">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                <Ed k={`projects.${index}.scopeItems.${itemIndex}`} />
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        {cover && (
+          <Reveal delay={100}>
+            <div className="drawing-frame overflow-hidden rounded-[1.75rem] border border-border shadow-xl">
+              <img src={cover.file} alt={cover.alt} className="block aspect-[16/10] w-full object-contain p-4" />
+            </div>
+          </Reveal>
+        )}
+      </div>
+
+      <Ed k="projectPage.drawingsHeading" as="h2" className="mb-7 mt-14 block text-3xl font-bold tracking-tight sm:text-4xl" />
       <DrawingGrid items={items} />
     </div>
   );
@@ -323,18 +657,33 @@ function Gallery() {
   const tags = Array.from(new Set(c.drawings.map((d) => d.tag)));
   const items = c.drawings.map((d, i) => ({ d, i })).filter((x) => tag === "all" || x.d.tag === tag);
   const countFor = (t: string) => (t === "all" ? c.drawings.length : c.drawings.filter((d) => d.tag === t).length);
-  const chip = (active: boolean) => `border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`;
+  const chip = (active: boolean) =>
+    `rounded-full border px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition ${
+      active
+        ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20"
+        : "border-border bg-card text-muted-foreground hover:border-accent hover:text-accent"
+    }`;
   return (
-    <div className={`${wrap} py-14`}>
-      <PageHead k="gallery"><Ed k="gallery.intro" as="p" className="mt-3 block max-w-2xl text-muted-foreground" /></PageHead>
-      <div className="mt-6 flex flex-wrap gap-2" role="group">
-        <button type="button" className={chip(tag === "all")} onClick={() => setTag("all")}>{c.gallery.filterAll} ({countFor("all")})</button>
+    <div className={`${wrap} py-10 lg:py-14`}>
+      <PageHead k="gallery">
+        <Ed k="gallery.intro" as="p" className="mt-5 block max-w-2xl leading-8 text-muted-foreground" />
+      </PageHead>
+      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Drawing filters">
+        <button type="button" className={chip(tag === "all")} onClick={() => setTag("all")} aria-pressed={tag === "all"}>
+          {c.gallery.filterAll} ({countFor("all")})
+        </button>
         {tags.map((t) => (
-          <button key={t} type="button" className={chip(tag === t)} onClick={() => setTag(t)}>{c.tags[t as keyof typeof c.tags]} ({countFor(t)})</button>
+          <button key={t} type="button" className={chip(tag === t)} onClick={() => setTag(t)} aria-pressed={tag === t}>
+            {c.tags[t as keyof typeof c.tags]} ({countFor(t)})
+          </button>
         ))}
       </div>
-      <p className="mt-4 font-mono text-xs text-muted-foreground">{fmt(c.gallery.countLabel, { shown: items.length, total: c.drawings.length })}</p>
-      <div className="mt-6"><DrawingGrid items={items} showProject /></div>
+      <p className="mt-5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        {fmt(c.gallery.countLabel, { shown: items.length, total: c.drawings.length })}
+      </p>
+      <div className="mt-7">
+        <DrawingGrid items={items} showProject />
+      </div>
     </div>
   );
 }
@@ -342,17 +691,45 @@ function Gallery() {
 function Skills() {
   usePageMeta("skills");
   const { c } = useC();
+  const disciplineIcons = [Wind, Droplets, Flame, Calculator];
   return (
-    <div className={`${wrap} py-14`}>
-      <PageHead k="skillsPage" />
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
-        {(["bim", "design"] as const).map((group) => (
-          <div key={group} className="border border-border bg-card p-6">
-            <Ed k={`skillsPage.${group}Heading`} as="h2" className="font-mono text-xs uppercase tracking-wider text-primary" />
-            <ul className="mt-4 space-y-3 text-sm">
-              {c.skillsPage[group].map((_, i) => <li key={i} className="border-l-2 border-primary pl-3"><Ed k={`skillsPage.${group}.${i}`} /></li>)}
-            </ul>
-          </div>
+    <div className={`${wrap} py-10 lg:py-14`}>
+      <PageHead k="skillsPage">
+        <Ed k="skillsPage.intro" as="p" className="mt-5 block max-w-2xl leading-8 text-muted-foreground" />
+      </PageHead>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {Object.values(c.tags).map((tag, i) => {
+          const Icon = disciplineIcons[i] ?? Layers;
+          return (
+            <Reveal key={tag} delay={i * 60} className="h-full">
+              <div className="flex h-full items-center gap-4 rounded-3xl border border-border bg-card p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-accent">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="font-semibold">{tag}</span>
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {(["bim", "design"] as const).map((group, groupIndex) => (
+          <Reveal key={group} delay={groupIndex * 90} className="h-full">
+            <section className="h-full rounded-[1.75rem] border border-border bg-card p-7 shadow-sm sm:p-8">
+              {group === "bim" ? <Box className="h-8 w-8 text-accent" /> : <Calculator className="h-8 w-8 text-primary" />}
+              <Ed k={`skillsPage.${group}Heading`} as="h2" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.2em]" />
+              <ul className="mt-6 space-y-4 leading-7 text-muted-foreground">
+                {c.skillsPage[group].map((_, i) => (
+                  <li key={i} className="flex gap-3 border-b border-border/70 pb-4 last:border-b-0 last:pb-0">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <Ed k={`skillsPage.${group}.${i}`} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -362,18 +739,63 @@ function Skills() {
 function Contact() {
   usePageMeta("contact");
   const { c } = useC();
-  const row = "flex flex-col gap-1 border-b border-border py-4 sm:flex-row sm:items-center sm:justify-between";
-  const label = "font-mono text-xs uppercase tracking-wider text-muted-foreground";
+  const cards = [
+    { label: "contactPage.emailLabel", icon: Mail, href: c.profile.emailHref, value: <Ed k="profile.email" /> },
+    { label: "contactPage.phoneLabel", icon: Phone, href: c.profile.phoneHref, value: <Ed k="profile.phone" /> },
+    {
+      label: "contactPage.linkedinLabel",
+      icon: ArrowUpRight,
+      href: c.profile.linkedin,
+      value: <span>linkedin.com/in/zahrantarek</span>,
+      external: true,
+    },
+    { label: "contactPage.locationLabel", icon: MapPin, value: <Ed k="profile.location" /> },
+  ];
   return (
-    <div className={`${wrap} py-14`}>
-      <PageHead k="contactPage"><Ed k="contactPage.intro" as="p" className="mt-3 block max-w-2xl text-muted-foreground" /></PageHead>
-      <div className="mt-8 max-w-2xl border-t border-border">
-        <div className={row}><Ed k="contactPage.emailLabel" className={label} /><a href={c.profile.emailHref} className="text-primary hover:underline"><Ed k="profile.email" /></a></div>
-        <div className={row}><Ed k="contactPage.phoneLabel" className={label} /><a href={c.profile.phoneHref} className="text-primary hover:underline"><Ed k="profile.phone" /></a></div>
-        <div className={row}><Ed k="contactPage.linkedinLabel" className={label} /><a href={c.profile.linkedin} target="_blank" rel="noreferrer" className="text-primary hover:underline">linkedin.com/in/zahrantarek</a></div>
-        <div className={row}><Ed k="contactPage.locationLabel" className={label} /><Ed k="profile.location" /></div>
+    <div className={`${wrap} py-10 lg:py-14`}>
+      <PageHead k="contactPage">
+        <Ed k="contactPage.intro" as="p" className="mt-5 block max-w-2xl leading-8 text-muted-foreground" />
+      </PageHead>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        {cards.map((card, i) => {
+          const inner = (
+            <>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-accent transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <card.icon className="h-5 w-5" />
+              </span>
+              <span>
+                <Ed k={card.label} as="span" className="block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground" />
+                <span className="mt-1 block break-all font-semibold">{card.value}</span>
+              </span>
+            </>
+          );
+          const className =
+            "group flex h-full items-center gap-5 rounded-[1.75rem] border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10";
+          return (
+            <Reveal key={card.label} delay={i * 60} className="h-full">
+              {card.href ? (
+                <a href={card.href} target={card.external ? "_blank" : undefined} rel={card.external ? "noreferrer" : undefined} className={className}>
+                  {inner}
+                </a>
+              ) : (
+                <div className={className}>{inner}</div>
+              )}
+            </Reveal>
+          );
+        })}
       </div>
-      <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="mt-8 inline-flex items-center gap-2 border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"><Download className="h-4 w-4" /><Ed k="contactPage.pdfButton" /></a>
+      <Reveal>
+        <div className="engineering-grid mt-8 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border border-border bg-surface p-7 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <Ed k="contactPage.ctaHeading" as="h2" className="block text-2xl font-bold tracking-tight" />
+            <Ed k="contactPage.ctaText" as="p" className="mt-2 block text-muted-foreground" />
+          </div>
+          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className={`${primaryButton} shrink-0`}>
+            <Download className="h-4 w-4" />
+            <Ed k="contactPage.pdfButton" />
+          </a>
+        </div>
+      </Reveal>
     </div>
   );
 }
@@ -391,5 +813,7 @@ const routeTree = rootRoute.addChildren([indexRoute, aboutRoute, projectsRoute, 
 export const router = createRouter({ routeTree, defaultPreload: "intent", scrollRestoration: true });
 
 declare module "@tanstack/react-router" {
-  interface Register { router: typeof router }
+  interface Register {
+    router: typeof router;
+  }
 }

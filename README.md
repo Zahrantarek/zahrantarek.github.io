@@ -22,17 +22,17 @@ Open it on GitHub (pencil icon) or in any text editor. The sections are:
 
 | Section | What it holds |
 | --- | --- |
-| `site`, `nav`, `footer` | Brand, menu labels, footer text |
+| `site`, `nav`, `footer` | Brand, menu and theme-toggle labels, footer text |
 | `pages` | Browser title and description for each page |
 | `profile` | Name, title, intro, education, email, phone, LinkedIn, PDF file name |
-| `home`, `about`, `projectsPage`, `projectPage`, `gallery`, `skillsPage`, `contactPage`, `notFound` | Headings, buttons and paragraphs for each page |
+| `home`, `about`, `projectsPage`, `projectPage`, `gallery`, `skillsPage`, `contactPage`, `notFound` | Headings, buttons and paragraphs for each page; `home` also holds the experience stat, discipline marquee and workflow text |
 | `tags` | Discipline names used by the gallery filter |
-| `projects` | One entry per project: `slug`, `title`, `summary`, `scope`, `systems`, `cover`, `verified` |
+| `projects` | One entry per project: `slug`, `title`, `category`, `buildingType`, `scopeItems`, `summary` (page description), `cover` |
 | `drawings` | One entry per drawing: `id`, `project`, `tag`, `file`, `title`, `description`, `alt` |
 
 Counts (projects, technical samples, work categories, "View all N projects", "N drawings", filter counts) are calculated from `projects` and `drawings`. Do not type them.
 
-`verified` on a project controls the label over its scope text. `true` shows **My Contribution**, which is only correct where the responsibility is confirmed. `false` shows **Scope**, a neutral label, so the site never claims work he did not do.
+Each project is presented as title, building type, and a **Scope of Work** list from `scopeItems`.
 
 ### Reorder, add or remove a drawing
 
@@ -82,12 +82,9 @@ npm run build        # type-check and build into dist/
 rm -rf docs && cp -r dist docs
 ```
 
-Then upload to GitHub:
+Then commit the source changes together with the rebuilt `docs/` folder and push to `main`. Wait a minute, then check the site at `https://zahrantarek.github.io`.
 
-1. Open the repository on GitHub.
-2. Click **Add file**, **Upload files**.
-3. Drag in the contents of the `docs` folder (the files inside it, not the folder), then **Commit changes**. Existing files are replaced.
-4. Wait a minute. The site is at `https://zahrantarek.github.io`.
+The header theme toggle switches between dark and light mode and remembers the visitor's choice in that browser.
 
 Text is compiled into the JavaScript bundle, so editing `src/content.json` on GitHub alone changes nothing on the live site: rebuild and upload `docs/` again. Edit mode (`?edit=1`) is for drafting text in the browser; export the file from there and put it back into `src/content.json` before you rebuild.
 
