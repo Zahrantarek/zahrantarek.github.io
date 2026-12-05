@@ -107,10 +107,6 @@
         "label": "Projects shown"
       },
       {
-        "kind": "drawings",
-        "label": "Technical samples"
-      },
-      {
         "kind": "disciplines",
         "label": "Work categories"
       }
@@ -119,7 +115,6 @@
     "featuredHeading": "Coordinated models. Buildable documentation.",
     "viewAllLink": "View all {projects} projects",
     "projectLink": "View project",
-    "drawingCount": "{count} technical deliverables",
     "capabilitiesEyebrow": "Core capabilities",
     "capabilitiesHeading": "From model coordination to issued drawings",
     "capabilitiesText": "Coordinated mechanical models and construction documentation for HVAC, plumbing, and fire-protection systems — including shop drawings, equipment details, installation layouts, penetration coordination, and supporting engineering calculations.",
@@ -172,14 +167,13 @@
   "projectsPage": {
     "eyebrow": "Projects",
     "heading": "Selected MEP & BIM projects",
-    "intro": "Residential, industrial, and commercial building-services work — presented through the scope of work and the technical deliverables produced.",
-    "projectLink": "View project",
-    "drawingCount": "{count} technical deliverables"
+    "intro": "Residential, industrial, and commercial building-services work — presented through the scope of work and the drawings produced.",
+    "projectLink": "View project"
   },
   "projectPage": {
     "backLink": "All projects",
     "scopeOfWorkLabel": "Scope of Work",
-    "drawingsHeading": "Technical Deliverables",
+    "drawingsHeading": "Drawings & Details",
     "notFoundHeading": "Project not found",
     "notFoundText": "That project does not exist.",
     "notFoundLink": "Back to projects"
@@ -187,9 +181,8 @@
   "gallery": {
     "eyebrow": "Gallery",
     "heading": "Technical drawings & model details",
-    "intro": "Inspect selected HVAC, plumbing, fire-protection, and quantity take-off deliverables. Open any drawing to review its notes, dimensions, levels, and installation details.",
+    "intro": "Inspect selected HVAC, plumbing, fire-protection, and quantity take-off work. Open any drawing to review its notes, dimensions, levels, and installation details.",
     "filterAll": "All",
-    "countLabel": "{shown} of {total} drawings",
     "openLightbox": "Enlarge",
     "openFullSize": "Open full size",
     "lightboxClose": "Close",

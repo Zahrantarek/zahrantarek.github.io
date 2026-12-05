@@ -226,7 +226,6 @@ function ProjectCard({ index }: { index: number }) {
   const { c } = useC();
   const p = c.projects[index];
   const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings.find((d) => d.project === p.slug)!;
-  const n = drawingsOf(c, p.slug).length;
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
       <Link to="/projects/$slug" params={{ slug: p.slug }} className="drawing-frame relative block aspect-[16/10] overflow-hidden border-b border-border">
@@ -256,8 +255,7 @@ function ProjectCard({ index }: { index: number }) {
             ))}
           </ul>
         </div>
-        <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-          <span className="font-mono text-xs text-muted-foreground">{n === 1 ? '1 technical deliverable' : fmt(c.projectsPage.drawingCount, { count: n })}</span>
+        <div className="mt-6 flex items-center justify-end border-t border-border pt-5">
           <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-2.5">
             <Ed k="projectsPage.projectLink" />
             <ArrowRight className="h-3.5 w-3.5" />
@@ -343,7 +341,7 @@ function Home() {
       </section>
 
       <section className="border-b border-border bg-surface/60">
-        <div className={`${wrap} grid grid-cols-2 lg:grid-cols-4`}>
+        <div className={`${wrap} grid grid-cols-2 lg:grid-cols-3`}>
           <div className="border-r border-border p-6 sm:p-8">
             <p className="font-mono text-4xl font-bold text-primary sm:text-5xl">
               <Ed k="home.experienceValue" />
@@ -658,7 +656,6 @@ function Gallery() {
   const [tag, setTag] = useState<string>("all");
   const tags = Array.from(new Set(c.drawings.map((d) => d.tag)));
   const items = c.drawings.map((d, i) => ({ d, i })).filter((x) => tag === "all" || x.d.tag === tag);
-  const countFor = (t: string) => (t === "all" ? c.drawings.length : c.drawings.filter((d) => d.tag === t).length);
   const chip = (active: boolean) =>
     `rounded-full border px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition ${
       active
@@ -672,17 +669,14 @@ function Gallery() {
       </PageHead>
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Drawing filters">
         <button type="button" className={chip(tag === "all")} onClick={() => setTag("all")} aria-pressed={tag === "all"}>
-          {c.gallery.filterAll} ({countFor("all")})
+          {c.gallery.filterAll}
         </button>
         {tags.map((t) => (
           <button key={t} type="button" className={chip(tag === t)} onClick={() => setTag(t)} aria-pressed={tag === t}>
-            {c.tags[t as keyof typeof c.tags]} ({countFor(t)})
+            {c.tags[t as keyof typeof c.tags]}
           </button>
         ))}
       </div>
-      <p className="mt-5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-        {fmt(c.gallery.countLabel, { shown: items.length, total: c.drawings.length })}
-      </p>
       <div className="mt-7">
         <DrawingGrid items={items} showProject />
       </div>
