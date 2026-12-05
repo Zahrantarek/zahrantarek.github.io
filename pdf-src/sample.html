@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zahran Tarek — Mechanical BIM Engineering Portfolio — Stage 3 Samples</title>
+<style>
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');font-weight:600}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:'Space Grotesk',sans-serif;color:#051522}
+.page{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;padding:14mm}
+.page:last-child{page-break-after:auto}
+.mono{font-family:'IBM Plex Mono',monospace}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:8pt;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#008695}
+.footer{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b7d8c;border-top:1px solid #d7e4ee;padding-top:3mm}
+/* COVER */
+.cover{background:#030B14;color:#EFF4F8;padding:16mm 16mm 14mm;background-image:linear-gradient(rgba(26,209,209,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(26,209,209,.10) 1px,transparent 1px),linear-gradient(rgba(26,209,209,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,209,209,.045) 1px,transparent 1px);background-size:42mm 42mm,42mm 42mm,8.4mm 8.4mm,8.4mm 8.4mm}
+.cover-grid{display:grid;grid-template-columns:118mm 1fr;gap:14mm;height:100%}
+.portrait{width:34mm;height:34mm;border-radius:50%;object-fit:cover;border:1.2mm solid #233544}
+.cover .eyebrow{color:#1AD1D1;margin-top:10mm}
+.cover h1{font-size:58pt;line-height:.94;letter-spacing:-.045em;margin:5mm 0 5mm;font-weight:700}
+.cover .role{font-size:22pt;font-weight:700;letter-spacing:-.02em;color:#F3813F;margin:0}
+.cover .subtitle{font-family:'IBM Plex Mono',monospace;font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#9DADB9;line-height:1.7;margin-top:4mm}
+.chips{display:flex;flex-wrap:wrap;gap:2.2mm;margin-top:8mm}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;border:1px solid #233544;border-radius:99px;padding:2mm 3.5mm;color:#c7d4de;background:rgba(10,22,32,.72)}
+.model-frame{align-self:center;background:rgba(10,22,32,.82);border:1px solid #233544;border-radius:7mm;padding:4mm}
+.model-head{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:7.5pt;letter-spacing:.18em;text-transform:uppercase;color:#9DADB9;padding:1mm 2mm 3mm}
+.dots span{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;margin-right:1.6mm}
+.model-frame img{width:100%;height:112mm;object-fit:cover;border-radius:5mm;display:block}
+.caption{font-family:'IBM Plex Mono',monospace;font-size:7.5pt;line-height:1.55;color:#9DADB9;margin-top:3mm}
+.contact-strip{position:absolute;left:16mm;right:16mm;bottom:12mm;display:grid;grid-template-columns:1fr 1fr 1.4fr 1.4fr;gap:6mm;border-top:1px solid #233544;padding-top:4mm}
+.contact-strip b{display:block;font-family:'IBM Plex Mono',monospace;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#F3813F;margin-bottom:1.5mm}
+.contact-strip span{font-size:9.5pt;color:#EFF4F8}
+/* INTERIOR */
+.interior{background:#FBFEFF;background-image:linear-gradient(rgba(0,134,149,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,134,149,.055) 1px,transparent 1px);background-size:42mm 42mm}
+.interior h2{font-size:32pt;line-height:1.04;letter-spacing:-.035em;margin:4mm 0 3mm}
+.lead{font-size:11.5pt;line-height:1.55;color:#3D4F5F;max-width:150mm}
+.profile-grid{display:grid;grid-template-columns:72mm 1fr;gap:10mm;margin-top:7mm}
+.profile-card{background:#fff;border:1px solid #B3C7D6;border-radius:6mm;padding:5mm}
+.profile-card img{width:100%;height:62mm;object-fit:cover;object-position:top;border-radius:4mm}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm}
+.metric{border-top:2px solid #F3813F;padding-top:2.5mm}
+.metric strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:20pt;color:#051522}
+.metric span{font-size:7.5pt;color:#3D4F5F;line-height:1.35;display:block}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.focus-card{background:#fff;border:1px solid #B3C7D6;border-radius:5mm;padding:5mm;min-height:34mm}
+.focus-card .num{font-family:'IBM Plex Mono',monospace;color:#D75A21;font-size:8pt;font-weight:600}
+.focus-card h3{font-size:14pt;margin:3mm 0 2mm}
+.focus-card p{font-size:9.5pt;line-height:1.5;color:#3D4F5F;margin:0}
+.profile-bottom{display:grid;grid-template-columns:1fr 1.5fr;gap:4mm;margin-top:4mm}
+.info-card{background:#ECF5FB;border:1px solid #B3C7D6;border-radius:5mm;padding:5mm}
+.info-card h3{font-family:'IBM Plex Mono',monospace;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:#D75A21;margin:0 0 3mm}
+.info-card p{font-size:10pt;line-height:1.5;margin:0}
+.skill-chips{display:flex;flex-wrap:wrap;gap:2mm}
+.skill-chips span{font-family:'IBM Plex Mono',monospace;font-size:7.5pt;border:1px solid #B3C7D6;border-radius:99px;padding:1.8mm 3mm;background:#fff}
+/* CONTENTS */
+.contents-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:7mm;background:#fff;border:1px solid #B3C7D6;border-radius:5mm;overflow:hidden}
+.contents-table th{background:#051522;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:3.5mm 4mm}
+.contents-table td{padding:3.4mm 4mm;border-top:1px solid #d7e4ee;font-size:10pt;vertical-align:top}
+.contents-table tr:nth-child(even) td{background:#ECF5FB}
+.contents-table .no{font-family:'IBM Plex Mono',monospace;font-weight:600;color:#D75A21;width:14mm}
+.contents-table .title{font-weight:700;width:92mm}
+.contents-table .sub{color:#3D4F5F}
+.contents-table .pages{font-family:'IBM Plex Mono',monospace;text-align:right;width:22mm}
+/* PROJECT */
+.project-head{display:grid;grid-template-columns:1fr 52mm;gap:8mm;align-items:end}
+.project-head h2{font-size:30pt;margin-bottom:2mm}
+.project-sub{font-size:12pt;color:#3D4F5F;margin:0}
+.project-meta{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.project-meta div{border-top:2px solid #1AD1D1;padding-top:2.5mm}
+.project-meta strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:15pt;white-space:nowrap}
+.project-meta span{font-size:7.5pt;color:#3D4F5F;line-height:1.35;display:block}
+.project-grid{display:grid;grid-template-columns:68mm 1fr;gap:7mm;margin-top:6mm}
+.scope{background:#051522;color:#EFF4F8;border-radius:5mm;padding:5mm}
+.scope h3{font-family:'IBM Plex Mono',monospace;font-size:8pt;letter-spacing:.22em;text-transform:uppercase;color:#1AD1D1;margin:0 0 4mm}
+.scope ul{list-style:none;margin:0;padding:0}
+.scope li{font-size:8.7pt;line-height:1.42;padding-left:5mm;position:relative;margin-bottom:2.7mm;color:#dbe7ef}
+.scope li:before{content:'—';position:absolute;left:0;color:#F3813F;font-weight:700}
+.drawing{background:#FBFAF7;border:1px solid #B3C7D6;border-radius:5mm;padding:3mm}
+.drawing img{width:100%;height:104mm;object-fit:contain;display:block;background:#fff;border-radius:3.5mm}
+.drawing figcaption{font-family:'IBM Plex Mono',monospace;font-size:7.5pt;line-height:1.5;color:#3D4F5F;padding:3mm 1mm 0}
+.drawing figcaption b{color:#051522}
+
+/* Unified dark background on every page (same as cover) */
+.interior{background:#030B14;color:#EFF4F8;background-image:linear-gradient(rgba(26,209,209,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(26,209,209,.10) 1px,transparent 1px),linear-gradient(rgba(26,209,209,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,209,209,.045) 1px,transparent 1px);background-size:42mm 42mm,42mm 42mm,8.4mm 8.4mm,8.4mm 8.4mm}
+.interior .eyebrow{color:#1AD1D1}
+.interior h2{color:#EFF4F8}
+.lead{color:#9DADB9}
+.footer{color:#9DADB9;border-top-color:#233544}
+.profile-card,.focus-card{background:#0A1620;border-color:#233544}
+.metric strong{color:#EFF4F8}.metric span{color:#9DADB9}
+.focus-card .num{color:#F3813F}.focus-card h3{color:#EFF4F8}.focus-card p{color:#9DADB9}
+.info-card{background:#0A1620;border-color:#233544;color:#EFF4F8}
+.info-card h3{color:#F3813F}
+.skill-chips span{background:#07141E;border-color:#233544;color:#c7d4de}
+.contents-table{background:#0A1620;border-color:#233544}
+.contents-table th{background:#07141E}
+.contents-table td{border-top-color:#233544;color:#EFF4F8}
+.contents-table tr:nth-child(even) td{background:#07141E}
+.contents-table .no{color:#F3813F}.contents-table .sub{color:#9DADB9}
+.project-sub{color:#9DADB9}
+.project-meta strong{color:#EFF4F8}.project-meta span{color:#9DADB9}
+.scope{background:#0A1620;border:1px solid #233544}
+.drawing{background:#0A1620;border-color:#233544}
+.drawing figcaption{color:#9DADB9}.drawing figcaption b{color:#EFF4F8}
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="cover-grid">
+    <div>
+      <img class="portrait" src="assets/zahran-tarek.jpg" alt="Portrait of Zahran Tarek">
+      <div class="eyebrow">Mechanical BIM Portfolio</div>
+      <h1>Zahran<br>Tarek</h1>
+      <p class="role">Mechanical BIM Engineer</p>
+      <p class="subtitle">HVAC, Firefighting and Plumbing<br>MEP Coordination</p>
+      <div class="chips"><span class="chip">Revit MEP</span><span class="chip">LOD 400</span><span class="chip">Shop Drawings</span><span class="chip">Quantity Take-Off</span></div>
+    </div>
+    <div class="model-frame">
+      <div class="model-head"><span><span class="dots"><span style="background:#F3813F"></span><span style="background:#1AD1D1"></span><span style="background:#233544"></span></span>Revit MEP Model</span><span>Coordinated Services</span></div>
+      <img src="assets/hero-mep-model.jpg" alt="Revit MEP 3D model">
+      <p class="caption">Revit MEP 3D model of a building with HVAC ductwork and plumbing services coordinated against the structural model.</p>
+    </div>
+  </div>
+  <div class="contact-strip">
+    <div><b>Location</b><span>Cairo, Egypt</span></div>
+    <div><b>Phone</b><span>+20 115 516 9314</span></div>
+    <div><b>Email</b><span>Zahrantarek91@gmail.com</span></div>
+    <div><b>Website</b><span>zahrantarek.github.io</span></div>
+  </div>
+</section>
+
+<section class="page interior">
+  <div class="eyebrow">Profile</div>
+  <h2>Site insight. Technical-office rigor.<br>BIM delivery.</h2>
+  <div class="profile-grid">
+    <div>
+      <div class="profile-card"><img src="assets/zahran-tarek.jpg" alt="Portrait of Zahran Tarek"></div>
+      <div class="metrics">
+        <div class="metric"><strong>3</strong><span>Years of experience</span></div>
+        <div class="metric"><strong>8</strong><span>Projects shown</span></div>
+        <div class="metric"><strong>30</strong><span>Technical deliverables</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="lead">Mechanical BIM Engineer with three years of experience spanning MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems, including shop drawings, supporting calculations, and quantity take-offs.</p>
+      <div class="focus">
+        <div class="focus-card"><span class="num">01</span><h3>Site Installation</h3><p>Mechanical MEP installation, field coordination, and implementation support aligned with project requirements.</p></div>
+        <div class="focus-card"><span class="num">02</span><h3>Technical Office</h3><p>Tender documentation, BOQ preparation, quantity take-offs, equipment selection, technical submittals, and mechanical shop drawings.</p></div>
+        <div class="focus-card"><span class="num">03</span><h3>BIM</h3><p>Revit MEP modeling, LOD 400 mechanical detailing, custom equipment families, and coordination with architectural and structural models.</p></div>
+      </div>
+      <div class="profile-bottom">
+        <div class="info-card"><h3>Education</h3><p>B.Sc. Mechanical Engineering<br>Modern Academy for Engineering, 2024</p></div>
+        <div class="info-card"><h3>BIM and Software</h3><div class="skill-chips"><span>Autodesk Revit MEP</span><span>Navisworks</span><span>Construction Cloud</span><span>LOD 400</span><span>Custom Families</span><span>AutoCAD</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>Profile</span><span>02 / 22</span></div>
+</section>
+
+<section class="page interior">
+  <div class="eyebrow">Contents</div>
+  <h2>Selected MEP &amp; BIM projects</h2>
+  <p class="lead">Residential, industrial, and commercial building-services work — presented through the scope of work and the technical deliverables produced.</p>
+  <table class="contents-table">
+    <tr><th>No.</th><th>Project</th><th>Scope</th><th style="text-align:right">Pages</th></tr>
+    <tr><td class="no">01</td><td class="title">Residential Plumbing &amp; Penetration Coordination</td><td class="sub">Multi-Unit Residential Building</td><td class="pages">4–5</td></tr>
+    <tr><td class="no">02</td><td class="title">Apartment HVAC Ductwork &amp; Refrigerant Piping</td><td class="sub">Multi-Unit Residential Building</td><td class="pages">6–7</td></tr>
+    <tr><td class="no">03</td><td class="title">Rovan Pharma – Pharmaceutical Facility</td><td class="sub">HVAC, Chilled Water, Firefighting, Purified Water &amp; Compressed Air Systems</td><td class="pages">8–13</td></tr>
+    <tr><td class="no">04</td><td class="title">Commercial Kitchen Ventilation Layout</td><td class="sub">Commercial Central Kitchen</td><td class="pages">14</td></tr>
+    <tr><td class="no">05</td><td class="title">Fire Pump Room &amp; Water Tank Layout</td><td class="sub">Fire Pump Room with Water Tank</td><td class="pages">15</td></tr>
+    <tr><td class="no">06</td><td class="title">FM-200 Clean-Agent Room Layout</td><td class="sub">FM-200 Protected Room</td><td class="pages">16</td></tr>
+    <tr><td class="no">07</td><td class="title">Quantity Take-Off</td><td class="sub">Residential Building &amp; Rovan Pharma</td><td class="pages">17</td></tr>
+    <tr><td class="no">08</td><td class="title">Azizi Project</td><td class="sub">Office – Phase 2 (Wing D)</td><td class="pages">18–21</td></tr>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm">
+    <div class="info-card"><h3>How to read this portfolio</h3><p>Each project opens with the same title, subtitle and Scope of Work used on the website, followed by the technical evidence behind it.</p></div>
+    <div class="info-card"><h3>Interactive version</h3><p>View the same projects and technical deliverables online at <b>zahrantarek.github.io</b>.</p></div>
+  </div>
+  <div class="footer"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>Contents</span><span>03 / 22</span></div>
+</section>
+
+<section class="page interior">
+  <div class="project-head">
+    <div>
+      <div class="eyebrow">Project 03 · HVAC</div>
+      <h2>Rovan Pharma – Pharmaceutical Facility</h2>
+      <p class="project-sub">HVAC, Chilled Water, Firefighting, Purified Water &amp; Compressed Air Systems</p>
+    </div>
+    <div class="project-meta">
+      <div><strong>18 + 2</strong><span>Chilled-water AHUs + DX fresh-air units</span></div>
+      <div><strong>1,103.55</strong><span>GPM at the 200 mm chilled-water main</span></div>
+    </div>
+  </div>
+  <div class="project-grid">
+    <aside class="scope">
+      <h3>Scope of Work</h3>
+      <ul>
+        <li>Performed air balancing calculations to achieve the required room pressure differentials across all zones.</li>
+        <li>Developed custom Revit families to ensure accurate LOD 400 modeling.</li>
+        <li>Modeled HVAC ductwork and chilled-water piping, including required fittings and accessories.</li>
+        <li>Calculated ductwork static pressure losses and selected suitable fans.</li>
+        <li>Calculated ductwork weight for each zone.</li>
+        <li>Modeled compressed air and purified water systems.</li>
+        <li>Coordinated all MEP systems to resolve clashes before installation.</li>
+      </ul>
+    </aside>
+    <figure class="drawing" style="margin:0">
+      <img src="assets/rovan-roof-plan.jpg" alt="Rovan Pharma chilled-water roof plan">
+      <figcaption><b>Chilled-water roof plan.</b> Roof-level chilled-water piping serving rooftop AHUs, including equipment tags, pipe sizes, and calculated flow rates (GPM).</figcaption>
+    </figure>
+  </div>
+  <div class="footer"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>Rovan Pharma</span><span>08 / 22</span></div>
+</section>
+</body>
+</html>

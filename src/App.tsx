@@ -257,7 +257,7 @@ function ProjectCard({ index }: { index: number }) {
           </ul>
         </div>
         <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-          <span className="font-mono text-xs text-muted-foreground">{fmt(c.projectsPage.drawingCount, { count: n })}</span>
+          <span className="font-mono text-xs text-muted-foreground">{n === 1 ? '1 technical deliverable' : fmt(c.projectsPage.drawingCount, { count: n })}</span>
           <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-2.5">
             <Ed k="projectsPage.projectLink" />
             <ArrowRight className="h-3.5 w-3.5" />

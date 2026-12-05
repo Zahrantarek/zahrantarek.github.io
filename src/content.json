@@ -71,7 +71,7 @@
   "footer": {
     "line1": "Zahran Tarek, Mechanical BIM Engineer",
     "line2": "HVAC, Firefighting and Plumbing | MEP Coordination · Cairo, Egypt",
-    "note": "Client, project and company details are removed from all drawings shown on this site.",
+    "note": "Client and company details are removed from drawings; named projects are shown with approval.",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "pdfLabel": "PDF portfolio"
@@ -119,7 +119,7 @@
     "featuredHeading": "Coordinated models. Buildable documentation.",
     "viewAllLink": "View all {projects} projects",
     "projectLink": "View project",
-    "drawingCount": "{count} drawings",
+    "drawingCount": "{count} technical deliverables",
     "capabilitiesEyebrow": "Core capabilities",
     "capabilitiesHeading": "From model coordination to issued drawings",
     "capabilitiesText": "Coordinated mechanical models and construction documentation for HVAC, plumbing, and fire-protection systems — including shop drawings, equipment details, installation layouts, penetration coordination, and supporting engineering calculations.",
@@ -167,14 +167,14 @@
     ],
     "educationHeading": "Education",
     "noteHeading": "About the drawings on this site",
-    "noteText": "The drawings on this site are a sample of my work. Client names, project names, addresses, logos, stamps, signatures and drawing references have been removed. Notes, key plans, legends, dimensions, sizes and schedules are unchanged."
+    "noteText": "The drawings on this site are a sample of my work. Client and company details, addresses, logos, stamps, signatures and drawing references have been removed. Notes, key plans, legends, dimensions, sizes and schedules are unchanged."
   },
   "projectsPage": {
     "eyebrow": "Projects",
     "heading": "Selected MEP & BIM projects",
     "intro": "Residential, industrial, and commercial building-services work — presented through the scope of work and the technical deliverables produced.",
     "projectLink": "View project",
-    "drawingCount": "{count} drawings"
+    "drawingCount": "{count} technical deliverables"
   },
   "projectPage": {
     "backLink": "All projects",
@@ -385,6 +385,42 @@
       "alt": "Overall Level 2 plumbing plan of a multi-family residential building with grid lines A to F and 1 to 21"
     },
     {
+      "id": "apartment-cluster-duct-layout",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-cluster-duct-layout.webp",
+      "title": "Typical apartment cluster duct layout",
+      "description": "Typical apartment duct layouts, including fan coil units, flexible supply branches, exhaust and fresh-air ductwork.",
+      "alt": "Apartment duct layout with fan coil units, flexible supply branches, exhaust and outdoor-air runs and bottom-of-duct levels"
+    },
+    {
+      "id": "apartment-corridor-fcu-enlarged",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-corridor-fcu-enlarged.webp",
+      "title": "Corridor fan coil and fire/smoke damper detail",
+      "description": "Enlarged corridor layout showing coordinated fan coil connections, fire/smoke dampers, outdoor-air ducts, and exhaust ductwork.",
+      "alt": "Enlarged corridor detail with fan coil connections, fire/smoke dampers, outdoor-air and exhaust ducts and duct sizes"
+    },
+    {
+      "id": "apartment-amenity-duct-layout",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-amenity-duct-layout.webp",
+      "title": "Amenity area duct layout",
+      "description": "Amenity level duct layout with supply, return, outdoor air and exhaust systems.",
+      "alt": "Amenity level duct layout with supply, return, outdoor-air and exhaust systems and fan coil units"
+    },
+    {
+      "id": "apartment-refrigerant-piping-amenity",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-refrigerant-piping-amenity.webp",
+      "title": "Refrigerant piping at fan coil units",
+      "description": "Refrigerant piping routed from fan coil units to outdoor units.",
+      "alt": "Refrigerant piping layout at two fan coil units with 2 in. lines, bottom-of-pipe levels and risers"
+    },
+    {
       "id": "pharma-chilled-water-roof-plan",
       "project": "pharmaceutical-facility",
       "tag": "hvac",
@@ -421,6 +457,60 @@
       "alt": "3D duct isometric with the transition, three elbows, motorized volume damper and air register labelled"
     },
     {
+      "id": "pharma-ahu-valve-connection-3d",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-ahu-valve-connection-3d.webp",
+      "title": "AHU chilled-water valve connection, 3D detail",
+      "description": "3D detail of rooftop AHU chilled-water connections, including isolation and balancing valves, two-way control valve, strainer, thermometers, pressure gauges, drain valve, flexible connectors, and insulated piping.",
+      "alt": "3D detail of an air handling unit chilled-water connection with valves, strainer, thermometer and pressure gauge labelled"
+    },
+    {
+      "id": "pharma-chw-duct-combined-support",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-chw-duct-combined-support.webp",
+      "title": "Combined chilled-water and duct support detail",
+      "description": "3D detail of the 8 in. chilled-water mains and insulated ductwork running on a shared steel support frame with wooden pipe supports and steel columns.",
+      "alt": "3D detail of insulated chilled-water mains and ductwork on a shared steel support frame"
+    },
+    {
+      "id": "pharma-lab-exhaust-fan-isometric",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-lab-exhaust-fan-isometric.webp",
+      "title": "Laboratory exhaust fan isometric",
+      "description": "Roof-level isometric of the laboratory exhaust fan sets with their inlet and discharge ductwork and supports.",
+      "alt": "Roof-level 3D isometric of laboratory exhaust fan sets with inlet and discharge ductwork"
+    },
+    {
+      "id": "pharma-room-pressure-cascade",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-room-pressure-cascade.webp",
+      "title": "Room pressure cascade and air balance schedule",
+      "description": "Room-by-room schedule for one air handling unit: room dimensions and volume, leakage area, air changes per hour, supply air, room pressure and door leakage airflow.",
+      "alt": "Room-by-room air balance schedule with room dimensions, leakage area, air changes, supply air and room pressures"
+    },
+    {
+      "id": "pharma-stair-core-model",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-stair-core-model.webp",
+      "title": "Stair core model with level datums",
+      "description": "3D stair core model with the floor levels and elevations used for the stair pressurization calculation.",
+      "alt": "3D stair core model with roof, second, first and ground floor levels and elevations"
+    },
+    {
+      "id": "pharma-stair-pressurization-esp",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-stair-pressurization-esp.webp",
+      "title": "Stair pressurization and ESP calculation",
+      "description": "Stair pressurization airflow at 25 Pa for two fans, and the duct-system pressure loss build-up with the calculated external static pressure including a 30% safety factor.",
+      "alt": "Tables of stair pressurization airflow at 25 Pa and duct-system pressure loss for the fan selection"
+    },
+    {
       "id": "kitchen-main-level-ventilation",
       "project": "commercial-kitchen",
       "tag": "hvac",
@@ -452,9 +542,9 @@
       "project": "fm200-room",
       "tag": "fire",
       "file": "/images/fm200-room-overview.webp",
-      "title": "FM200 protected room overview",
+      "title": "FM-200 protected room overview",
       "description": "3D equipment arrangement identifying the agent cylinder, solenoid valve, discharge pipework, nozzle and detection and alarm devices.",
-      "alt": "3D overview of an FM200 protected room with piping and detection devices"
+      "alt": "3D overview of an FM-200 protected room with piping and detection devices"
     },
     {
       "id": "plumbing-quantity-takeoff",
@@ -536,96 +626,6 @@
       "title": "Azizi Project end cap calculation",
       "description": "Detailed end cap weight calculation by fan coil unit, totaling 42.59 kg.",
       "alt": "End cap duct weight calculation table totaling 42.59 kilograms"
-    },
-    {
-      "id": "apartment-cluster-duct-layout",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-cluster-duct-layout.webp",
-      "title": "Typical apartment cluster duct layout",
-      "description": "Typical apartment duct layouts, including fan coil units, flexible supply branches, exhaust and fresh-air ductwork.",
-      "alt": "Apartment duct layout with fan coil units, flexible supply branches, exhaust and outdoor-air runs and bottom-of-duct levels"
-    },
-    {
-      "id": "apartment-corridor-fcu-enlarged",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-corridor-fcu-enlarged.webp",
-      "title": "Corridor fan coil and fire/smoke damper detail",
-      "description": "Enlarged corridor layout showing coordinated fan coil connections, fire/smoke dampers, outdoor-air ducts, and exhaust ductwork.",
-      "alt": "Enlarged corridor detail with fan coil connections, fire/smoke dampers, outdoor-air and exhaust ducts and duct sizes"
-    },
-    {
-      "id": "apartment-amenity-duct-layout",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-amenity-duct-layout.webp",
-      "title": "Amenity area duct layout",
-      "description": "Amenity level duct layout with supply, return, outdoor air and exhaust systems.",
-      "alt": "Amenity level duct layout with supply, return, outdoor-air and exhaust systems and fan coil units"
-    },
-    {
-      "id": "apartment-refrigerant-piping-amenity",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-refrigerant-piping-amenity.webp",
-      "title": "Refrigerant piping at fan coil units",
-      "description": "Refrigerant piping routed from fan coil units to outdoor units.",
-      "alt": "Refrigerant piping layout at two fan coil units with 2 in. lines, bottom-of-pipe levels and risers"
-    },
-    {
-      "id": "pharma-ahu-valve-connection-3d",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-ahu-valve-connection-3d.webp",
-      "title": "AHU chilled-water valve connection, 3D detail",
-      "description": "3D detail of rooftop AHU chilled-water connections, including isolation and balancing valves, two-way control valve, strainer, thermometers, pressure gauges, drain valve, flexible connectors, and insulated piping.",
-      "alt": "3D detail of an air handling unit chilled-water connection with valves, strainer, thermometer and pressure gauge labelled"
-    },
-    {
-      "id": "pharma-chw-duct-combined-support",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-chw-duct-combined-support.webp",
-      "title": "Combined chilled-water and duct support detail",
-      "description": "3D detail of the 8 in. chilled-water mains and insulated ductwork running on a shared steel support frame with wooden pipe supports and steel columns.",
-      "alt": "3D detail of insulated chilled-water mains and ductwork on a shared steel support frame"
-    },
-    {
-      "id": "pharma-lab-exhaust-fan-isometric",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-lab-exhaust-fan-isometric.webp",
-      "title": "Laboratory exhaust fan isometric",
-      "description": "Roof-level isometric of the laboratory exhaust fan sets with their inlet and discharge ductwork and supports.",
-      "alt": "Roof-level 3D isometric of laboratory exhaust fan sets with inlet and discharge ductwork"
-    },
-    {
-      "id": "pharma-room-pressure-cascade",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-room-pressure-cascade.webp",
-      "title": "Room pressure cascade and air balance schedule",
-      "description": "Room-by-room schedule for one air handling unit: room dimensions and volume, leakage area, air changes per hour, supply air, room pressure and door leakage airflow.",
-      "alt": "Room-by-room air balance schedule with room dimensions, leakage area, air changes, supply air and room pressures"
-    },
-    {
-      "id": "pharma-stair-core-model",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-stair-core-model.webp",
-      "title": "Stair core model with level datums",
-      "description": "3D stair core model with the floor levels and elevations used for the stair pressurization calculation.",
-      "alt": "3D stair core model with roof, second, first and ground floor levels and elevations"
-    },
-    {
-      "id": "pharma-stair-pressurization-esp",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-stair-pressurization-esp.webp",
-      "title": "Stair pressurization and ESP calculation",
-      "description": "Stair pressurization airflow at 25 Pa for two fans, and the duct-system pressure loss build-up with the calculated external static pressure including a 30% safety factor.",
-      "alt": "Tables of stair pressurization airflow at 25 Pa and duct-system pressure loss for the fan selection"
     }
   ]
 }
