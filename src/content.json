@@ -331,16 +331,29 @@
       "slug": "quantity-take-off",
       "title": "Quantity Take-Off",
       "category": "Quantity take-off",
-      "buildingType": "Residential Building, Rovan Pharma & Azizi Project",
+      "buildingType": "Residential Building & Rovan Pharma",
       "scopeItems": [
         "Plumbing and drainage item counts from the residential floor plan.",
         "Pipe length measurement from floor and site drainage plans.",
         "Quantity summary in an item schedule.",
-        "Rovan Pharma — ductwork weight calculated for each zone.",
-        "Azizi Project — measured duct weight for straight duct, elbows, reducers, take-offs and end caps: 4,276.24 kg total, or 4,618.34 kg including 8% scrap."
+        "Rovan Pharma — ductwork weight calculated for each zone."
       ],
-      "summary": "Quantity take-off work covering residential plumbing and drainage, Rovan Pharma ductwork weight by zone, and Azizi Project measured duct weight.",
+      "summary": "Quantity take-off work covering residential plumbing and drainage and Rovan Pharma ductwork weight by zone.",
       "cover": "plumbing-quantity-takeoff"
+    },
+    {
+      "slug": "azizi-project",
+      "title": "Azizi Project",
+      "category": "Quantity take-off",
+      "buildingType": "Office – Phase 2 (Wing D)",
+      "scopeItems": [
+        "Composite duct plan used for duct-weight measurement.",
+        "Measured duct weight for straight duct, elbows, reducers, take-offs and end caps.",
+        "Detailed duct-weight calculation sheets for each duct component.",
+        "Total duct weight: 4,276.24 kg, or 4,618.34 kg including 8% scrap."
+      ],
+      "summary": "Azizi Project duct-weight quantity take-off combining the Wing D composite duct plan with detailed calculation sheets for straight duct, elbows, reducers, take-offs and end caps.",
+      "cover": "office-composite-duct-plan"
     }
   ],
   "drawings": [
@@ -454,7 +467,7 @@
     },
     {
       "id": "office-composite-duct-plan",
-      "project": "quantity-take-off",
+      "project": "azizi-project",
       "tag": "takeoff",
       "file": "/images/office-composite-duct-plan.svg",
       "title": "Azizi Project composite duct plan",
@@ -463,12 +476,66 @@
     },
     {
       "id": "duct-weight-summary",
-      "project": "quantity-take-off",
+      "project": "azizi-project",
       "tag": "takeoff",
       "file": "/images/duct-weight-summary.svg",
       "title": "Azizi Project duct weight summary",
       "description": "Measured duct weight by straight duct, elbows, reducers, take-offs and end caps: 4,276.24 kg total, or 4,618.34 kg including 8% scrap.",
       "alt": "Duct weight calculation summary totaling 4,276.24 kilograms, or 4,618.34 kilograms including 8 percent scrap"
+    },
+    {
+      "id": "duct-weight-straight-duct-1",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-straight-duct-1.svg",
+      "title": "Azizi Project straight duct calculation — sheet 1",
+      "description": "Detailed straight-duct weight calculation for FCU-01 to FCU-06, including duct dimensions, sheet area, sheet weight, clamps and corners.",
+      "alt": "Straight duct weight calculation table for fan coil units 1 to 6"
+    },
+    {
+      "id": "duct-weight-straight-duct-2",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-straight-duct-2.svg",
+      "title": "Azizi Project straight duct calculation — sheet 2",
+      "description": "Detailed straight-duct weight calculation for FCU-07 to FCU-10, fresh-air and exhaust ductwork, totaling 3,324.82 kg.",
+      "alt": "Straight duct weight calculation table for fan coil units 7 to 10, fresh-air and exhaust ductwork"
+    },
+    {
+      "id": "duct-weight-reducer",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-reducer.svg",
+      "title": "Azizi Project reducer calculation",
+      "description": "Detailed reducer weight calculation by fan coil unit and fresh-air ductwork, totaling 537.28 kg.",
+      "alt": "Reducer duct weight calculation table totaling 537.28 kilograms"
+    },
+    {
+      "id": "duct-weight-take-off",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-take-off.svg",
+      "title": "Azizi Project take-off calculation",
+      "description": "Detailed take-off weight calculation by fan coil unit and fresh-air ductwork, totaling 120.51 kg.",
+      "alt": "Duct take-off weight calculation table totaling 120.51 kilograms"
+    },
+    {
+      "id": "duct-weight-elbow-90",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-elbow-90.svg",
+      "title": "Azizi Project 90° elbow calculation",
+      "description": "Detailed 90° elbow weight calculation for fan coil, fresh-air and exhaust ductwork, totaling 251.03 kg.",
+      "alt": "90 degree elbow duct weight calculation table totaling 251.03 kilograms"
+    },
+    {
+      "id": "duct-weight-end-cap",
+      "project": "azizi-project",
+      "tag": "takeoff",
+      "file": "/images/duct-weight-end-cap.svg",
+      "title": "Azizi Project end cap calculation",
+      "description": "Detailed end cap weight calculation by fan coil unit, totaling 42.59 kg.",
+      "alt": "End cap duct weight calculation table totaling 42.59 kilograms"
     },
     {
       "id": "apartment-cluster-duct-layout",
