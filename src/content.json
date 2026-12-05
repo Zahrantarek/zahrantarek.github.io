@@ -349,8 +349,7 @@
       "scopeItems": [
         "Composite duct plan used for duct-weight measurement.",
         "Measured duct weight for straight duct, elbows, reducers, take-offs and end caps.",
-        "Detailed duct-weight calculation sheets for each duct component.",
-        "Total duct weight: 4,276.24 kg, or 4,618.34 kg including 8% scrap."
+        "Detailed duct-weight calculation sheets for each duct component."
       ],
       "summary": "Azizi Project duct-weight quantity take-off combining the Wing D composite duct plan with detailed calculation sheets for straight duct, elbows, reducers, take-offs and end caps.",
       "cover": "office-composite-duct-plan"
@@ -418,7 +417,7 @@
       "file": "/images/apartment-refrigerant-piping-amenity.webp",
       "title": "Refrigerant piping at fan coil units",
       "description": "Refrigerant piping routed from fan coil units to outdoor units.",
-      "alt": "Refrigerant piping layout at two fan coil units with 2 in. lines, bottom-of-pipe levels and risers"
+      "alt": "Refrigerant piping layout at fan coil units with bottom-of-pipe levels and risers"
     },
     {
       "id": "pharma-chilled-water-roof-plan",
@@ -426,7 +425,7 @@
       "tag": "hvac",
       "file": "/images/pharma-chilled-water-roof-plan.webp",
       "title": "Chilled-water roof plan",
-      "description": "Roof-level chilled-water piping serving rooftop AHUs, including equipment tags, pipe sizes, and calculated flow rates (GPM).",
+      "description": "Roof-level chilled-water piping serving rooftop AHUs, including equipment tags and pipe sizes.",
       "alt": "Roof plan showing chilled-water piping to rooftop air handling units"
     },
     {
@@ -471,7 +470,7 @@
       "tag": "hvac",
       "file": "/images/pharma-chw-duct-combined-support.webp",
       "title": "Combined chilled-water and duct support detail",
-      "description": "3D detail of the 8 in. chilled-water mains and insulated ductwork running on a shared steel support frame with wooden pipe supports and steel columns.",
+      "description": "3D detail of the chilled-water mains and insulated ductwork running on a shared steel support frame with wooden pipe supports and steel columns.",
       "alt": "3D detail of insulated chilled-water mains and ductwork on a shared steel support frame"
     },
     {
@@ -507,8 +506,8 @@
       "tag": "hvac",
       "file": "/images/pharma-stair-pressurization-esp.webp",
       "title": "Stair pressurization and ESP calculation",
-      "description": "Stair pressurization airflow at 25 Pa for two fans, and the duct-system pressure loss build-up with the calculated external static pressure including a 30% safety factor.",
-      "alt": "Tables of stair pressurization airflow at 25 Pa and duct-system pressure loss for the fan selection"
+      "description": "Stair pressurization airflow calculation and duct-system pressure loss build-up with the calculated external static pressure.",
+      "alt": "Tables of stair pressurization airflow and duct-system pressure loss for fan selection"
     },
     {
       "id": "kitchen-main-level-ventilation",
@@ -552,7 +551,7 @@
       "tag": "takeoff",
       "file": "/images/plumbing-quantity-takeoff.webp",
       "title": "Plumbing and drainage quantity take-off",
-      "description": "Residential floor plan annotated with drainage items, pipe lengths and a supporting quantity schedule.",
+      "description": "Residential floor plan annotated with drainage items and a supporting quantity schedule.",
       "alt": "Residential floor plan marked up for plumbing quantity take-off with an item count schedule"
     },
     {
@@ -570,8 +569,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-summary.svg",
       "title": "Azizi Project duct weight summary",
-      "description": "Measured duct weight by straight duct, elbows, reducers, take-offs and end caps: 4,276.24 kg total, or 4,618.34 kg including 8% scrap.",
-      "alt": "Duct weight calculation summary totaling 4,276.24 kilograms, or 4,618.34 kilograms including 8 percent scrap"
+      "description": "Measured duct weight by straight duct, elbows, reducers, take-offs and end caps.",
+      "alt": "Duct weight calculation summary by duct component"
     },
     {
       "id": "duct-weight-straight-duct-1",
@@ -579,8 +578,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-straight-duct-1.svg",
       "title": "Azizi Project straight duct calculation — sheet 1",
-      "description": "Detailed straight-duct weight calculation for FCU-01 to FCU-06, including duct dimensions, sheet area, sheet weight, clamps and corners.",
-      "alt": "Straight duct weight calculation table for fan coil units 1 to 6"
+      "description": "Detailed straight-duct weight calculation including duct dimensions, sheet area, sheet weight, clamps and corners.",
+      "alt": "Straight duct weight calculation table"
     },
     {
       "id": "duct-weight-straight-duct-2",
@@ -588,8 +587,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-straight-duct-2.svg",
       "title": "Azizi Project straight duct calculation — sheet 2",
-      "description": "Detailed straight-duct weight calculation for FCU-07 to FCU-10, fresh-air and exhaust ductwork, totaling 3,324.82 kg.",
-      "alt": "Straight duct weight calculation table for fan coil units 7 to 10, fresh-air and exhaust ductwork"
+      "description": "Detailed straight-duct weight calculation for fresh-air and exhaust ductwork.",
+      "alt": "Straight duct weight calculation table for fresh-air and exhaust ductwork"
     },
     {
       "id": "duct-weight-reducer",
@@ -597,8 +596,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-reducer.svg",
       "title": "Azizi Project reducer calculation",
-      "description": "Detailed reducer weight calculation by fan coil unit and fresh-air ductwork, totaling 537.28 kg.",
-      "alt": "Reducer duct weight calculation table totaling 537.28 kilograms"
+      "description": "Detailed reducer weight calculation by fan coil unit and fresh-air ductwork.",
+      "alt": "Reducer duct weight calculation table"
     },
     {
       "id": "duct-weight-take-off",
@@ -606,8 +605,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-take-off.svg",
       "title": "Azizi Project take-off calculation",
-      "description": "Detailed take-off weight calculation by fan coil unit and fresh-air ductwork, totaling 120.51 kg.",
-      "alt": "Duct take-off weight calculation table totaling 120.51 kilograms"
+      "description": "Detailed take-off weight calculation by fan coil unit and fresh-air ductwork.",
+      "alt": "Duct take-off weight calculation table"
     },
     {
       "id": "duct-weight-elbow-90",
@@ -615,8 +614,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-elbow-90.svg",
       "title": "Azizi Project 90° elbow calculation",
-      "description": "Detailed 90° elbow weight calculation for fan coil, fresh-air and exhaust ductwork, totaling 251.03 kg.",
-      "alt": "90 degree elbow duct weight calculation table totaling 251.03 kilograms"
+      "description": "Detailed 90° elbow weight calculation for fan coil, fresh-air and exhaust ductwork.",
+      "alt": "90 degree elbow duct weight calculation table"
     },
     {
       "id": "duct-weight-end-cap",
@@ -624,8 +623,8 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-end-cap.svg",
       "title": "Azizi Project end cap calculation",
-      "description": "Detailed end cap weight calculation by fan coil unit, totaling 42.59 kg.",
-      "alt": "End cap duct weight calculation table totaling 42.59 kilograms"
+      "description": "Detailed end cap weight calculation by fan coil unit.",
+      "alt": "End cap duct weight calculation table"
     }
   ]
 }
