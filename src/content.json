@@ -1,0 +1,516 @@
+{
+  "site": {
+    "url": "https://zahrantarek.github.io",
+    "brandMark": "ZT",
+    "brandName": "Zahran Tarek",
+    "brandRole": "Mechanical BIM"
+  },
+  "pages": {
+    "home": {
+      "title": "Zahran Tarek | Mechanical BIM Engineer",
+      "description": "Portfolio of Zahran Tarek, Mechanical BIM Engineer in Cairo: Revit MEP modeling, HVAC, plumbing and fire-protection documentation, shop drawings and MEP coordination."
+    },
+    "about": {
+      "title": "About | Zahran Tarek",
+      "description": "Mechanical BIM Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery."
+    },
+    "projects": {
+      "title": "Projects | Zahran Tarek",
+      "description": "Selected projects across residential, industrial and commercial building services: HVAC, plumbing, fire protection and quantity take-off."
+    },
+    "gallery": {
+      "title": "Technical Drawing Gallery | Zahran Tarek",
+      "description": "Selected HVAC, plumbing and fire-protection drawings with technical notes, dimensions and installation details."
+    },
+    "skills": {
+      "title": "Skills | Zahran Tarek",
+      "description": "BIM software and engineering skills: Revit MEP, Navisworks, LOD 400 modeling, HVAC, plumbing, fire protection, shop drawings and quantity take-off."
+    },
+    "contact": {
+      "title": "Contact | Zahran Tarek",
+      "description": "Contact details for Zahran Tarek, Mechanical BIM Engineer based in Cairo, Egypt."
+    },
+    "notFound": {
+      "title": "Page not found | Zahran Tarek",
+      "description": "This page does not exist."
+    }
+  },
+  "nav": {
+    "links": [
+      {
+        "to": "/",
+        "label": "Home"
+      },
+      {
+        "to": "/about",
+        "label": "About"
+      },
+      {
+        "to": "/projects",
+        "label": "Projects"
+      },
+      {
+        "to": "/gallery",
+        "label": "Gallery"
+      },
+      {
+        "to": "/skills",
+        "label": "Skills"
+      },
+      {
+        "to": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "pdfButton": "PDF portfolio",
+    "pdfButtonMobile": "Download PDF portfolio",
+    "openMenuLabel": "Open navigation menu",
+    "closeMenuLabel": "Close navigation menu"
+  },
+  "footer": {
+    "line1": "Zahran Tarek, Mechanical BIM Engineer",
+    "line2": "HVAC, Firefighting and Plumbing | MEP Coordination · Cairo, Egypt",
+    "note": "Client, project and company details are removed from all drawings shown on this site.",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "pdfLabel": "PDF portfolio"
+  },
+  "profile": {
+    "name": "Zahran Tarek",
+    "title": "Mechanical BIM Engineer",
+    "subtitle": "HVAC, Firefighting and Plumbing | MEP Coordination",
+    "intro": "Mechanical BIM Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery. My work includes Revit MEP modeling, HVAC, plumbing and fire-protection documentation, shop drawings, coordination with architectural and structural models, and supporting engineering calculations and quantity take-offs.",
+    "education": "B.Sc. Mechanical Engineering, Modern Academy for Engineering, 2024",
+    "location": "Cairo, Egypt",
+    "phone": "+20 115 516 9314",
+    "phoneHref": "tel:+201155169314",
+    "email": "Zahrantarek91@gmail.com",
+    "emailHref": "mailto:Zahrantarek91@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/zahrantarek/",
+    "pdfFile": "/Zahran_Tarek_Portfolio.pdf",
+    "pdfDownloadName": "Zahran_Tarek_Portfolio.pdf"
+  },
+  "home": {
+    "eyebrow": "Engineering portfolio",
+    "primaryButton": "View projects",
+    "pdfButton": "Download PDF portfolio",
+    "contactButton": "Contact",
+    "heroImage": "/images/hero-mep-model.webp",
+    "heroAlt": "Revit MEP 3D model of a building showing HVAC ductwork and plumbing services coordinated with the structural model",
+    "heroCaption": "Revit MEP 3D model of a building with HVAC ductwork and plumbing services coordinated against the structural model.",
+    "metrics": [
+      {
+        "kind": "projects",
+        "label": "Projects shown"
+      },
+      {
+        "kind": "drawings",
+        "label": "Technical samples"
+      },
+      {
+        "kind": "disciplines",
+        "label": "Work categories"
+      }
+    ],
+    "featuredEyebrow": "Selected work",
+    "featuredHeading": "Selected projects",
+    "viewAllLink": "View all {projects} projects",
+    "projectLink": "View project",
+    "drawingCount": "{count} drawings",
+    "capabilitiesEyebrow": "Core capabilities",
+    "capabilitiesHeading": "BIM and engineering documentation",
+    "capabilitiesText": "I produce coordinated mechanical models and construction documentation for HVAC, plumbing and fire-protection systems, including shop drawings, equipment details, installation layouts and supporting engineering calculations.",
+    "skillsLink": "Skills and software",
+    "bimColumnHeading": "BIM and coordination",
+    "designColumnHeading": "Engineering and technical office"
+  },
+  "about": {
+    "eyebrow": "About",
+    "heading": "Mechanical Engineering Across Site, Technical Office and BIM Delivery",
+    "paragraphs": [
+      "I am a Cairo-based Mechanical Engineer with experience across MEP site installation, mechanical technical office work and BIM delivery.",
+      "My work focuses on HVAC, plumbing and fire-protection systems. I use Revit MEP to develop mechanical models and shop drawings, coordinate service routes with architectural and structural models, and prepare supporting engineering calculations, schedules and quantity take-offs."
+    ],
+    "focusHeading": "Focus areas",
+    "focusAreas": [
+      {
+        "title": "Site Installation",
+        "description": "Mechanical MEP installation, field coordination and implementation support in accordance with project requirements."
+      },
+      {
+        "title": "Technical Office",
+        "description": "Tender documentation, BOQ preparation, quantity take-offs, equipment selection, technical submittals and mechanical shop drawings."
+      },
+      {
+        "title": "BIM",
+        "description": "Revit MEP modeling, LOD 400 mechanical detailing, custom equipment families and coordination with architectural and structural models."
+      }
+    ],
+    "educationHeading": "Education",
+    "noteHeading": "About the drawings on this site",
+    "noteText": "The drawings on this site are a sample of my work. Client names, project names, addresses, logos, stamps, signatures and drawing references have been removed. Notes, key plans, legends, dimensions, sizes and schedules are unchanged."
+  },
+  "projectsPage": {
+    "eyebrow": "Projects",
+    "heading": "Selected projects",
+    "intro": "Selected projects across residential, industrial and commercial building services. Each project highlights the systems covered and the technical drawings or models I contributed to.",
+    "projectLink": "View project",
+    "drawingCount": "{count} drawings"
+  },
+  "projectPage": {
+    "backLink": "All projects",
+    "scopeLabel": "My Contribution",
+    "systemsLabel": "Systems Covered",
+    "drawingsHeading": "Technical Deliverables",
+    "notFoundHeading": "Project not found",
+    "notFoundText": "That project does not exist.",
+    "notFoundLink": "Back to projects",
+    "scopeLabelUnverified": "Scope"
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "heading": "Technical Drawing Gallery",
+    "intro": "Browse selected HVAC, plumbing and fire-protection drawings. Open any drawing to inspect its technical notes, dimensions and installation details.",
+    "filterAll": "All",
+    "countLabel": "{shown} of {total} drawings",
+    "openLightbox": "Enlarge",
+    "openFullSize": "Open full size",
+    "lightboxClose": "Close",
+    "lightboxPrev": "Previous drawing",
+    "lightboxNext": "Next drawing",
+    "lightboxZoomIn": "Zoom to 100%",
+    "lightboxZoomOut": "Fit to screen",
+    "projectLabel": "Project"
+  },
+  "skillsPage": {
+    "eyebrow": "Skills",
+    "heading": "Software and engineering skills",
+    "bimHeading": "BIM and software",
+    "designHeading": "Engineering and technical office",
+    "bim": [
+      "Autodesk Revit MEP",
+      "Autodesk Navisworks",
+      "Autodesk Construction Cloud",
+      "LOD 400 Mechanical BIM Modeling",
+      "Custom Mechanical Revit Families",
+      "MEP Coordination with Architectural and Structural Models"
+    ],
+    "design": [
+      "HVAC Systems: Chilled Water, DX and Ventilation",
+      "Plumbing and Underground Drainage",
+      "Fire Protection: Firefighting and FM-200 Clean-Agent Systems",
+      "Mechanical Shop Drawings and Penetration Layouts",
+      "Engineering Calculations: Air Balance, External Static Pressure (ESP) and Stair Pressurization",
+      "BOQ Preparation, Quantity Take-Off, Equipment Selection and Technical Submittals"
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "heading": "Get in touch",
+    "intro": "For employment opportunities, freelance assignments or project-related enquiries, please feel free to contact me.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "linkedinLabel": "LinkedIn",
+    "locationLabel": "Location",
+    "pdfButton": "Download PDF portfolio"
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "text": "The page you are looking for does not exist.",
+    "link": "Back to home"
+  },
+  "tags": {
+    "hvac": "HVAC",
+    "plumbing": "Plumbing",
+    "fire": "Fire protection",
+    "takeoff": "Quantity take-off"
+  },
+  "projects": [
+    {
+      "slug": "residential-plumbing",
+      "title": "Residential Plumbing & Penetration Coordination",
+      "category": "Plumbing",
+      "buildingType": "Multi-family residential development",
+      "scope": "Drainage sleeve setting-out for the structural pour, underground sanitary routing around foundation footings, and Level 2 plumbing layouts. I prepared the sheets shown here.",
+      "summary": "Plumbing documentation for a multi-family residential development, covering drainage sleeve setting-out, underground sanitary routing around foundation footings and Level 2 plumbing layouts.",
+      "systems": "Sanitary drainage and domestic plumbing",
+      "cover": "residential-plumbing-sleeve-plan",
+      "verified": true
+    },
+    {
+      "slug": "apartment-hvac-duct-set",
+      "title": "Apartment HVAC Duct Set",
+      "category": "HVAC",
+      "buildingType": "Multi-family residential building",
+      "scope": "Duct and refrigerant-piping shop drawings for the apartment levels: fan coil unit connections, flexible supply branches, exhaust and outdoor-air runs, fire/smoke dampers, bottom-of-duct levels and setting-out dimensions. I modeled and documented the apartment ductwork within the project BIM team.",
+      "summary": "Apartment-level HVAC documentation for a multi-family residential building, covering typical cluster duct layouts, corridor fan coil connections with fire/smoke dampers, and the amenity area duct and refrigerant-piping layouts.",
+      "systems": "Ducted fan coil units, outdoor air, bathroom exhaust, refrigerant piping",
+      "cover": "apartment-cluster-duct-layout",
+      "verified": true
+    },
+    {
+      "slug": "pharmaceutical-facility",
+      "title": "Pharmaceutical Facility HVAC Plant & Distribution",
+      "category": "HVAC",
+      "buildingType": "Pharmaceutical manufacturing facility",
+      "scope": "Rooftop AHU arrangements, chilled-water distribution, vertical duct risers and the stair-pressurization duct isometric used for the fan calculation. I prepared the sheets shown here.",
+      "summary": "HVAC documentation for a pharmaceutical manufacturing facility, including rooftop AHU arrangements, chilled-water distribution, vertical duct riser sections and stair-pressurization duct details.",
+      "systems": "Chilled water, rooftop AHUs, ventilation and stair pressurization",
+      "cover": "pharma-chilled-water-roof-plan",
+      "verified": true
+    },
+    {
+      "slug": "commercial-kitchen",
+      "title": "Commercial Kitchen Ventilation Layout",
+      "category": "HVAC",
+      "buildingType": "Commercial central kitchen",
+      "scope": "Main-level supply, exhaust and outdoor-air ductwork shop drawing. I prepared the sheet shown here.",
+      "summary": "Ventilation shop drawing showing the main-level supply, exhaust and outdoor-air distribution, with duct dimensions and airflow annotations.",
+      "systems": "Kitchen supply, exhaust and outdoor-air ventilation",
+      "cover": "kitchen-main-level-ventilation",
+      "verified": true
+    },
+    {
+      "slug": "fire-pump-room",
+      "title": "Fire Pump Room & Water Tank Layout",
+      "category": "Fire protection",
+      "buildingType": "Fire pump room with water tank",
+      "scope": "Layout plan and elevation of the pump set, headers and water tank. I prepared the sheets shown here.",
+      "summary": "Fire pump room documentation showing the water tank, electric, diesel and jockey pumps, suction and discharge headers, associated valves and building connection.",
+      "systems": "Fire pump set, water tank and firefighting pipework",
+      "cover": "fire-pump-room-layout",
+      "verified": true
+    },
+    {
+      "slug": "fm200-room",
+      "title": "FM-200 Clean-Agent Room Layout",
+      "category": "Fire protection",
+      "buildingType": "FM200 protected room",
+      "scope": "Equipment and detection layout of a clean-agent protected room. I prepared the sheet shown here.",
+      "summary": "Equipment arrangement for an FM-200 protected room, showing the agent cylinder, solenoid valve, discharge pipework, nozzle, detection devices and fire alarm components.",
+      "systems": "FM-200 clean agent, detection and alarm devices",
+      "cover": "fm200-room-overview",
+      "verified": true
+    },
+    {
+      "slug": "quantity-take-off",
+      "title": "Plumbing & Drainage Quantity Take-Off",
+      "category": "Quantity take-off",
+      "buildingType": "Residential building",
+      "scope": "Item counts and pipe lengths taken from a residential floor plan and site drainage plan. I prepared the sheet shown here.",
+      "summary": "Residential plumbing and site-drainage quantity take-off, covering drainage items, associated equipment and pipe lengths summarized in an item schedule.",
+      "systems": "Plumbing and site drainage",
+      "cover": "plumbing-quantity-takeoff",
+      "verified": true
+    }
+  ],
+  "drawings": [
+    {
+      "id": "residential-plumbing-sleeve-plan",
+      "project": "residential-plumbing",
+      "tag": "plumbing",
+      "file": "/images/residential-plumbing-sleeve-plan.webp",
+      "title": "Drainage sleeve plan",
+      "description": "Tagged sleeve locations for WC, shower and lavatory drainage connections, prepared for structural slab coordination.",
+      "alt": "Plumbing floor plan with tagged drainage sleeves at each bathroom group"
+    },
+    {
+      "id": "residential-underground-sanitary-footings",
+      "project": "residential-plumbing",
+      "tag": "plumbing",
+      "file": "/images/residential-underground-sanitary-footings.webp",
+      "title": "Underground sanitary routing around footings",
+      "description": "Underground sanitary routing with invert-level annotations and branch adjustments to maintain clearance above foundation footings.",
+      "alt": "Underground sanitary plumbing routing with invert levels and notes on raising branches above the footings"
+    },
+    {
+      "id": "residential-level2-plumbing-overall",
+      "project": "residential-plumbing",
+      "tag": "plumbing",
+      "file": "/images/residential-level2-plumbing-overall.webp",
+      "title": "Level 2 plumbing overall plan",
+      "description": "Overall Level 2 plumbing layout across the building footprint, with the structural grid references retained.",
+      "alt": "Overall Level 2 plumbing plan of a multi-family residential building with grid lines A to F and 1 to 21"
+    },
+    {
+      "id": "residential-level2-technical-panel",
+      "project": "residential-plumbing",
+      "tag": "plumbing",
+      "file": "/images/residential-level2-technical-panel.webp",
+      "title": "Level 2 sheet technical panel",
+      "description": "Sheet panel of the Level 2 plumbing drawing: key plan, plumbing legend, revision table, drawing title, scale and dates, with client, project, site and personnel fields removed.",
+      "alt": "Technical panel of the Level 2 plumbing sheet with key plan, plumbing legend, revision table and title block"
+    },
+    {
+      "id": "pharma-chilled-water-roof-plan",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-chilled-water-roof-plan.webp",
+      "title": "Chilled-water roof plan",
+      "description": "Roof-level chilled-water distribution serving the rooftop AHUs, with equipment tags, pipe sizes and flow information.",
+      "alt": "Roof plan showing chilled-water piping to rooftop air handling units"
+    },
+    {
+      "id": "pharma-rooftop-ahu-section",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-rooftop-ahu-section.webp",
+      "title": "Rooftop AHU section and duct routing",
+      "description": "Section detail showing rooftop AHU arrangements, duct connections, dampers, access provisions and support bases.",
+      "alt": "Section drawing of rooftop air handling units with duct routing and bases"
+    },
+    {
+      "id": "pharma-vertical-duct-risers",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-vertical-duct-risers.webp",
+      "title": "Vertical duct riser sections",
+      "description": "Duct riser sections showing vertical routes, duct dimensions and the air handling unit each riser serves.",
+      "alt": "Vertical duct riser sections with duct sizes and levels"
+    },
+    {
+      "id": "pharma-stair-fan-duct-isometric",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-stair-fan-duct-isometric.webp",
+      "title": "Stair pressurization fan duct isometric",
+      "description": "Isometric detail of the stair-pressurization fan duct, including the transition, elbows, motorized volume damper and terminal connection.",
+      "alt": "3D duct isometric with the transition, three elbows, motorized volume damper and air register labelled"
+    },
+    {
+      "id": "kitchen-main-level-ventilation",
+      "project": "commercial-kitchen",
+      "tag": "hvac",
+      "file": "/images/kitchen-main-level-ventilation.webp",
+      "title": "Main level kitchen ventilation layout",
+      "description": "Main-level supply, exhaust and outdoor-air duct distribution with duct dimensions and airflow annotations.",
+      "alt": "Main level commercial kitchen ventilation duct layout"
+    },
+    {
+      "id": "fire-pump-room-layout",
+      "project": "fire-pump-room",
+      "tag": "fire",
+      "file": "/images/fire-pump-room-layout.webp",
+      "title": "Fire pump room and water tank layout",
+      "description": "Pump-room plan showing the water tank, electric, diesel and jockey pumps, headers, valves and associated pipework.",
+      "alt": "Fire pump room and water tank layout plan"
+    },
+    {
+      "id": "fire-pump-room-elevation",
+      "project": "fire-pump-room",
+      "tag": "fire",
+      "file": "/images/fire-pump-room-elevation.webp",
+      "title": "Fire pump room elevation",
+      "description": "Elevation showing the pump set, headers, suction and discharge connections and pressure-relief pipework.",
+      "alt": "Elevation drawing of a fire pump room with pump set and headers"
+    },
+    {
+      "id": "fm200-room-overview",
+      "project": "fm200-room",
+      "tag": "fire",
+      "file": "/images/fm200-room-overview.webp",
+      "title": "FM200 protected room overview",
+      "description": "3D equipment arrangement identifying the agent cylinder, solenoid valve, discharge pipework, nozzle and detection and alarm devices.",
+      "alt": "3D overview of an FM200 protected room with piping and detection devices"
+    },
+    {
+      "id": "plumbing-quantity-takeoff",
+      "project": "quantity-take-off",
+      "tag": "takeoff",
+      "file": "/images/plumbing-quantity-takeoff.webp",
+      "title": "Plumbing and drainage quantity take-off",
+      "description": "Residential floor plan annotated with drainage items, pipe lengths and a supporting quantity schedule.",
+      "alt": "Residential floor plan marked up for plumbing quantity take-off with an item count schedule"
+    },
+    {
+      "id": "apartment-cluster-duct-layout",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-cluster-duct-layout.webp",
+      "title": "Typical apartment cluster duct layout",
+      "description": "Duct layout across a typical apartment cluster: fan coil units, flexible supply branches, exhaust runs to the facade and corridor supply, with bottom-of-duct levels and fire/smoke damper tags.",
+      "alt": "Apartment duct layout with fan coil units, flexible supply branches, exhaust and outdoor-air runs and bottom-of-duct levels"
+    },
+    {
+      "id": "apartment-corridor-fcu-enlarged",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-corridor-fcu-enlarged.webp",
+      "title": "Corridor fan coil and fire/smoke damper detail",
+      "description": "Enlarged corridor area showing fan coil connections, fire/smoke dampers, outdoor-air and exhaust connections, duct sizes and bottom-of-duct levels.",
+      "alt": "Enlarged corridor detail with fan coil connections, fire/smoke dampers, outdoor-air and exhaust ducts and duct sizes"
+    },
+    {
+      "id": "apartment-amenity-duct-layout",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-amenity-duct-layout.webp",
+      "title": "Amenity area duct layout",
+      "description": "Amenity level duct layout with supply, return, outdoor air and exhaust systems, fan coil units, duct sizes and elevations.",
+      "alt": "Amenity level duct layout with supply, return, outdoor-air and exhaust systems and fan coil units"
+    },
+    {
+      "id": "apartment-refrigerant-piping-amenity",
+      "project": "apartment-hvac-duct-set",
+      "tag": "hvac",
+      "file": "/images/apartment-refrigerant-piping-amenity.webp",
+      "title": "Refrigerant piping at fan coil units",
+      "description": "Refrigerant piping layout at fan coil units 1-1 and 1-2: 2 in. lines, bottom-of-pipe levels, risers and setting-out dimensions.",
+      "alt": "Refrigerant piping layout at two fan coil units with 2 in. lines, bottom-of-pipe levels and risers"
+    },
+    {
+      "id": "pharma-ahu-valve-connection-3d",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-ahu-valve-connection-3d.webp",
+      "title": "AHU chilled-water valve connection, 3D detail",
+      "description": "3D detail of the chilled-water connection to a rooftop air handling unit: gate, balance and two-way valves, strainer, thermometer, pressure gauge, water drain, flexible connections and insulated mains.",
+      "alt": "3D detail of an air handling unit chilled-water connection with valves, strainer, thermometer and pressure gauge labelled"
+    },
+    {
+      "id": "pharma-chw-duct-combined-support",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-chw-duct-combined-support.webp",
+      "title": "Combined chilled-water and duct support detail",
+      "description": "3D detail of the 8 in. chilled-water mains and insulated ductwork running on a shared steel support frame with wooden pipe supports and steel columns.",
+      "alt": "3D detail of insulated chilled-water mains and ductwork on a shared steel support frame"
+    },
+    {
+      "id": "pharma-lab-exhaust-fan-isometric",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-lab-exhaust-fan-isometric.webp",
+      "title": "Laboratory exhaust fan isometric",
+      "description": "Roof-level isometric of the laboratory exhaust fan sets with their inlet and discharge ductwork and supports.",
+      "alt": "Roof-level 3D isometric of laboratory exhaust fan sets with inlet and discharge ductwork"
+    },
+    {
+      "id": "pharma-room-pressure-cascade",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-room-pressure-cascade.webp",
+      "title": "Room pressure cascade and air balance schedule",
+      "description": "Room-by-room schedule for one air handling unit: room dimensions and volume, leakage area, air changes per hour, supply air, room pressure and door leakage airflow.",
+      "alt": "Room-by-room air balance schedule with room dimensions, leakage area, air changes, supply air and room pressures"
+    },
+    {
+      "id": "pharma-stair-core-model",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-stair-core-model.webp",
+      "title": "Stair core model with level datums",
+      "description": "3D stair core model with the floor levels and elevations used for the stair pressurization calculation.",
+      "alt": "3D stair core model with roof, second, first and ground floor levels and elevations"
+    },
+    {
+      "id": "pharma-stair-pressurization-esp",
+      "project": "pharmaceutical-facility",
+      "tag": "hvac",
+      "file": "/images/pharma-stair-pressurization-esp.webp",
+      "title": "Stair pressurization and ESP calculation",
+      "description": "Stair pressurization airflow at 25 Pa for two fans, and the duct-system pressure loss build-up with the calculated external static pressure including a 30% safety factor.",
+      "alt": "Tables of stair pressurization airflow at 25 Pa and duct-system pressure loss for the fan selection"
+    }
+  ]
+}
