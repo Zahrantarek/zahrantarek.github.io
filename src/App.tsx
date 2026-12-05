@@ -282,6 +282,7 @@ function Home() {
         <div className={`${wrap} relative grid items-center gap-14 py-16 lg:grid-cols-12 lg:py-24`}>
           <div className="lg:col-span-6">
             <Reveal>
+              <img src={c.profile.photo} alt={c.profile.photoAlt} className="mb-7 h-28 w-28 rounded-full border-4 border-card object-cover shadow-xl shadow-black/20 ring-1 ring-border sm:h-32 sm:w-32" />
               <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_0_5px_color-mix(in_oklch,var(--color-primary)_18%,transparent)]" />
                 <Ed k="home.eyebrow" /> · <Ed k="profile.location" />
@@ -513,6 +514,7 @@ function About() {
         </Reveal>
         <Reveal delay={100}>
           <aside className="rounded-[1.75rem] border border-border bg-card p-7 shadow-sm">
+            <img src={c.profile.photo} alt={c.profile.photoAlt} className="mb-7 aspect-square w-full rounded-[1.25rem] object-cover object-top" />
             <GraduationCap className="h-8 w-8 text-accent" />
             <Ed k="about.educationHeading" as="h2" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary" />
             <Ed k="profile.education" as="p" className="mt-3 block leading-7" />
