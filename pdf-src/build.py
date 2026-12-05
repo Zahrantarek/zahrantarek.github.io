@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the unified 26-page portfolio PDF HTML from the approved sample design."""
+"""Build the unified 21-page portfolio PDF HTML from the approved sample design."""
 import json, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'pdf-src'
@@ -9,7 +9,7 @@ sample = (SRC / 'sample.html').read_text()
 head, rest = sample.split('<body>', 1)
 sections = rest.split('<section class="page ')
 # sections[1]=cover, [2]=profile, [3]=contents, [4]=rovan
-def sec(i): return ('<section class="page ' + sections[i].split('</section>')[0] + '</section>').replace('/ 22','/ 26').replace('18–21','18–25').replace('<span>zahrantarek.github.io</span>','<span><a href="https://zahrantarek.github.io/">zahrantarek.github.io</a></span>').replace('<span>Zahrantarek91@gmail.com</span>','<span><a href="mailto:Zahrantarek91@gmail.com">Zahrantarek91@gmail.com</a></span>')
+def sec(i): return ('<section class="page ' + sections[i].split('</section>')[0] + '</section>').replace('/ 22','/ 21').replace('18–21','18–20').replace('<span>zahrantarek.github.io</span>','<span><a href="https://zahrantarek.github.io/">zahrantarek.github.io</a></span>').replace('<span>Zahrantarek91@gmail.com</span>','<span><a href="mailto:Zahrantarek91@gmail.com">Zahrantarek91@gmail.com</a></span>')
 extra_css = """a{color:inherit;text-decoration:none}
 
 .evidence-grid{display:grid;gap:5mm;margin-top:6mm}
@@ -53,7 +53,7 @@ head = head.replace('</style>', extra_css + '</style>').replace('Stage 3 Samples
 
 def esc(s): return html.escape(s, quote=False)
 def footer(label, page):
-    return f'<div class="footer"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>{esc(label)}</span><span>{page:02d} / 26</span></div>'
+    return f'<div class="footer"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>{esc(label)}</span><span>{page:02d} / 21</span></div>'
 def header(slug, num, label=None):
     p = projects[slug]
     return (f'<div class="eyebrow">Project {num:02d} · {esc(p["category"])}</div>'
@@ -219,20 +219,24 @@ pages.append(page(
     + notes([('Method', 'Itemized by fan coil unit and fresh air / exhaust duct; sheet area and thickness converted to weight, including corners and clamps on straight duct and fittings.')], 1) + '</div></div>',
     'Azizi Project', 18))
 # 19-21 Azizi sheets
-def azizi_page(item, num):
-    i, t, d = item
-    return page(header('azizi-project', 8) + '<div class="evidence-grid" style="grid-template-columns:1fr">' + fig(i, t, d, 128) + '</div>', 'Azizi Project', num)
-for _num, _item in enumerate([
-    ('duct-weight-summary', 'Duct weight summary', 'Measured duct weight by straight duct, elbows, reducers, take-offs and end caps: 4,276.24 kg total, or 4,618.34 kg including 8% scrap.'),
-    ('duct-weight-straight-duct-1', 'Straight duct calculation — sheet 1', 'Detailed straight-duct weight calculation for FCU-01 to FCU-06, including duct dimensions, sheet area, sheet weight, clamps and corners.'),
-    ('duct-weight-straight-duct-2', 'Straight duct calculation — sheet 2', 'Detailed straight-duct weight calculation for FCU-07 to FCU-10, fresh-air and exhaust ductwork, totaling 3,324.82 kg.'),
-    ('duct-weight-reducer', 'Reducer calculation', 'Detailed reducer weight calculation by fan coil unit and fresh-air ductwork, totaling 537.28 kg.'),
-    ('duct-weight-take-off', 'Take-off calculation', 'Detailed take-off weight calculation by fan coil unit and fresh-air ductwork, totaling 120.51 kg.'),
-    ('duct-weight-elbow-90', '90° elbow calculation', 'Detailed 90° elbow weight calculation for fan coil, fresh-air and exhaust ductwork, totaling 251.03 kg.'),
-    ('duct-weight-end-cap', 'End cap calculation', 'Detailed end cap weight calculation by fan coil unit, totaling 42.59 kg.')], start=19):
-    pages.append(azizi_page(_item, _num))
+# Azizi merged pages per Zahran: summary + straight duct sheet 1 on one page
+# (straight duct sheet 2 removed), then reducer/take-off/elbow/end cap on one page.
+pages.append(page(
+    header('azizi-project', 8) +
+    '<div class="evidence-grid" style="grid-template-columns:1fr">' +
+    fig('duct-weight-summary', 'Duct weight summary', 'Measured duct weight by straight duct, elbows, reducers, take-offs and end caps: 4,276.24 kg total, or 4,618.34 kg including 8% scrap.', 48) +
+    fig('duct-weight-straight-duct-1', 'Straight duct calculation', 'Detailed straight-duct weight calculation including duct dimensions, sheet area, sheet weight, clamps and corners.', 72) +
+    '</div>', 'Azizi Project', 19))
+pages.append(page(
+    header('azizi-project', 8) +
+    '<div class="evidence-grid" style="grid-template-columns:1fr 1fr">' +
+    fig('duct-weight-reducer', 'Reducer calculation', 'Totaling 537.28 kg.', 58) +
+    fig('duct-weight-take-off', 'Take-off calculation', 'Totaling 120.51 kg.', 58) +
+    fig('duct-weight-elbow-90', '90° elbow calculation', 'Totaling 251.03 kg.', 58) +
+    fig('duct-weight-end-cap', 'End cap calculation', 'Totaling 42.59 kg.', 58) +
+    '</div>', 'Azizi Project', 20))
 
-# 22 closing
+# 21 closing
 skills_bim = ''.join(f'<span class="chip">{esc(x)}</span>' for x in content['skillsPage']['bim'])
 skills_eng = ''.join(f'<li>{esc(x)}</li>' for x in content['skillsPage']['design'])
 pages.append(f'''<section class="page closing">
@@ -250,7 +254,7 @@ pages.append(f'''<section class="page closing">
 <div><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/zahrantarek/">linkedin.com/in/zahrantarek</a></span></div>
 <div><b>Website</b><span><a href="https://zahrantarek.github.io/">zahrantarek.github.io</a></span></div>
 </div>
-<div class="footer" style="border-top-color:#233544;color:#9DADB9"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>Skills &amp; Contact</span><span>25 / 26</span></div>
+<div class="footer" style="border-top-color:#233544;color:#9DADB9"><span>Zahran Tarek · Mechanical BIM Engineer</span><span>Skills &amp; Contact</span><span>25 / 21</span></div>
 </section>''')
 
 out = head + '<body>' + '\n'.join(pages) + '</body></html>'
