@@ -3,16 +3,16 @@
     "url": "https://zahrantarek.github.io",
     "brandMark": "ZT",
     "brandName": "Zahran Tarek",
-    "brandRole": "Mechanical BIM"
+    "brandRole": "Mechanical BIM/VDC"
   },
   "pages": {
     "home": {
-      "title": "Zahran Tarek | Mechanical BIM Engineer",
-      "description": "Portfolio of Zahran Tarek, Mechanical BIM Engineer in Cairo: Revit MEP modeling, HVAC, plumbing and fire-protection documentation, shop drawings and MEP coordination."
+      "title": "Zahran Tarek | Mechanical BIM/VDC Engineer",
+      "description": "Portfolio of Zahran Tarek, Mechanical BIM/VDC Engineer in Cairo: Revit MEP modeling, multidisciplinary coordination, HVAC, plumbing and fire-protection documentation, shop drawings and clash resolution."
     },
     "about": {
       "title": "About | Zahran Tarek",
-      "description": "Mechanical BIM Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery."
+      "description": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery."
     },
     "projects": {
       "title": "Projects | Zahran Tarek",
@@ -24,11 +24,11 @@
     },
     "skills": {
       "title": "Skills | Zahran Tarek",
-      "description": "BIM software and engineering skills: Revit MEP, Navisworks, LOD 400 modeling, HVAC, plumbing, fire protection, shop drawings and quantity take-off."
+      "description": "BIM/VDC and engineering skills: Revit MEP, model coordination, LOD 400 modeling, HVAC, plumbing, fire protection, shop drawings and quantity take-off."
     },
     "contact": {
       "title": "Contact | Zahran Tarek",
-      "description": "Contact details for Zahran Tarek, Mechanical BIM Engineer based in Cairo, Egypt."
+      "description": "Contact details for Zahran Tarek, Mechanical BIM/VDC Engineer based in Cairo, Egypt."
     },
     "notFound": {
       "title": "Page not found | Zahran Tarek",
@@ -69,7 +69,7 @@
     "themeLabel": "Toggle color theme"
   },
   "footer": {
-    "line1": "Zahran Tarek, Mechanical BIM Engineer",
+    "line1": "Zahran Tarek, Mechanical BIM/VDC Engineer",
     "line2": "HVAC, Firefighting and Plumbing | MEP Coordination · Cairo, Egypt",
     "note": "Client and company details are removed from drawings; named projects are shown with approval.",
     "emailLabel": "Email",
@@ -78,11 +78,11 @@
   },
   "profile": {
     "name": "Zahran Tarek",
-    "title": "Mechanical BIM Engineer",
+    "title": "Mechanical BIM/VDC Engineer",
     "subtitle": "HVAC, Firefighting and Plumbing | MEP Coordination",
     "photo": "/images/zahran-tarek.svg",
-    "photoAlt": "Portrait of Zahran Tarek, Mechanical BIM Engineer",
-    "intro": "Mechanical BIM Engineer with three years of experience spanning MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems, including shop drawings, supporting calculations, and quantity take-offs.",
+    "photoAlt": "Portrait of Zahran Tarek, Mechanical BIM/VDC Engineer",
+    "intro": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems — resolving clashes against architecture and structure before they reach site.",
     "education": "B.Sc. Mechanical Engineering, Modern Academy for Engineering, 2024",
     "location": "Cairo, Egypt",
     "phone": "+20 115 516 9314",
@@ -94,13 +94,13 @@
     "pdfDownloadName": "Zahran_Tarek_Portfolio.pdf"
   },
   "home": {
-    "eyebrow": "Mechanical BIM portfolio",
+    "eyebrow": "Mechanical BIM/VDC portfolio",
     "primaryButton": "View projects",
     "pdfButton": "Download PDF portfolio",
     "contactButton": "Contact",
     "heroImage": "/images/hero-mep-model.webp",
     "heroAlt": "Revit MEP 3D model of a building showing HVAC ductwork and plumbing services coordinated with the structural model",
-    "heroCaption": "Revit MEP 3D model of a building with HVAC ductwork and plumbing services coordinated against the structural model.",
+    "heroCaption": "Coordinated Revit MEP model.",
     "metrics": [
       {
         "kind": "projects",
@@ -111,8 +111,8 @@
         "label": "Work categories"
       }
     ],
-    "featuredEyebrow": "Selected work",
-    "featuredHeading": "Coordinated models. Buildable documentation.",
+    "featuredEyebrow": "All projects",
+    "featuredHeading": "All eight projects, coordinated end to end.",
     "viewAllLink": "View all {projects} projects",
     "projectLink": "View project",
     "capabilitiesEyebrow": "Core capabilities",
@@ -137,6 +137,88 @@
     "workflowEyebrow": "How I work",
     "workflowHeading": "Connected across site, office, and model",
     "workflowText": "Experience in installation and technical-office delivery informs how I model, coordinate, and document mechanical systems for construction."
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "heading": "Site, technical office, then BIM/VDC delivery.",
+    "items": [
+      {
+        "role": "Mechanical BIM Engineer",
+        "company": "MAX360 for Engineering Services",
+        "period": "Mar 2026 — Present",
+        "text": "Coordinated Revit MEP models, shop drawings and weekly coordination deliverables for HVAC and plumbing packages."
+      },
+      {
+        "role": "Technical Office Engineer (MEP)",
+        "company": "MEP-TEC",
+        "period": "Dec 2024 — Mar 2026",
+        "text": "Mechanical shop drawings, quantity take-offs, technical submittals and equipment selection across HVAC, plumbing and firefighting."
+      },
+      {
+        "role": "Site Engineer (Mechanical MEP)",
+        "company": "Marine MEP contractor",
+        "period": "Jun 2023 — Jun 2024",
+        "text": "Mechanical installation supervision and field coordination — the buildability check behind every model since."
+      }
+    ]
+  },
+  "vdc": {
+    "eyebrow": "Virtual Design & Construction",
+    "heading": "Coordination that resolves clashes before site.",
+    "text": "Multidisciplinary model coordination across HVAC, plumbing, fire protection, architecture and structure — checked crossing by crossing, documented for construction.",
+    "items": [
+      {
+        "title": "Multidisciplinary model coordination",
+        "text": "Federated mechanical models coordinated against architectural, structural and electrical packages in weekly coordination cycles."
+      },
+      {
+        "title": "HVAC & plumbing coordination",
+        "text": "Ductwork, chilled-water, refrigerant and drainage routing resolved in shared ceiling voids and risers."
+      },
+      {
+        "title": "Structural clash detection & resolution",
+        "text": "Services checked against beams, slabs and footings, with rerouting proposed and documented — not just reported."
+      },
+      {
+        "title": "Underground plumbing coordination",
+        "text": "Every pipe invert checked where it passes a footing; clashing runs highlighted, solutions shown in a clash-free set."
+      },
+      {
+        "title": "Builders' work & penetrations",
+        "text": "Drainage sleeve setting-out and penetration layouts issued for structural coordination."
+      },
+      {
+        "title": "Model QA/QC & documentation",
+        "text": "Coordinated shop drawings, schedules and quantity take-offs checked before issue."
+      }
+    ]
+  },
+  "bimDevelopment": {
+    "eyebrow": "BIM Development",
+    "heading": "Tools that make documentation faster.",
+    "text": "Alongside project delivery, I build and experiment with Revit content and automation to cut repetitive documentation work.",
+    "items": [
+      {
+        "title": "Custom Revit families",
+        "text": "Project-specific mechanical families built for accurate LOD 400 modeling, including equipment and accessories."
+      },
+      {
+        "title": "Parametric annotations",
+        "text": "Annotation families and tags developed to keep drawing notes consistent across sheets."
+      },
+      {
+        "title": "Revit API experiments",
+        "text": "Small API studies for extracting model data and checking documentation consistency."
+      },
+      {
+        "title": "pyRevit automation",
+        "text": "pyRevit tools in development for repetitive tagging, sheet and view tasks."
+      },
+      {
+        "title": "Documentation productivity",
+        "text": "Templates, schedules and take-off workflows that shorten the path from model to issued drawing."
+      }
+    ]
   },
   "about": {
     "eyebrow": "About",
@@ -248,7 +330,15 @@
       "title": "Rovan Pharma – Pharmaceutical Facility",
       "category": "HVAC",
       "buildingType": "HVAC, Chilled Water, Firefighting, Purified Water & Compressed Air Systems",
-      "software": ["Revit", "Excel", "AutoCAD", "ASHRAE Duct Fitting", "Duct Sizer", "Pipe Sizer", "Navisworks"],
+      "software": [
+        "Revit",
+        "Excel",
+        "AutoCAD",
+        "ASHRAE Duct Fitting",
+        "Duct Sizer",
+        "Pipe Sizer",
+        "Navisworks"
+      ],
       "scopeItems": [
         "Performed air balancing calculations to achieve the required room pressure differentials across all zones.",
         "Developed custom Revit families to ensure accurate LOD 400 modeling.",
@@ -278,7 +368,12 @@
       "title": "Commercial Kitchen Ventilation Layout",
       "category": "HVAC",
       "buildingType": "Commercial Central Kitchen",
-      "software": ["AutoCAD", "Bluebeam", "Revit", "Duct Sizer"],
+      "software": [
+        "AutoCAD",
+        "Bluebeam",
+        "Revit",
+        "Duct Sizer"
+      ],
       "scopeItems": [
         "Main-level supply duct layout.",
         "Exhaust and outdoor-air distribution.",
@@ -296,7 +391,11 @@
       "title": "Fire Pump Room & Water Tank Layout",
       "category": "Fire protection",
       "buildingType": "Fire Pump Room with Water Tank",
-      "software": ["AutoCAD", "Bluebeam", "Elite"],
+      "software": [
+        "AutoCAD",
+        "Bluebeam",
+        "Elite"
+      ],
       "scopeItems": [
         "Fire pump room layout — water tank, electric, diesel and jockey pumps.",
         "Suction and discharge headers, valves and building connection.",
@@ -315,7 +414,9 @@
       "title": "FM-200 Clean-Agent Room Layout",
       "category": "Fire protection",
       "buildingType": "FM-200 Protected Room",
-      "software": ["Revit"],
+      "software": [
+        "Revit"
+      ],
       "scopeItems": [
         "FM-200 agent cylinder and solenoid valve arrangement.",
         "Discharge pipework and nozzle layout.",
@@ -335,7 +436,11 @@
       "title": "Quantity Take-Off",
       "category": "Quantity take-off",
       "buildingType": "Residential Building & Rovan Pharma",
-      "software": ["AutoCAD", "Excel", "Bluebeam"],
+      "software": [
+        "AutoCAD",
+        "Excel",
+        "Bluebeam"
+      ],
       "scopeItems": [
         "Plumbing and drainage item counts from the residential floor plan.",
         "Pipe length measurement from floor and site drainage plans.",
@@ -355,7 +460,12 @@
       "title": "Azizi Project",
       "category": "Quantity take-off",
       "buildingType": "Office – Phase 2 (Wing D)",
-      "software": ["AutoCAD", "Excel", "Bluebeam", "Duct Sizer"],
+      "software": [
+        "AutoCAD",
+        "Excel",
+        "Bluebeam",
+        "Duct Sizer"
+      ],
       "scopeItems": [
         "Composite duct plan used for duct-weight measurement.",
         "Measured duct weight for straight duct, elbows, reducers, take-offs and end caps.",
@@ -374,7 +484,12 @@
       "title": "Multi-Unit Residential Plumbing & Penetration Coordination",
       "category": "Plumbing",
       "buildingType": "Multi-Unit Residential Building",
-      "software": ["AutoCAD", "Revit", "Excel", "Bluebeam"],
+      "software": [
+        "AutoCAD",
+        "Revit",
+        "Excel",
+        "Bluebeam"
+      ],
       "scopeItems": [
         "Drainage sleeve setting-out for structural coordination.",
         "Underground sanitary routing and coordination around foundation footings."
@@ -396,7 +511,12 @@
       "title": "Multi-Unit Residential HVAC Ductwork & Refrigerant Piping",
       "category": "HVAC",
       "buildingType": "Multi-Unit Residential Building",
-      "software": ["Revit", "Navisworks", "ACC", "Duct Sizer"],
+      "software": [
+        "Revit",
+        "Navisworks",
+        "ACC",
+        "Duct Sizer"
+      ],
       "scopeItems": [
         "Typical apartment HVAC duct layouts.",
         "Refrigerant piping routing between outdoor and indoor units.",

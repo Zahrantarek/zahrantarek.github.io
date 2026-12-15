@@ -43,9 +43,9 @@ function usePageMeta(key: PageKey) {
 const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 const eyebrow = "font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-accent";
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/25";
 const secondaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +57,8 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
       { threshold: 0.12 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    const fallback = setTimeout(() => el.classList.add("is-visible"), 1400);
+    return () => { observer.disconnect(); clearTimeout(fallback); };
   }, []);
   return (
     <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
@@ -70,7 +71,7 @@ function Header() {
   const { c } = useC();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() =>
-    typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark",
+    typeof document !== "undefined" && document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   );
 
   useEffect(() => {
@@ -88,11 +89,11 @@ function Header() {
         <Link to="/" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <Ed
             k="site.brandMark"
-            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-primary font-mono text-sm font-bold tracking-wider text-primary-foreground shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+            className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy font-mono text-sm font-bold tracking-wider text-primary-foreground shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
           />
           <span className="leading-tight">
-            <Ed k="site.brandName" as="span" className="block text-[15px] font-bold tracking-tight" />
-            <Ed k="site.brandRole" as="span" className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground" />
+            <Ed k="site.brandName" as="span" className="block font-display text-[17px] font-bold leading-tight tracking-tight" />
+            <Ed k="site.brandRole" as="span" className="mt-0.5 block font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground" />
           </span>
         </Link>
 
@@ -103,7 +104,7 @@ function Header() {
               to={l.to}
               activeOptions={{ exact: l.to === "/" }}
               activeProps={{ className: "bg-surface text-foreground shadow-inner" }}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition hover:bg-surface hover:text-foreground"
+              className="rounded-full px-4 py-2.5 text-[15px] font-medium text-muted-foreground transition hover:bg-surface hover:text-foreground"
             >
               <Ed k={`nav.links.${i}.label`} />
             </Link>
@@ -123,7 +124,7 @@ function Header() {
           <a
             href={c.profile.pdfFile}
             download={c.profile.pdfDownloadName}
-            className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-foreground shadow-md shadow-primary/20 transition hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary-foreground shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" />
             <Ed k="nav.pdfButton" />
@@ -149,7 +150,7 @@ function Header() {
                 to={l.to}
                 activeOptions={{ exact: l.to === "/" }}
                 activeProps={{ className: "bg-surface text-foreground" }}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground"
+                className="rounded-xl px-4 py-3.5 text-base font-medium text-muted-foreground"
                 onClick={() => setOpen(false)}
               >
                 <Ed k={`nav.links.${i}.label`} />
@@ -177,18 +178,18 @@ function Footer() {
       <div className="engineering-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className={`${wrap} relative grid gap-10 py-12 md:grid-cols-[1.4fr_1fr] md:items-end`}>
         <div>
-          <Ed k="footer.line1" as="p" className="block text-2xl font-bold tracking-tight" />
-          <Ed k="footer.line2" as="p" className="mt-2 block font-mono text-xs uppercase tracking-wider text-muted-foreground" />
-          <Ed k="footer.note" as="p" className="mt-4 block max-w-xl text-sm leading-relaxed text-muted-foreground" />
+          <Ed k="footer.line1" as="p" className="block font-display text-3xl font-bold leading-tight tracking-tight" />
+          <Ed k="footer.line2" as="p" className="mt-2.5 block font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-muted-foreground" />
+          <Ed k="footer.note" as="p" className="mt-4 block max-w-xl text-base leading-7 text-muted-foreground" />
         </div>
         <div className="flex flex-wrap gap-3 md:justify-end">
-          <a href={c.profile.emailHref} className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+          <a href={c.profile.emailHref} className="rounded-full border border-border bg-card px-5 py-3 font-mono text-[13px] font-medium transition hover:border-accent hover:text-accent">
             <Ed k="footer.emailLabel" />
           </a>
-          <a href={c.profile.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+          <a href={c.profile.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-border bg-card px-5 py-3 font-mono text-[13px] font-medium transition hover:border-accent hover:text-accent">
             <Ed k="footer.linkedinLabel" />
           </a>
-          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="rounded-full border border-border bg-card px-4 py-2.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+          <a href={c.profile.pdfFile} download={c.profile.pdfDownloadName} className="rounded-full border border-border bg-card px-5 py-3 font-mono text-[13px] font-medium transition hover:border-accent hover:text-accent">
             <Ed k="footer.pdfLabel" />
           </a>
         </div>
@@ -229,12 +230,12 @@ function NdaPanel({ className = "" }: { className?: string }) {
     <div className={`engineering-grid relative flex items-center justify-center overflow-hidden bg-linear-to-br from-surface via-card to-background ${className}`}>
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-primary/15 blur-3xl" />
-      <div className="relative m-6 flex max-w-sm flex-col items-center rounded-3xl border border-dashed border-accent/40 bg-card/70 px-8 py-9 text-center backdrop-blur">
+      <div className="relative m-6 flex max-w-sm flex-col items-center rounded-xl border border-dashed border-accent/40 bg-card/70 px-8 py-9 text-center backdrop-blur">
         <span className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary">
           <Lock className="h-6 w-6" />
         </span>
-        <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">{c.projectPage.ndaLabel}</p>
-        <p className="mt-3 text-base font-semibold leading-relaxed text-foreground">{c.projectPage.ndaNote}</p>
+        <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">{c.projectPage.ndaLabel}</p>
+        <p className="mt-3 text-[17px] font-semibold leading-[1.65] text-foreground">{c.projectPage.ndaNote}</p>
       </div>
     </div>
   );
@@ -245,14 +246,14 @@ function ProjectCard({ index }: { index: number }) {
   const p = c.projects[index];
   const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings.find((d) => d.project === p.slug);
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
       <Link to="/projects/$slug" params={{ slug: p.slug }} className={`${p.drawingsWithheld ? "" : "drawing-frame "}relative block aspect-[16/10] overflow-hidden border-b border-border`}>
         {p.drawingsWithheld || !cover ? (
           <NdaPanel className="h-full w-full" />
         ) : (
           <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-[1.035]" />
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
           {String(index + 1).padStart(2, "0")} · {p.category}
         </span>
         <span className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -260,31 +261,144 @@ function ProjectCard({ index }: { index: number }) {
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="text-2xl font-bold leading-tight tracking-tight">
+        <h3 className="font-display text-[26px] font-semibold leading-snug tracking-tight">
           <Ed k={`projects.${index}.title`} />
         </h3>
-        <p className="mt-2 text-sm font-medium text-muted-foreground">
+        <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-muted-foreground">
           <Ed k={`projects.${index}.buildingType`} />
         </p>
         <div className="mt-6 flex-1">
-          <Ed k="projectPage.scopeOfWorkLabel" as="h4" className="block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent" />
-          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
-            {p.scopeItems.map((_, itemIndex) => (
+          <Ed k="projectPage.scopeOfWorkLabel" as="h4" className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent" />
+          <ul className="mt-3.5 space-y-3 text-base leading-[1.65] text-muted-foreground">
+            {p.scopeItems.slice(0, 3).map((_, itemIndex) => (
               <li key={itemIndex} className="flex gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
                 <Ed k={`projects.${index}.scopeItems.${itemIndex}`} />
               </li>
             ))}
           </ul>
         </div>
+        {"software" in p && (p.software?.length ?? 0) > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Software used">
+            {(p.software ?? []).slice(0, 4).map((s) => (
+              <li key={s} className="rounded-md bg-surface px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{s}</li>
+            ))}
+          </ul>
+        )}
         <div className="mt-6 flex items-center justify-end border-t border-border pt-5">
-          <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition hover:gap-2.5">
+          <Link to="/projects/$slug" params={{ slug: p.slug }} className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-wider text-primary transition hover:gap-2.5">
             <Ed k="projectsPage.projectLink" />
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
     </article>
+  );
+}
+
+function HeroShowcase() {
+  const { c } = useC();
+  const slides = c.projects
+    .map((project, projectIndex) => ({
+      project,
+      projectIndex,
+      cover: c.drawings.find((d) => d.id === project.cover) ?? c.drawings.find((d) => d.project === project.slug),
+    }))
+    .filter((slide) => !slide.project.drawingsWithheld && slide.cover);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion || slides.length < 2) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActive((current) => (current + 1) % slides.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [active, paused, reducedMotion, slides.length]);
+
+  if (slides.length === 0) return null;
+  const current = slides[active % slides.length];
+
+  return (
+    <div
+      className="relative w-full overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/20 ring-1 ring-border/60"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Project photo showcase"
+      data-hero-showcase
+      data-active-slide={current.project.slug}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => window.setTimeout(() => setPaused(false), 2500)}
+    >
+      <div aria-hidden="true" className="flex items-center justify-between px-5 py-3.5">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">Project showcase</span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-primary" />
+          <span className="h-2 w-2 rounded-full bg-accent" />
+          <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+        </span>
+      </div>
+      <div className="drawing-frame relative aspect-[4/3] w-full overflow-hidden bg-navy sm:aspect-[16/11] lg:aspect-[5/4] xl:aspect-[4/3]">
+        {slides.map((slide, slideIndex) => {
+          const isActive = slideIndex === active;
+          return (
+            <Link
+              key={slide.project.slug}
+              to="/projects/$slug"
+              params={{ slug: slide.project.slug }}
+              aria-hidden={!isActive}
+              aria-label={`View ${slide.project.title}`}
+              tabIndex={isActive ? 0 : -1}
+              data-showcase-slide={slide.project.slug}
+              className={`absolute inset-0 block transition-opacity duration-700 ease-out ${isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"}`}
+            >
+              <img
+                src={slide.cover!.file}
+                alt={slide.cover!.alt}
+                loading={slideIndex === 0 ? "eager" : "lazy"}
+                fetchPriority={slideIndex === 0 ? "high" : "low"}
+                decoding="async"
+                className={`h-full w-full object-cover object-center transition-transform duration-[3800ms] ease-out ${isActive && !reducedMotion ? "scale-[1.03]" : "scale-100"}`}
+              />
+            </Link>
+          );
+        })}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-linear-to-t from-navy/45 to-transparent" />
+      </div>
+
+      <div className="absolute bottom-4 right-4 z-30 flex items-center gap-4 rounded-full bg-navy/70 py-2 pl-4 pr-3 shadow-lg shadow-black/25 backdrop-blur sm:bottom-6 sm:right-6">
+        <span aria-hidden="true" className="font-mono text-[11px] font-semibold tracking-[0.18em] text-white/85">
+          {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+        </span>
+        <div className="flex shrink-0 items-center gap-1.5" aria-label="Choose project photo">
+          {slides.map((slide, slideIndex) => (
+            <button
+              key={slide.project.slug}
+              type="button"
+              onClick={() => setActive(slideIndex)}
+              aria-label={`Show ${slide.project.title}`}
+              aria-current={slideIndex === active ? "true" : undefined}
+              className={`h-2 rounded-full transition-all duration-300 ${slideIndex === active ? "w-7 bg-white" : "w-2 bg-white/40 hover:bg-white/75"}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -297,22 +411,27 @@ function Home() {
   return (
     <div>
       <section className="engineering-grid relative overflow-hidden border-b border-border">
-        <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
-        <div className={`${wrap} relative grid items-center gap-14 py-16 lg:grid-cols-12 lg:py-24`}>
-          <div className="lg:col-span-6">
+        <div className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20`}>
+          <div className="min-w-0">
             <Reveal>
-              <img src={c.profile.photo} alt={c.profile.photoAlt} className="mb-7 h-28 w-28 rounded-full border-4 border-card object-cover shadow-xl shadow-black/20 ring-1 ring-border sm:h-32 sm:w-32" />
               <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_0_5px_color-mix(in_oklch,var(--color-primary)_18%,transparent)]" />
                 <Ed k="home.eyebrow" /> · <Ed k="profile.location" />
               </p>
-              <Ed k="profile.name" as="h1" className="mt-7 block text-6xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-7xl xl:text-8xl" />
-              <p className="gradient-text mt-5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
-                <Ed k="profile.title" />
-              </p>
-              <Ed k="profile.subtitle" as="p" className="mt-3 block font-mono text-xs font-medium uppercase leading-relaxed tracking-[0.18em] text-muted-foreground" />
-              <Ed k="profile.intro" as="p" className="mt-7 block max-w-xl text-base leading-8 text-muted-foreground sm:text-lg" />
+              <div className="mt-8 flex items-center gap-5 sm:gap-7">
+                <div className="relative shrink-0">
+                  <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-full w-full rounded-2xl border border-primary/40" />
+                  <img src={c.profile.photo} alt={c.profile.photoAlt} className="relative h-36 w-28 rounded-2xl border-4 border-card object-cover object-top shadow-xl shadow-black/20 ring-1 ring-border sm:h-48 sm:w-40" />
+                </div>
+                <div className="min-w-0">
+                  <Ed k="profile.name" as="h1" className="block text-5xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-6xl xl:text-7xl" />
+                  <p className="gradient-text mt-4 font-display text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
+                    <Ed k="profile.title" />
+                  </p>
+                  <Ed k="profile.subtitle" as="p" className="mt-3 block font-mono text-[11px] font-medium uppercase leading-relaxed tracking-[0.18em] text-muted-foreground sm:text-xs" />
+                </div>
+              </div>
+              <Ed k="profile.intro" as="p" className="mt-7 block max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg" />
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link to="/projects" className={primaryButton}>
                   <Ed k="home.primaryButton" />
@@ -336,29 +455,9 @@ function Home() {
               </div>
             </Reveal>
           </div>
-
-          <div className="relative lg:col-span-6">
-            <Reveal delay={120}>
-              <div className="relative rounded-[2rem] border border-border bg-card/80 p-3 shadow-2xl shadow-black/20 backdrop-blur">
-                <div className="flex items-center justify-between px-3 pb-3 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  <Ed k="site.brandRole" />
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    <span className="h-2 w-2 rounded-full bg-primary" />
-                    <span className="h-2 w-2 rounded-full bg-accent" />
-                    <span className="h-2 w-2 rounded-full bg-border" />
-                  </span>
-                </div>
-                <div className="drawing-frame overflow-hidden rounded-[1.45rem]">
-                  <img src={c.home.heroImage} alt={c.home.heroAlt} className="block h-auto w-full object-contain" />
-                </div>
-                <div className="glass float-slow absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl border border-border px-5 py-4 shadow-xl">
-                  <Ed k="home.experienceValue" as="span" className="block text-4xl font-bold leading-none text-primary" />
-                  <Ed k="home.experienceLabel" as="span" className="block max-w-[110px] text-xs font-semibold leading-snug" />
-                </div>
-              </div>
-              <Ed k="home.heroCaption" as="p" className="mt-10 block max-w-xl font-mono text-xs leading-relaxed text-muted-foreground" />
-            </Reveal>
-          </div>
+          <Reveal delay={120} className="min-w-0">
+            <HeroShowcase />
+          </Reveal>
         </div>
       </section>
 
@@ -404,7 +503,7 @@ function Home() {
           </div>
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {c.projects.slice(0, 4).map((p, i) => (
+          {c.projects.map((p, i) => (
             <Reveal key={p.slug} delay={i * 70} className="h-full">
               <ProjectCard index={i} />
             </Reveal>
@@ -412,7 +511,71 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/60">
+      <section id="vdc" className="border-y border-border bg-navy text-white">
+        <div className={`${wrap} py-20 lg:py-24`}>
+          <Reveal>
+            <div className="max-w-3xl">
+              <Ed k="vdc.eyebrow" as="p" className="block font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300" />
+              <Ed k="vdc.heading" as="h2" className="mt-3 block text-4xl font-bold leading-tight text-white sm:text-5xl" />
+              <Ed k="vdc.text" as="p" className="mt-5 block leading-8 text-slate-300" />
+            </div>
+          </Reveal>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
+            {c.vdc.items.map((_, i) => (
+              <div key={i} className="bg-navy p-7">
+                <span className="font-mono text-sm font-bold text-sky-300">{String(i + 1).padStart(2, "0")}</span>
+                <Ed k={`vdc.items.${i}.title`} as="h3" className="mt-4 block text-xl font-bold leading-snug" />
+                <Ed k={`vdc.items.${i}.text`} as="p" className="mt-3 block text-sm leading-7 text-slate-300" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" className={`${wrap} py-20 lg:py-24`}>
+        <Reveal>
+          <Ed k="experience.eyebrow" as="p" className={eyebrow} />
+          <Ed k="experience.heading" as="h2" className="mt-3 block max-w-3xl text-4xl font-bold leading-tight sm:text-5xl" />
+        </Reveal>
+        <div className="mt-10 divide-y divide-border border-y border-border">
+          {c.experience.items.map((_, i) => (
+            <Reveal key={i} delay={i * 60}>
+              <div className="grid gap-3 py-7 sm:grid-cols-[220px_1fr] sm:gap-8">
+                <Ed k={`experience.items.${i}.period`} as="p" className="block font-mono text-xs font-semibold uppercase tracking-wider text-accent" />
+                <div>
+                  <h3 className="text-2xl font-bold"><Ed k={`experience.items.${i}.role`} /> <span className="text-muted-foreground">· <Ed k={`experience.items.${i}.company`} /></span></h3>
+                  <Ed k={`experience.items.${i}.text`} as="p" className="mt-2 block max-w-3xl leading-7 text-muted-foreground" />
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section id="bim-development" className="border-y border-border bg-surface/60">
+        <div className={`${wrap} py-20 lg:py-24`}>
+          <Reveal>
+            <div className="max-w-3xl">
+              <Ed k="bimDevelopment.eyebrow" as="p" className={eyebrow} />
+              <Ed k="bimDevelopment.heading" as="h2" className="mt-3 block text-4xl font-bold leading-tight sm:text-5xl" />
+              <Ed k="bimDevelopment.text" as="p" className="mt-5 block leading-8 text-muted-foreground" />
+            </div>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {c.bimDevelopment.items.map((_, i) => (
+              <Reveal key={i} delay={i * 60} className="h-full">
+                <div className="h-full rounded-xl border border-border bg-card p-7">
+                  <Wrench className="h-6 w-6 text-primary" />
+                  <Ed k={`bimDevelopment.items.${i}.title`} as="h3" className="mt-5 block text-xl font-bold" />
+                  <Ed k={`bimDevelopment.items.${i}.text`} as="p" className="mt-3 block text-sm leading-7 text-muted-foreground" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border">
         <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-[0.9fr_1.4fr] lg:py-24`}>
           <Reveal>
             <Ed k="home.capabilitiesEyebrow" as="p" className={eyebrow} />
@@ -429,13 +592,13 @@ function Home() {
               { heading: "home.designColumnHeading", items: c.skillsPage.design, path: "skillsPage.design", icon: Calculator },
             ].map((group) => (
               <Reveal key={group.path} className="h-full">
-                <div className="h-full rounded-[1.75rem] border border-border bg-card p-6 shadow-sm sm:p-7">
+                <div className="h-full rounded-xl border border-border bg-card p-6 shadow-sm sm:p-7">
                   <group.icon className="h-7 w-7 text-accent" />
                   <Ed k={group.heading} as="h3" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.18em]" />
                   <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-muted-foreground">
                     {group.items.slice(0, 4).map((_, i) => (
                       <li key={i} className="flex gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
                         <Ed k={`${group.path}.${i}`} />
                       </li>
                     ))}
@@ -460,7 +623,7 @@ function Home() {
             const Icon = workflowIcons[i] ?? Layers;
             return (
               <Reveal key={i} delay={i * 80} className="h-full">
-                <div className="group h-full rounded-[1.75rem] border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/10">
+                <div className="group h-full rounded-xl border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/10">
                   <div className="flex items-center justify-between">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-accent transition group-hover:bg-primary group-hover:text-primary-foreground">
                       <Icon className="h-6 w-6" />
@@ -478,7 +641,7 @@ function Home() {
 
       <section className={`${wrap} pb-20 lg:pb-24`}>
         <Reveal>
-          <div className="engineering-grid relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-12 text-center shadow-xl sm:px-12 lg:py-16">
+          <div className="engineering-grid relative overflow-hidden rounded-2xl border border-border bg-surface px-6 py-12 text-center shadow-xl sm:px-12 lg:py-16">
             <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative mx-auto max-w-3xl">
               <Ed k="contactPage.ctaHeading" as="h2" className="block text-4xl font-bold leading-tight tracking-tight sm:text-5xl" />
@@ -504,7 +667,7 @@ function Home() {
 function PageHead({ k, children }: { k: string; children?: ReactNode }) {
   return (
     <Reveal>
-      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/70 px-6 py-10 sm:px-10 lg:py-14">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/70 px-6 py-10 sm:px-10 lg:py-14">
         <div className="engineering-grid pointer-events-none absolute inset-0 opacity-60" />
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
         <div className="relative">
@@ -533,8 +696,8 @@ function About() {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <aside className="rounded-[1.75rem] border border-border bg-card p-7 shadow-sm">
-            <img src={c.profile.photo} alt={c.profile.photoAlt} className="mb-7 aspect-square w-full rounded-[1.25rem] object-cover object-top" />
+          <aside className="rounded-xl border border-border bg-card p-7 shadow-sm">
+            <img src={c.profile.photo} alt={c.profile.photoAlt} className="mb-7 aspect-square w-full rounded-lg object-cover object-top" />
             <GraduationCap className="h-8 w-8 text-accent" />
             <Ed k="about.educationHeading" as="h2" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary" />
             <Ed k="profile.education" as="p" className="mt-3 block leading-7" />
@@ -554,7 +717,7 @@ function About() {
           const Icon = icons[i] ?? Layers;
           return (
             <Reveal key={i} delay={i * 80} className="h-full">
-              <div className="h-full rounded-[1.75rem] border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
+              <div className="h-full rounded-xl border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
                 <Icon className="h-7 w-7 text-primary" />
                 <Ed k={`about.focusAreas.${i}.title`} as="h3" className="mt-6 block text-xl font-bold" />
                 <Ed k={`about.focusAreas.${i}.description`} as="p" className="mt-3 block text-sm leading-7 text-muted-foreground" />
@@ -565,7 +728,7 @@ function About() {
       </div>
 
       <Reveal>
-        <div className="mt-10 rounded-[1.75rem] border border-primary/40 bg-primary/10 p-7 sm:p-8">
+        <div className="mt-10 rounded-xl border border-primary/40 bg-primary/10 p-7 sm:p-8">
           <Ed k="about.noteHeading" as="h2" className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary" />
           <Ed k="about.noteText" as="p" className="mt-3 block max-w-4xl leading-8 text-muted-foreground" />
         </div>
@@ -637,6 +800,8 @@ function ProjectDetail() {
   }
 
   const items = drawingsOf(c, slug);
+  const prev = c.projects[(index - 1 + c.projects.length) % c.projects.length];
+  const next = c.projects[(index + 1) % c.projects.length];
   const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings[items[0]?.i];
   return (
     <div className={`${wrap} py-10 lg:py-14`}>
@@ -645,36 +810,36 @@ function ProjectDetail() {
       </Link>
       <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
-          <Ed k={`projects.${index}.title`} as="h1" className="block text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl" />
-          <Ed k={`projects.${index}.buildingType`} as="p" className="mt-4 block text-lg font-medium text-muted-foreground" />
+          <Ed k={`projects.${index}.title`} as="h1" className="block text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl" />
+          <Ed k={`projects.${index}.buildingType`} as="p" className="mt-4 block text-xl font-medium leading-relaxed text-muted-foreground" />
           {"software" in p && (p.software?.length ?? 0) > 0 && (
             <div className="mt-6">
-              <Ed k="projectPage.softwareLabel" as="h2" className="block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
+              <Ed k="projectPage.softwareLabel" as="h2" className="block font-mono text-[13px] font-semibold uppercase tracking-[0.22em] text-accent" />
               <ul className="mt-3 flex flex-wrap gap-2">
                 {(p.software ?? []).map((_, itemIndex) => (
-                  <li key={itemIndex} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground">
+                  <li key={itemIndex} className="rounded-full border border-border bg-card px-4 py-2 text-[15px] font-medium text-foreground">
                     <Ed k={`projects.${index}.software.${itemIndex}`} />
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          <Ed k="projectPage.scopeOfWorkLabel" as="h2" className="mt-9 block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
-          <ul className="mt-4 space-y-3 leading-7 text-muted-foreground">
-            {p.scopeItems.map((_, itemIndex) => (
+          <Ed k="projectPage.scopeOfWorkLabel" as="h2" className="mt-10 block font-mono text-[13px] font-semibold uppercase tracking-[0.22em] text-accent" />
+          <ul className="mt-4 space-y-3.5 text-[17px] leading-[1.7] text-muted-foreground">
+            {p.scopeItems.slice(0, 3).map((_, itemIndex) => (
               <li key={itemIndex} className="flex gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                <Check className="mt-1.5 h-5 w-5 shrink-0 text-primary" />
                 <Ed k={`projects.${index}.scopeItems.${itemIndex}`} />
               </li>
             ))}
           </ul>
           {"responsibilities" in p && (p.responsibilities?.length ?? 0) > 0 && (
             <>
-              <Ed k="projectPage.responsibilitiesLabel" as="h2" className="mt-9 block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
-              <ul className="mt-4 space-y-3 leading-7 text-muted-foreground">
+              <Ed k="projectPage.responsibilitiesLabel" as="h2" className="mt-10 block font-mono text-[13px] font-semibold uppercase tracking-[0.22em] text-accent" />
+              <ul className="mt-4 space-y-3.5 text-[17px] leading-[1.7] text-muted-foreground">
                 {(p.responsibilities ?? []).map((_, itemIndex) => (
                   <li key={itemIndex} className="flex gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <Check className="mt-1.5 h-5 w-5 shrink-0 text-primary" />
                     <Ed k={`projects.${index}.responsibilities.${itemIndex}`} />
                   </li>
                 ))}
@@ -684,17 +849,31 @@ function ProjectDetail() {
         </Reveal>
         {p.drawingsWithheld ? (
           <Reveal delay={100}>
-            <NdaPanel className="aspect-[16/10] w-full rounded-[1.75rem] border border-border shadow-xl" />
+            <NdaPanel className="aspect-[16/10] w-full rounded-xl border border-border shadow-xl" />
           </Reveal>
         ) : (
           cover && (
             <Reveal delay={100}>
-              <div className="drawing-frame overflow-hidden rounded-[1.75rem] border border-border shadow-xl">
+              <div className="drawing-frame overflow-hidden rounded-xl border border-border shadow-xl">
                 <img src={cover.file} alt={cover.alt} className="block aspect-[16/10] w-full object-contain p-4" />
               </div>
             </Reveal>
           )
         )}
+      </div>
+
+      <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
+        {[
+          ["Project type", p.buildingType],
+          ["Category", p.category],
+          ["Software", "software" in p ? (p.software ?? []).join(", ") : "—"],
+          ["Documentation", p.drawingsWithheld ? "Withheld (NDA)" : "Drawings & details below"],
+        ].map(([label, value]) => (
+          <div key={label} className="bg-card p-5">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+            <p className="mt-2 text-[15px] font-semibold leading-relaxed">{value}</p>
+          </div>
+        ))}
       </div>
 
       {!p.drawingsWithheld && (
@@ -703,6 +882,17 @@ function ProjectDetail() {
           <DrawingGrid items={items} />
         </>
       )}
+
+      <nav className="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label="More projects">
+        <Link to="/projects/$slug" params={{ slug: prev.slug }} className="group rounded-xl border border-border bg-card p-6 transition hover:border-accent">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">← Previous project</span>
+          <span className="mt-2 block font-display text-[22px] font-semibold leading-snug group-hover:text-accent">{prev.title}</span>
+        </Link>
+        <Link to="/projects/$slug" params={{ slug: next.slug }} className="group rounded-xl border border-border bg-card p-6 text-right transition hover:border-accent">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Next project →</span>
+          <span className="mt-2 block font-display text-[22px] font-semibold leading-snug group-hover:text-accent">{next.title}</span>
+        </Link>
+      </nav>
     </div>
   );
 }
@@ -756,7 +946,7 @@ function Skills() {
           const Icon = disciplineIcons[i] ?? Layers;
           return (
             <Reveal key={tag} delay={i * 60} className="h-full">
-              <div className="flex h-full items-center gap-4 rounded-3xl border border-border bg-card p-5">
+              <div className="flex h-full items-center gap-4 rounded-xl border border-border bg-card p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-accent">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -770,13 +960,13 @@ function Skills() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {(["bim", "design"] as const).map((group, groupIndex) => (
           <Reveal key={group} delay={groupIndex * 90} className="h-full">
-            <section className="h-full rounded-[1.75rem] border border-border bg-card p-7 shadow-sm sm:p-8">
+            <section className="h-full rounded-xl border border-border bg-card p-7 shadow-sm sm:p-8">
               {group === "bim" ? <Box className="h-8 w-8 text-accent" /> : <Calculator className="h-8 w-8 text-primary" />}
               <Ed k={`skillsPage.${group}Heading`} as="h2" className="mt-5 block font-mono text-xs font-semibold uppercase tracking-[0.2em]" />
               <ul className="mt-6 space-y-4 leading-7 text-muted-foreground">
                 {c.skillsPage[group].map((_, i) => (
                   <li key={i} className="flex gap-3 border-b border-border/70 pb-4 last:border-b-0 last:pb-0">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <Check className="mt-1.5 h-5 w-5 shrink-0 text-primary" />
                     <Ed k={`skillsPage.${group}.${i}`} />
                   </li>
                 ))}
@@ -823,7 +1013,7 @@ function Contact() {
             </>
           );
           const className =
-            "group flex h-full items-center gap-5 rounded-[1.75rem] border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10";
+            "group flex h-full items-center gap-5 rounded-xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10";
           return (
             <Reveal key={card.label} delay={i * 60} className="h-full">
               {card.href ? (
@@ -838,7 +1028,7 @@ function Contact() {
         })}
       </div>
       <Reveal>
-        <div className="engineering-grid mt-8 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border border-border bg-surface p-7 sm:flex-row sm:items-center sm:p-8">
+        <div className="engineering-grid mt-8 flex flex-col items-start justify-between gap-6 rounded-xl border border-border bg-surface p-7 sm:flex-row sm:items-center sm:p-8">
           <div>
             <Ed k="contactPage.ctaHeading" as="h2" className="block text-2xl font-bold tracking-tight" />
             <Ed k="contactPage.ctaText" as="p" className="mt-2 block text-muted-foreground" />
