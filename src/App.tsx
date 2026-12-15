@@ -12,6 +12,7 @@ import {
   Flame,
   GraduationCap,
   Layers,
+  Lock,
   Mail,
   MapPin,
   Menu,
@@ -222,14 +223,35 @@ function NotFound() {
   );
 }
 
+function NdaPanel({ className = "" }: { className?: string }) {
+  const { c } = useC();
+  return (
+    <div className={`engineering-grid relative flex items-center justify-center overflow-hidden bg-linear-to-br from-surface via-card to-background ${className}`}>
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-primary/15 blur-3xl" />
+      <div className="relative m-6 flex max-w-sm flex-col items-center rounded-3xl border border-dashed border-accent/40 bg-card/70 px-8 py-9 text-center backdrop-blur">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary">
+          <Lock className="h-6 w-6" />
+        </span>
+        <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">{c.projectPage.ndaLabel}</p>
+        <p className="mt-3 text-base font-semibold leading-relaxed text-foreground">{c.projectPage.ndaNote}</p>
+      </div>
+    </div>
+  );
+}
+
 function ProjectCard({ index }: { index: number }) {
   const { c } = useC();
   const p = c.projects[index];
-  const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings.find((d) => d.project === p.slug)!;
+  const cover = c.drawings.find((d) => d.id === p.cover) ?? c.drawings.find((d) => d.project === p.slug);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
-      <Link to="/projects/$slug" params={{ slug: p.slug }} className="drawing-frame relative block aspect-[16/10] overflow-hidden border-b border-border">
-        <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-[1.035]" />
+      <Link to="/projects/$slug" params={{ slug: p.slug }} className={`${p.drawingsWithheld ? "" : "drawing-frame "}relative block aspect-[16/10] overflow-hidden border-b border-border`}>
+        {p.drawingsWithheld || !cover ? (
+          <NdaPanel className="h-full w-full" />
+        ) : (
+          <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-[1.035]" />
+        )}
         <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
           {String(index + 1).padStart(2, "0")} · {p.category}
         </span>
@@ -625,6 +647,18 @@ function ProjectDetail() {
         <Reveal>
           <Ed k={`projects.${index}.title`} as="h1" className="block text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl" />
           <Ed k={`projects.${index}.buildingType`} as="p" className="mt-4 block text-lg font-medium text-muted-foreground" />
+          {"software" in p && (p.software?.length ?? 0) > 0 && (
+            <div className="mt-6">
+              <Ed k="projectPage.softwareLabel" as="h2" className="block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {(p.software ?? []).map((_, itemIndex) => (
+                  <li key={itemIndex} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground">
+                    <Ed k={`projects.${index}.software.${itemIndex}`} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Ed k="projectPage.scopeOfWorkLabel" as="h2" className="mt-9 block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
           <ul className="mt-4 space-y-3 leading-7 text-muted-foreground">
             {p.scopeItems.map((_, itemIndex) => (
@@ -634,18 +668,41 @@ function ProjectDetail() {
               </li>
             ))}
           </ul>
+          {"responsibilities" in p && (p.responsibilities?.length ?? 0) > 0 && (
+            <>
+              <Ed k="projectPage.responsibilitiesLabel" as="h2" className="mt-9 block font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent" />
+              <ul className="mt-4 space-y-3 leading-7 text-muted-foreground">
+                {(p.responsibilities ?? []).map((_, itemIndex) => (
+                  <li key={itemIndex} className="flex gap-3">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <Ed k={`projects.${index}.responsibilities.${itemIndex}`} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Reveal>
-        {cover && (
+        {p.drawingsWithheld ? (
           <Reveal delay={100}>
-            <div className="drawing-frame overflow-hidden rounded-[1.75rem] border border-border shadow-xl">
-              <img src={cover.file} alt={cover.alt} className="block aspect-[16/10] w-full object-contain p-4" />
-            </div>
+            <NdaPanel className="aspect-[16/10] w-full rounded-[1.75rem] border border-border shadow-xl" />
           </Reveal>
+        ) : (
+          cover && (
+            <Reveal delay={100}>
+              <div className="drawing-frame overflow-hidden rounded-[1.75rem] border border-border shadow-xl">
+                <img src={cover.file} alt={cover.alt} className="block aspect-[16/10] w-full object-contain p-4" />
+              </div>
+            </Reveal>
+          )
         )}
       </div>
 
-      <Ed k="projectPage.drawingsHeading" as="h2" className="mb-7 mt-14 block text-3xl font-bold tracking-tight sm:text-4xl" />
-      <DrawingGrid items={items} />
+      {!p.drawingsWithheld && (
+        <>
+          <Ed k="projectPage.drawingsHeading" as="h2" className="mb-7 mt-14 block text-3xl font-bold tracking-tight sm:text-4xl" />
+          <DrawingGrid items={items} />
+        </>
+      )}
     </div>
   );
 }

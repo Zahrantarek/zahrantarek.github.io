@@ -173,10 +173,14 @@
   "projectPage": {
     "backLink": "All projects",
     "scopeOfWorkLabel": "Scope of Work",
+    "responsibilitiesLabel": "Responsibilities",
+    "softwareLabel": "Software Used",
     "drawingsHeading": "Drawings & Details",
     "notFoundHeading": "Project not found",
     "notFoundText": "That project does not exist.",
-    "notFoundLink": "Back to projects"
+    "notFoundLink": "Back to projects",
+    "ndaLabel": "Confidential project",
+    "ndaNote": "Project name and drawings withheld for confidentiality (NDA)."
   },
   "gallery": {
     "eyebrow": "Gallery",
@@ -240,35 +244,11 @@
   },
   "projects": [
     {
-      "slug": "residential-plumbing",
-      "title": "Residential Plumbing & Penetration Coordination",
-      "category": "Plumbing",
-      "buildingType": "Multi-Unit Residential Building",
-      "scopeItems": [
-        "Drainage sleeve setting-out for structural coordination.",
-        "Underground sanitary routing and coordination around foundation footings."
-      ],
-      "summary": "Plumbing and penetration coordination for a multi-unit residential building, covering drainage sleeve setting-out and underground sanitary routing and coordination around foundation footings.",
-      "cover": "residential-plumbing-sleeve-plan"
-    },
-    {
-      "slug": "apartment-hvac-duct-set",
-      "title": "Apartment HVAC Ductwork & Refrigerant Piping",
-      "category": "HVAC",
-      "buildingType": "Multi-Unit Residential Building",
-      "scopeItems": [
-        "Typical apartment HVAC duct layouts.",
-        "Refrigerant piping routing between outdoor and indoor units.",
-        "Prepared coordinated mechanical shop drawings for all systems."
-      ],
-      "summary": "Apartment HVAC ductwork and refrigerant piping for a multi-unit residential building, including typical apartment layouts and coordinated mechanical shop drawings.",
-      "cover": "apartment-cluster-duct-layout"
-    },
-    {
       "slug": "pharmaceutical-facility",
       "title": "Rovan Pharma – Pharmaceutical Facility",
       "category": "HVAC",
       "buildingType": "HVAC, Chilled Water, Firefighting, Purified Water & Compressed Air Systems",
+      "software": ["Revit", "Excel", "AutoCAD", "ASHRAE Duct Fitting", "Duct Sizer", "Pipe Sizer", "Navisworks"],
       "scopeItems": [
         "Performed air balancing calculations to achieve the required room pressure differentials across all zones.",
         "Developed custom Revit families to ensure accurate LOD 400 modeling.",
@@ -278,140 +258,164 @@
         "Modeled compressed air and purified water systems.",
         "Coordinated all MEP systems to resolve clashes before installation."
       ],
+      "responsibilities": [
+        "Performing air balancing calculations for required room pressure differentials",
+        "Calculating duct static pressure losses and selecting suitable fans in accordance with project specs",
+        "Modeling HVAC ductwork and chilled-water piping at LOD 400 with custom Revit families",
+        "Modeling firefighting, compressed air, and purified water systems for medical purposes",
+        "Preparing coordinated shop drawings for all mechanical work",
+        "Coordinating MEP systems to resolve clashes before installation",
+        "Preparing pressurization stair fan for approval",
+        "Preparing technical submittals for approvals",
+        "Calculating ductwork weight for each zone and following up with the manufacturer to ensure appropriate duct quantity and sizes"
+      ],
       "summary": "Rovan Pharma pharmaceutical facility mechanical BIM scope covering HVAC, chilled water, firefighting, purified water and compressed air systems, including calculations, LOD 400 modeling and MEP coordination.",
-      "cover": "pharma-chilled-water-roof-plan"
+      "cover": "pharma-chilled-water-roof-plan",
+      "drawingsWithheld": false
     },
     {
       "slug": "commercial-kitchen",
       "title": "Commercial Kitchen Ventilation Layout",
       "category": "HVAC",
       "buildingType": "Commercial Central Kitchen",
+      "software": ["AutoCAD", "Bluebeam", "Revit", "Duct Sizer"],
       "scopeItems": [
         "Main-level supply duct layout.",
         "Exhaust and outdoor-air distribution.",
         "Duct sizing and airflow annotation."
       ],
+      "responsibilities": [
+        "Preparing shop drawings for all duct layouts"
+      ],
       "summary": "Ventilation shop drawing showing the main-level supply, exhaust and outdoor-air distribution, with duct dimensions and airflow annotations.",
-      "cover": "kitchen-main-level-ventilation"
+      "cover": "kitchen-main-level-ventilation",
+      "drawingsWithheld": false
     },
     {
       "slug": "fire-pump-room",
       "title": "Fire Pump Room & Water Tank Layout",
       "category": "Fire protection",
       "buildingType": "Fire Pump Room with Water Tank",
+      "software": ["AutoCAD", "Bluebeam", "Elite"],
       "scopeItems": [
         "Fire pump room layout — water tank, electric, diesel and jockey pumps.",
         "Suction and discharge headers, valves and building connection.",
         "Pump room elevation and pipework arrangement."
       ],
+      "responsibilities": [
+        "Calculating pump head and pressure losses along the system network according to NFPA",
+        "Preparing detailed shop drawings for the fire pump room, water tank, and electric/diesel/jockey pumps"
+      ],
       "summary": "Fire pump room documentation showing the water tank, electric, diesel and jockey pumps, suction and discharge headers, associated valves and building connection.",
-      "cover": "fire-pump-room-layout"
+      "cover": "fire-pump-room-layout",
+      "drawingsWithheld": false
     },
     {
       "slug": "fm200-room",
       "title": "FM-200 Clean-Agent Room Layout",
       "category": "Fire protection",
       "buildingType": "FM-200 Protected Room",
+      "software": ["Revit"],
       "scopeItems": [
         "FM-200 agent cylinder and solenoid valve arrangement.",
         "Discharge pipework and nozzle layout.",
         "Detection devices and fire alarm components."
       ],
+      "responsibilities": [
+        "Laying out discharge pipework and nozzles",
+        "Arranging FM-200 cylinders and solenoid valves",
+        "Coordinating detection devices and fire alarm components"
+      ],
       "summary": "Equipment arrangement for an FM-200 protected room, showing the agent cylinder, solenoid valve, discharge pipework, nozzle, detection devices and fire alarm components.",
-      "cover": "fm200-room-overview"
+      "cover": "fm200-room-overview",
+      "drawingsWithheld": false
     },
     {
       "slug": "quantity-take-off",
       "title": "Quantity Take-Off",
       "category": "Quantity take-off",
       "buildingType": "Residential Building & Rovan Pharma",
+      "software": ["AutoCAD", "Excel", "Bluebeam"],
       "scopeItems": [
         "Plumbing and drainage item counts from the residential floor plan.",
         "Pipe length measurement from floor and site drainage plans.",
         "Quantity summary in an item schedule.",
         "Rovan Pharma — ductwork weight calculated for each zone."
       ],
+      "responsibilities": [
+        "Counting plumbing and drainage items from floor plans",
+        "Preparing quantity summaries in item schedules"
+      ],
       "summary": "Quantity take-off work covering residential plumbing and drainage and Rovan Pharma ductwork weight by zone.",
-      "cover": "plumbing-quantity-takeoff"
+      "cover": "plumbing-quantity-takeoff",
+      "drawingsWithheld": false
     },
     {
       "slug": "azizi-project",
       "title": "Azizi Project",
       "category": "Quantity take-off",
       "buildingType": "Office – Phase 2 (Wing D)",
+      "software": ["AutoCAD", "Excel", "Bluebeam", "Duct Sizer"],
       "scopeItems": [
         "Composite duct plan used for duct-weight measurement.",
         "Measured duct weight for straight duct, elbows, reducers, take-offs and end caps.",
         "Detailed duct-weight calculation sheets for each duct component."
       ],
+      "responsibilities": [
+        "Measuring duct weight from the duct plan",
+        "Preparing detailed duct-weight calculation sheets for all fittings and ducts"
+      ],
       "summary": "Azizi Project duct-weight quantity take-off combining the Wing D composite duct plan with detailed calculation sheets for straight duct, elbows, reducers, take-offs and end caps.",
-      "cover": "office-composite-duct-plan"
+      "cover": "office-composite-duct-plan",
+      "drawingsWithheld": false
+    },
+    {
+      "slug": "residential-plumbing",
+      "title": "Multi-Unit Residential Plumbing & Penetration Coordination",
+      "category": "Plumbing",
+      "buildingType": "Multi-Unit Residential Building",
+      "software": ["AutoCAD", "Revit", "Excel", "Bluebeam"],
+      "scopeItems": [
+        "Drainage sleeve setting-out for structural coordination.",
+        "Underground sanitary routing and coordination around foundation footings."
+      ],
+      "responsibilities": [
+        "Preparing detailed shop drawings for plumbing penetrations and sleeve locations",
+        "Checking underground sanitary routing and invert levels against foundation footings",
+        "Identifying clashes early and proposing practical routing adjustments",
+        "Collaborating in weekly coordination meetings with other disciplines",
+        "Coordinating with architectural, structural, and electrical teams",
+        "Updating drawings based on coordination comments"
+      ],
+      "summary": "Plumbing and penetration coordination for a multi-unit residential building, covering drainage sleeve setting-out and underground sanitary routing and coordination around foundation footings.",
+      "cover": "",
+      "drawingsWithheld": true
+    },
+    {
+      "slug": "apartment-hvac-duct-set",
+      "title": "Multi-Unit Residential HVAC Ductwork & Refrigerant Piping",
+      "category": "HVAC",
+      "buildingType": "Multi-Unit Residential Building",
+      "software": ["Revit", "Navisworks", "ACC", "Duct Sizer"],
+      "scopeItems": [
+        "Typical apartment HVAC duct layouts.",
+        "Refrigerant piping routing between outdoor and indoor units.",
+        "Prepared coordinated mechanical shop drawings for all systems."
+      ],
+      "responsibilities": [
+        "Preparing detailed HVAC shop drawings for ductwork layouts",
+        "Preparing weekly NWC files for the coordination meeting",
+        "Routing refrigerant piping between indoor and outdoor units",
+        "Identifying clashes early and proposing practical routing adjustments",
+        "Collaborating in weekly coordination meetings with other disciplines",
+        "Updating drawings based on coordination comments"
+      ],
+      "summary": "Apartment HVAC ductwork and refrigerant piping for a multi-unit residential building, including typical apartment layouts and coordinated mechanical shop drawings.",
+      "cover": "",
+      "drawingsWithheld": true
     }
   ],
   "drawings": [
-    {
-      "id": "residential-plumbing-sleeve-plan",
-      "project": "residential-plumbing",
-      "tag": "plumbing",
-      "file": "/images/residential-plumbing-sleeve-plan.webp",
-      "title": "Drainage sleeve plan",
-      "description": "Tagged sleeve locations for sanitary and storm stacks, water supply risers, and plumbing fixture connections for structural slab coordination.",
-      "alt": "Plumbing floor plan with tagged drainage sleeves at each bathroom group"
-    },
-    {
-      "id": "residential-underground-sanitary-footings",
-      "project": "residential-plumbing",
-      "tag": "plumbing",
-      "file": "/images/residential-underground-sanitary-footings.webp",
-      "title": "Underground sanitary routing around footings",
-      "description": "Underground sanitary routing with invert-level annotations and branch adjustments to maintain clearance above foundation footings.",
-      "alt": "Underground sanitary plumbing routing with invert levels and notes on raising branches above the footings"
-    },
-    {
-      "id": "residential-level2-plumbing-overall",
-      "project": "residential-plumbing",
-      "tag": "plumbing",
-      "file": "/images/residential-level2-plumbing-overall.webp",
-      "title": "Level 2 plumbing overall plan",
-      "description": "Overall plumbing layout across the building footprint, with the structural grid references retained.",
-      "alt": "Overall Level 2 plumbing plan of a multi-family residential building with grid lines A to F and 1 to 21"
-    },
-    {
-      "id": "apartment-cluster-duct-layout",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-cluster-duct-layout.webp",
-      "title": "Typical apartment cluster duct layout",
-      "description": "Typical apartment duct layouts, including fan coil units, flexible supply branches, exhaust and fresh-air ductwork.",
-      "alt": "Apartment duct layout with fan coil units, flexible supply branches, exhaust and outdoor-air runs and bottom-of-duct levels"
-    },
-    {
-      "id": "apartment-corridor-fcu-enlarged",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-corridor-fcu-enlarged.webp",
-      "title": "Corridor fan coil and fire/smoke damper detail",
-      "description": "Enlarged corridor layout showing coordinated fan coil connections, fire/smoke dampers, outdoor-air ducts, and exhaust ductwork.",
-      "alt": "Enlarged corridor detail with fan coil connections, fire/smoke dampers, outdoor-air and exhaust ducts and duct sizes"
-    },
-    {
-      "id": "apartment-amenity-duct-layout",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-amenity-duct-layout.webp",
-      "title": "Amenity area duct layout",
-      "description": "Amenity level duct layout with supply, return, outdoor air and exhaust systems.",
-      "alt": "Amenity level duct layout with supply, return, outdoor-air and exhaust systems and fan coil units"
-    },
-    {
-      "id": "apartment-refrigerant-piping-amenity",
-      "project": "apartment-hvac-duct-set",
-      "tag": "hvac",
-      "file": "/images/apartment-refrigerant-piping-amenity.webp",
-      "title": "Refrigerant piping at fan coil units",
-      "description": "Refrigerant piping routed from fan coil units to outdoor units.",
-      "alt": "Refrigerant piping layout at fan coil units with bottom-of-pipe levels and risers"
-    },
     {
       "id": "pharma-chilled-water-roof-plan",
       "project": "pharmaceutical-facility",
@@ -589,7 +593,7 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-reducer.svg",
       "title": "Azizi Project reducer calculation",
-      "description": "Detailed reducer weight calculation by fan coil unit and fresh-air ductwork.",
+      "description": "Detailed reducer weight calculation for fresh-air ductwork.",
       "alt": "Reducer duct weight calculation table"
     },
     {
@@ -598,7 +602,7 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-take-off.svg",
       "title": "Azizi Project take-off calculation",
-      "description": "Detailed take-off weight calculation by fan coil unit and fresh-air ductwork.",
+      "description": "Detailed take-off weight calculation for fresh-air ductwork.",
       "alt": "Duct take-off weight calculation table"
     },
     {
@@ -607,7 +611,7 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-elbow-90.svg",
       "title": "Azizi Project 90° elbow calculation",
-      "description": "Detailed 90° elbow weight calculation for fan coil, fresh-air and exhaust ductwork.",
+      "description": "Detailed 90° elbow weight calculation for fresh-air and exhaust ductwork.",
       "alt": "90 degree elbow duct weight calculation table"
     },
     {
@@ -616,7 +620,7 @@
       "tag": "takeoff",
       "file": "/images/duct-weight-end-cap.svg",
       "title": "Azizi Project end cap calculation",
-      "description": "Detailed end cap weight calculation by fan coil unit.",
+      "description": "Detailed end cap weight calculation for ductwork.",
       "alt": "End cap duct weight calculation table"
     }
   ]
