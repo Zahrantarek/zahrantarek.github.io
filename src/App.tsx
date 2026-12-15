@@ -89,7 +89,7 @@ function Header() {
         <Link to="/" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <Ed
             k="site.brandMark"
-            className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy font-mono text-sm font-bold tracking-wider text-primary-foreground shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+            className="flex h-11 w-11 items-center justify-center rounded-lg bg-[oklch(0.46_0.15_250)] font-mono text-sm font-bold tracking-wider text-white shadow-lg shadow-primary/30 ring-1 ring-white/25 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
           />
           <span className="leading-tight">
             <Ed k="site.brandName" as="span" className="block font-display text-[17px] font-bold leading-tight tracking-tight" />
@@ -305,7 +305,10 @@ function HeroShowcase() {
       cover: c.drawings.find((d) => d.id === project.cover) ?? c.drawings.find((d) => d.project === project.slug),
     }))
     .filter((slide) => !slide.project.drawingsWithheld && slide.cover);
-  const [active, setActive] = useState(0);
+  // position runs 0..slides.length; the extra final position is a clone of
+  // the first slide so the loop flows last -> first with no hold or jump.
+  const [position, setPosition] = useState(0);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -322,13 +325,29 @@ function HeroShowcase() {
   useEffect(() => {
     if (paused || reducedMotion || slides.length < 2) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setActive((current) => (current + 1) % slides.length);
-    }, 3800);
+      if (!document.hidden) setPosition((current) => (current >= slides.length ? current : current + 1));
+    }, 3000);
     return () => window.clearInterval(timer);
-  }, [active, paused, reducedMotion, slides.length]);
+  }, [paused, reducedMotion, slides.length]);
+
+  // Once the clone of the first slide has slid in, snap back to the real
+  // first slide without a transition — invisible, same timing, no hold.
+  useEffect(() => {
+    if (position !== slides.length) return;
+    const timer = window.setTimeout(() => {
+      setTransitionEnabled(false);
+      setPosition(0);
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => setTransitionEnabled(true)),
+      );
+    }, 720);
+    return () => window.clearTimeout(timer);
+  }, [position, slides.length]);
 
   if (slides.length === 0) return null;
-  const current = slides[active % slides.length];
+  const active = position % slides.length;
+  const current = slides[active];
+  const trackSlides = [...slides, slides[0]];
 
   return (
     <div
@@ -353,31 +372,39 @@ function HeroShowcase() {
           <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
         </span>
       </div>
-      <div className="drawing-frame relative aspect-[4/3] w-full overflow-hidden bg-navy sm:aspect-[16/11] lg:aspect-[5/4] xl:aspect-[4/3]">
-        {slides.map((slide, slideIndex) => {
-          const isActive = slideIndex === active;
-          return (
-            <Link
-              key={slide.project.slug}
-              to="/projects/$slug"
-              params={{ slug: slide.project.slug }}
-              aria-hidden={!isActive}
-              aria-label={`View ${slide.project.title}`}
-              tabIndex={isActive ? 0 : -1}
-              data-showcase-slide={slide.project.slug}
-              className={`absolute inset-0 block transition-opacity duration-700 ease-out ${isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"}`}
-            >
-              <img
-                src={slide.cover!.file}
-                alt={slide.cover!.alt}
-                loading={slideIndex === 0 ? "eager" : "lazy"}
-                fetchPriority={slideIndex === 0 ? "high" : "low"}
-                decoding="async"
-                className={`h-full w-full object-cover object-center transition-transform duration-[3800ms] ease-out ${isActive && !reducedMotion ? "scale-[1.03]" : "scale-100"}`}
-              />
-            </Link>
-          );
-        })}
+      <div className="drawing-frame relative aspect-[5/4] w-full overflow-hidden bg-navy sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[5/4]">
+        <div
+          className={`flex h-full w-full ${transitionEnabled && !reducedMotion ? "transition-transform duration-700 ease-out" : ""}`}
+          style={{ transform: `translateX(-${position * 100}%)` }}
+          data-showcase-track
+          data-showcase-position={position}
+        >
+          {trackSlides.map((slide, slideIndex) => {
+            const isActive = slideIndex === position;
+            const isClone = slideIndex === slides.length;
+            return (
+              <Link
+                key={`${slide.project.slug}-${slideIndex}`}
+                to="/projects/$slug"
+                params={{ slug: slide.project.slug }}
+                aria-hidden={!isActive || isClone}
+                aria-label={`View ${slide.project.title}`}
+                tabIndex={isActive && !isClone ? 0 : -1}
+                data-showcase-slide={slide.project.slug}
+                className="block h-full w-full shrink-0"
+              >
+                <img
+                  src={slide.cover!.file}
+                  alt={isClone ? "" : slide.cover!.alt}
+                  loading={slideIndex === 0 ? "eager" : "lazy"}
+                  fetchPriority={slideIndex === 0 ? "high" : "low"}
+                  decoding="async"
+                  className={`h-full w-full object-cover object-center transition-transform duration-[3000ms] ease-out ${isActive && !reducedMotion ? "scale-[1.03]" : "scale-100"}`}
+                />
+              </Link>
+            );
+          })}
+        </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-linear-to-t from-navy/45 to-transparent" />
       </div>
 
@@ -390,7 +417,7 @@ function HeroShowcase() {
             <button
               key={slide.project.slug}
               type="button"
-              onClick={() => setActive(slideIndex)}
+              onClick={() => { setTransitionEnabled(true); setPosition(slideIndex); }}
               aria-label={`Show ${slide.project.title}`}
               aria-current={slideIndex === active ? "true" : undefined}
               className={`h-2 rounded-full transition-all duration-300 ${slideIndex === active ? "w-7 bg-white" : "w-2 bg-white/40 hover:bg-white/75"}`}
@@ -411,7 +438,7 @@ function Home() {
   return (
     <div>
       <section className="engineering-grid relative overflow-hidden border-b border-border">
-        <div className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20`}>
+        <div className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-20`}>
           <div className="min-w-0">
             <Reveal>
               <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
@@ -419,10 +446,7 @@ function Home() {
                 <Ed k="home.eyebrow" /> · <Ed k="profile.location" />
               </p>
               <div className="mt-8 flex items-center gap-5 sm:gap-7">
-                <div className="relative shrink-0">
-                  <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-full w-full rounded-2xl border border-primary/40" />
-                  <img src={c.profile.photo} alt={c.profile.photoAlt} className="relative h-36 w-28 rounded-2xl border-4 border-card object-cover object-top shadow-xl shadow-black/20 ring-1 ring-border sm:h-48 sm:w-40" />
-                </div>
+                <img src={c.profile.photo} alt={c.profile.photoAlt} className="aspect-[4/5] w-28 shrink-0 rounded-2xl border-4 border-card object-cover object-top shadow-xl shadow-black/20 ring-1 ring-border sm:w-36 lg:w-40" />
                 <div className="min-w-0">
                   <Ed k="profile.name" as="h1" className="block text-5xl font-bold leading-[0.95] tracking-[-0.045em] sm:text-6xl xl:text-7xl" />
                   <p className="gradient-text mt-4 font-display text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
@@ -447,7 +471,7 @@ function Home() {
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
-                {c.home.marquee.slice(0, 5).map((item, i) => (
+                {c.home.marquee.slice(0, 6).map((item, i) => (
                   <span key={item} className="rounded-full border border-border bg-background/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     <Ed k={`home.marquee.${i}`} />
                   </span>

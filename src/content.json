@@ -70,7 +70,7 @@
   },
   "footer": {
     "line1": "Zahran Tarek, Mechanical BIM/VDC Engineer",
-    "line2": "HVAC, Firefighting and Plumbing | MEP Coordination · Cairo, Egypt",
+    "line2": "HVAC, Firefighting and Plumbing · Cairo, Egypt",
     "note": "Client and company details are removed from drawings; named projects are shown with approval.",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
@@ -79,10 +79,10 @@
   "profile": {
     "name": "Zahran Tarek",
     "title": "Mechanical BIM/VDC Engineer",
-    "subtitle": "HVAC, Firefighting and Plumbing | MEP Coordination",
+    "subtitle": "HVAC, Firefighting and Plumbing",
     "photo": "/images/zahran-tarek.svg",
     "photoAlt": "Portrait of Zahran Tarek, Mechanical BIM/VDC Engineer",
-    "intro": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems — resolving clashes against architecture and structure before they reach site.",
+    "intro": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems.",
     "education": "B.Sc. Mechanical Engineering, Modern Academy for Engineering, 2024",
     "location": "Cairo, Egypt",
     "phone": "+20 115 516 9314",
@@ -112,7 +112,7 @@
       }
     ],
     "featuredEyebrow": "All projects",
-    "featuredHeading": "All eight projects, coordinated end to end.",
+    "featuredHeading": "Selected mechanical BIM work, coordinated for construction.",
     "viewAllLink": "View all {projects} projects",
     "projectLink": "View project",
     "capabilitiesEyebrow": "Core capabilities",
@@ -124,12 +124,16 @@
     "experienceValue": "3",
     "experienceLabel": "Years of experience",
     "marquee": [
-      "Revit MEP",
+      "Autodesk Revit",
+      "Navisworks",
+      "Autodesk AutoCAD",
+      "Autodesk Construction Cloud",
+      "Bluebeam",
+      "PlanSwift",
       "HVAC",
       "Plumbing",
       "Fire Protection",
       "LOD 400",
-      "Navisworks",
       "Shop Drawings",
       "MEP Coordination",
       "Quantity Take-Off"
@@ -165,7 +169,7 @@
   "vdc": {
     "eyebrow": "Virtual Design & Construction",
     "heading": "Coordination that resolves clashes before site.",
-    "text": "Multidisciplinary model coordination across HVAC, plumbing, fire protection, architecture and structure — checked crossing by crossing, documented for construction.",
+    "text": "HVAC, plumbing and fire protection — coordinated crossing by crossing, clash-checked, and documented ready for construction.",
     "items": [
       {
         "title": "Multidisciplinary model coordination",
@@ -196,7 +200,7 @@
   "bimDevelopment": {
     "eyebrow": "BIM Development",
     "heading": "Tools that make documentation faster.",
-    "text": "Alongside project delivery, I build and experiment with Revit content and automation to cut repetitive documentation work.",
+    "text": "Alongside project delivery, I build Revit content and documentation workflows to cut repetitive work.",
     "items": [
       {
         "title": "Custom Revit families",
@@ -205,14 +209,6 @@
       {
         "title": "Parametric annotations",
         "text": "Annotation families and tags developed to keep drawing notes consistent across sheets."
-      },
-      {
-        "title": "Revit API experiments",
-        "text": "Small API studies for extracting model data and checking documentation consistency."
-      },
-      {
-        "title": "pyRevit automation",
-        "text": "pyRevit tools in development for repetitive tagging, sheet and view tasks."
       },
       {
         "title": "Documentation productivity",
@@ -332,12 +328,12 @@
       "buildingType": "HVAC, Chilled Water, Firefighting, Purified Water & Compressed Air Systems",
       "software": [
         "Revit",
-        "Excel",
+        "Navisworks",
         "AutoCAD",
-        "ASHRAE Duct Fitting",
+        "Excel",
         "Duct Sizer",
         "Pipe Sizer",
-        "Navisworks"
+        "ASHRAE Duct Fitting"
       ],
       "scopeItems": [
         "Performed air balancing calculations to achieve the required room pressure differentials across all zones.",
@@ -369,9 +365,9 @@
       "category": "HVAC",
       "buildingType": "Commercial Central Kitchen",
       "software": [
+        "Revit",
         "AutoCAD",
         "Bluebeam",
-        "Revit",
         "Duct Sizer"
       ],
       "scopeItems": [
@@ -438,8 +434,8 @@
       "buildingType": "Residential Building & Rovan Pharma",
       "software": [
         "AutoCAD",
-        "Excel",
-        "Bluebeam"
+        "Bluebeam",
+        "Excel"
       ],
       "scopeItems": [
         "Plumbing and drainage item counts from the residential floor plan.",
@@ -462,8 +458,8 @@
       "buildingType": "Office – Phase 2 (Wing D)",
       "software": [
         "AutoCAD",
-        "Excel",
         "Bluebeam",
+        "Excel",
         "Duct Sizer"
       ],
       "scopeItems": [
@@ -485,10 +481,10 @@
       "category": "Plumbing",
       "buildingType": "Multi-Unit Residential Building",
       "software": [
-        "AutoCAD",
         "Revit",
-        "Excel",
-        "Bluebeam"
+        "AutoCAD",
+        "Bluebeam",
+        "Excel"
       ],
       "scopeItems": [
         "Drainage sleeve setting-out for structural coordination.",
