@@ -296,15 +296,27 @@ function ProjectCard({ index }: { index: number }) {
   );
 }
 
+const SHOWCASE_DRAWING_IDS = [
+  "pharma-chilled-water-roof-plan",
+  "kitchen-main-level-ventilation",
+  "pharma-ahu-valve-connection-3d",
+  "fire-pump-room-layout",
+  "pharma-stair-fan-duct-isometric",
+  "fm200-room-overview",
+  "pharma-chw-duct-combined-support",
+  "plumbing-quantity-takeoff",
+  "pharma-rooftop-ahu-section",
+  "office-composite-duct-plan",
+  "pharma-stair-core-model",
+];
+
 function HeroShowcase() {
   const { c } = useC();
-  const slides = c.projects
-    .map((project, projectIndex) => ({
-      project,
-      projectIndex,
-      cover: c.drawings.find((d) => d.id === project.cover) ?? c.drawings.find((d) => d.project === project.slug),
-    }))
-    .filter((slide) => !slide.project.drawingsWithheld && slide.cover);
+  const slides = SHOWCASE_DRAWING_IDS.flatMap((drawingId) => {
+    const cover = c.drawings.find((d) => d.id === drawingId);
+    const project = cover ? c.projects.find((p) => p.slug === cover.project) : undefined;
+    return cover && project && !project.drawingsWithheld ? [{ project, cover }] : [];
+  });
   // position runs 0..slides.length; the extra final position is a clone of
   // the first slide so the loop flows last -> first with no hold or jump.
   const [position, setPosition] = useState(0);
@@ -356,7 +368,7 @@ function HeroShowcase() {
       aria-roledescription="carousel"
       aria-label="Project photo showcase"
       data-hero-showcase
-      data-active-slide={current.project.slug}
+      data-active-slide={current.cover.id}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -384,18 +396,19 @@ function HeroShowcase() {
             const isClone = slideIndex === slides.length;
             return (
               <Link
-                key={`${slide.project.slug}-${slideIndex}`}
+                key={`${slide.cover.id}-${slideIndex}`}
                 to="/projects/$slug"
                 params={{ slug: slide.project.slug }}
                 aria-hidden={!isActive || isClone}
                 aria-label={`View ${slide.project.title}`}
                 tabIndex={isActive && !isClone ? 0 : -1}
-                data-showcase-slide={slide.project.slug}
+                data-showcase-slide={slide.cover.id}
+                data-showcase-project={slide.project.slug}
                 className="block h-full w-full shrink-0"
               >
                 <img
-                  src={slide.cover!.file}
-                  alt={isClone ? "" : slide.cover!.alt}
+                  src={slide.cover.file}
+                  alt={isClone ? "" : slide.cover.alt}
                   loading={slideIndex === 0 ? "eager" : "lazy"}
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   decoding="async"
@@ -415,10 +428,10 @@ function HeroShowcase() {
         <div className="flex shrink-0 items-center gap-1.5" aria-label="Choose project photo">
           {slides.map((slide, slideIndex) => (
             <button
-              key={slide.project.slug}
+              key={slide.cover.id}
               type="button"
               onClick={() => { setTransitionEnabled(true); setPosition(slideIndex); }}
-              aria-label={`Show ${slide.project.title}`}
+              aria-label={`Show ${slide.cover.title}`}
               aria-current={slideIndex === active ? "true" : undefined}
               className={`h-2 rounded-full transition-all duration-300 ${slideIndex === active ? "w-7 bg-white" : "w-2 bg-white/40 hover:bg-white/75"}`}
             />
@@ -438,7 +451,7 @@ function Home() {
   return (
     <div>
       <section className="engineering-grid relative overflow-hidden border-b border-border">
-        <div className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-20`}>
+        <div className="relative mx-auto grid w-full max-w-[92rem] items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 lg:px-8 lg:py-20">
           <div className="min-w-0">
             <Reveal>
               <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
