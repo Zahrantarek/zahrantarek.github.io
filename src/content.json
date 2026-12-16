@@ -256,7 +256,8 @@
     "notFoundText": "That project does not exist.",
     "notFoundLink": "Back to projects",
     "ndaLabel": "Confidential project",
-    "ndaNote": "Project name and drawings withheld for confidentiality (NDA)."
+    "ndaNote": "Project name and drawings withheld for confidentiality (NDA).",
+    "drawingsOnlyNdaNote": "Drawings withheld for confidentiality (NDA)."
   },
   "gallery": {
     "eyebrow": "Gallery",
@@ -446,7 +447,7 @@
         "Preparing quantity summaries in item schedules"
       ],
       "summary": "Quantity take-off work covering residential plumbing and drainage and Rovan Pharma ductwork weight by zone.",
-      "cover": "plumbing-quantity-takeoff",
+      "cover": "",
       "drawingsWithheld": false
     },
     {
@@ -655,15 +656,6 @@
       "title": "FM-200 protected room overview",
       "description": "3D equipment arrangement identifying the agent cylinder, solenoid valve, discharge pipework, nozzle and detection and alarm devices.",
       "alt": "3D overview of an FM-200 protected room with piping and detection devices"
-    },
-    {
-      "id": "plumbing-quantity-takeoff",
-      "project": "quantity-take-off",
-      "tag": "takeoff",
-      "file": "/images/plumbing-quantity-takeoff.webp",
-      "title": "Plumbing and drainage quantity take-off",
-      "description": "Residential floor plan annotated with drainage items and a supporting quantity schedule.",
-      "alt": "Residential floor plan marked up for plumbing quantity take-off with an item count schedule"
     },
     {
       "id": "office-composite-duct-plan",

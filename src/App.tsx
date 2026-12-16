@@ -224,7 +224,7 @@ function NotFound() {
   );
 }
 
-function NdaPanel({ className = "" }: { className?: string }) {
+function NdaPanel({ className = "", note }: { className?: string; note?: string }) {
   const { c } = useC();
   return (
     <div className={`engineering-grid relative flex items-center justify-center overflow-hidden bg-linear-to-br from-surface via-card to-background ${className}`}>
@@ -235,7 +235,7 @@ function NdaPanel({ className = "" }: { className?: string }) {
           <Lock className="h-6 w-6" />
         </span>
         <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">{c.projectPage.ndaLabel}</p>
-        <p className="mt-3 text-[17px] font-semibold leading-[1.65] text-foreground">{c.projectPage.ndaNote}</p>
+        <p className="mt-3 text-[17px] font-semibold leading-[1.65] text-foreground">{note ?? c.projectPage.ndaNote}</p>
       </div>
     </div>
   );
@@ -249,7 +249,7 @@ function ProjectCard({ index }: { index: number }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
       <Link to="/projects/$slug" params={{ slug: p.slug }} className={`${p.drawingsWithheld ? "" : "drawing-frame "}relative block aspect-[16/10] overflow-hidden border-b border-border`}>
         {p.drawingsWithheld || !cover ? (
-          <NdaPanel className="h-full w-full" />
+          <NdaPanel className="h-full w-full" note={p.drawingsWithheld ? undefined : c.projectPage.drawingsOnlyNdaNote} />
         ) : (
           <img src={cover.file} alt={cover.alt} loading="lazy" className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-[1.035]" />
         )}
@@ -304,7 +304,6 @@ const SHOWCASE_DRAWING_IDS = [
   "pharma-stair-fan-duct-isometric",
   "fm200-room-overview",
   "pharma-chw-duct-combined-support",
-  "plumbing-quantity-takeoff",
   "pharma-rooftop-ahu-section",
   "office-composite-duct-plan",
   "pharma-stair-core-model",
@@ -886,9 +885,9 @@ function ProjectDetail() {
             </>
           )}
         </Reveal>
-        {p.drawingsWithheld ? (
+        {p.drawingsWithheld || !cover ? (
           <Reveal delay={100}>
-            <NdaPanel className="aspect-[16/10] w-full rounded-xl border border-border shadow-xl" />
+            <NdaPanel className="aspect-[16/10] w-full rounded-xl border border-border shadow-xl" note={p.drawingsWithheld ? undefined : c.projectPage.drawingsOnlyNdaNote} />
           </Reveal>
         ) : (
           cover && (
@@ -906,7 +905,7 @@ function ProjectDetail() {
           ["Project type", p.buildingType],
           ["Category", p.category],
           ["Software", "software" in p ? (p.software ?? []).join(", ") : "—"],
-          ["Documentation", p.drawingsWithheld ? "Withheld (NDA)" : "Drawings & details below"],
+          ["Documentation", p.drawingsWithheld || !cover ? "Withheld (NDA)" : "Drawings & details below"],
         ].map(([label, value]) => (
           <div key={label} className="bg-card p-5">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
@@ -915,7 +914,7 @@ function ProjectDetail() {
         ))}
       </div>
 
-      {!p.drawingsWithheld && (
+      {!p.drawingsWithheld && items.length > 0 && (
         <>
           <Ed k="projectPage.drawingsHeading" as="h2" className="mb-7 mt-14 block text-3xl font-bold tracking-tight sm:text-4xl" />
           <DrawingGrid items={items} />

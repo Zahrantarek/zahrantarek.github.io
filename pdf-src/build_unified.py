@@ -300,7 +300,10 @@ qto_rows = ''.join(f'<tr><td>{x}</td></tr>' for x in
 add(p['title'], proj_header('quantity-take-off', 5) +
     f'<p class="lead" style="margin:4mm 0 0;max-width:235mm">{esc(p["summary"])}</p>' +
     '<div class="grid" style="grid-template-columns:1.5fr 1fr;margin-top:6mm">' +
-    dfig('plumbing-quantity-takeoff', 72) +
+    ('<div style="border:1px dashed #006CB4;border-radius:4mm;background:#E6EEF5;min-height:82mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5mm;text-align:center;padding:8mm">'
+     '<div style="width:17mm;height:17mm;border:1px solid #006CB4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:\'IBM Plex Mono\';font-size:11pt;font-weight:600;color:#0059A7">NDA</div>'
+     f'<p class="eyebrow" style="margin:0">{esc(c["projectPage"]["ndaLabel"])}</p>'
+     f'<p style="font-family:\'Sora\';font-weight:600;font-size:15pt;margin:0;max-width:110mm">{esc(c["projectPage"]["drawingsOnlyNdaNote"])}</p></div>') +
     '<div>' +
     f'<div class="card"><h3 class="label">{esc(c["projectPage"]["scopeOfWorkLabel"])}</h3>{tick(p["scopeItems"])}</div>' +
     f'<div class="card" style="margin-top:5mm"><h3 class="label">{esc(c["projectPage"]["responsibilitiesLabel"])}</h3>{tick(p["responsibilities"])}'
