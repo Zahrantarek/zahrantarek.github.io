@@ -3,16 +3,16 @@
     "url": "https://zahrantarek.github.io",
     "brandMark": "ZT",
     "brandName": "Zahran Tarek",
-    "brandRole": "Mechanical BIM/VDC"
+    "brandRole": "Mechanical BIM"
   },
   "pages": {
     "home": {
-      "title": "Zahran Tarek | Mechanical BIM/VDC Engineer",
-      "description": "Portfolio of Zahran Tarek, Mechanical BIM/VDC Engineer in Cairo: Revit MEP modeling, multidisciplinary coordination, HVAC, plumbing and fire-protection documentation, shop drawings and clash resolution."
+      "title": "Zahran Tarek | Mechanical BIM Engineer",
+      "description": "Portfolio of Zahran Tarek, Mechanical BIM Engineer in Cairo: Revit MEP modeling, multidisciplinary coordination, HVAC, plumbing and fire-protection documentation, shop drawings and clash resolution."
     },
     "about": {
       "title": "About | Zahran Tarek",
-      "description": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery."
+      "description": "Mechanical BIM Engineer with three years of experience across MEP site installation, mechanical technical office work and BIM delivery."
     },
     "projects": {
       "title": "Projects | Zahran Tarek",
@@ -24,11 +24,11 @@
     },
     "skills": {
       "title": "Skills | Zahran Tarek",
-      "description": "BIM/VDC and engineering skills: Revit MEP, model coordination, LOD 400 modeling, HVAC, plumbing, fire protection, shop drawings and quantity take-off."
+      "description": "BIM and engineering skills: Revit MEP, model coordination, LOD 400 modeling, HVAC, plumbing, fire protection, shop drawings and quantity take-off."
     },
     "contact": {
       "title": "Contact | Zahran Tarek",
-      "description": "Contact details for Zahran Tarek, Mechanical BIM/VDC Engineer based in Cairo, Egypt."
+      "description": "Contact details for Zahran Tarek, Mechanical BIM Engineer based in Cairo, Egypt."
     },
     "notFound": {
       "title": "Page not found | Zahran Tarek",
@@ -69,7 +69,7 @@
     "themeLabel": "Toggle color theme"
   },
   "footer": {
-    "line1": "Zahran Tarek, Mechanical BIM/VDC Engineer",
+    "line1": "Zahran Tarek, Mechanical BIM Engineer",
     "line2": "HVAC, Firefighting and Plumbing · Cairo, Egypt",
     "note": "Client and company details are removed from drawings.",
     "emailLabel": "Email",
@@ -78,11 +78,11 @@
   },
   "profile": {
     "name": "Zahran Tarek",
-    "title": "Mechanical BIM/VDC Engineer",
+    "title": "Mechanical BIM Engineer",
     "subtitle": "HVAC, Firefighting and Plumbing",
     "photo": "/images/zahran-tarek.svg",
-    "photoAlt": "Portrait of Zahran Tarek, Mechanical BIM/VDC Engineer",
-    "intro": "Mechanical BIM/VDC Engineer with three years of experience across MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems.",
+    "photoAlt": "Portrait of Zahran Tarek, Mechanical BIM Engineer",
+    "intro": "Mechanical BIM Engineer with three years of experience across MEP site installation, mechanical technical office work, and BIM delivery. I develop coordinated Revit MEP models and construction documentation for HVAC, plumbing, and fire-protection systems.",
     "education": "B.Sc. Mechanical Engineering, Modern Academy for Engineering, 2024",
     "location": "Cairo, Egypt",
     "phone": "+20 115 516 9314",
@@ -94,7 +94,7 @@
     "pdfDownloadName": "Zahran_Tarek_Portfolio.pdf"
   },
   "home": {
-    "eyebrow": "Mechanical BIM/VDC portfolio",
+    "eyebrow": "Mechanical BIM portfolio",
     "primaryButton": "View projects",
     "pdfButton": "Download PDF portfolio",
     "contactButton": "Contact",
@@ -142,7 +142,7 @@
   },
   "experience": {
     "eyebrow": "Experience",
-    "heading": "Site, technical office, then BIM/VDC delivery.",
+    "heading": "Site, technical office, then BIM delivery.",
     "items": [
       {
         "role": "Mechanical BIM Engineer",
@@ -161,37 +161,6 @@
         "company": "Marine MEP contractor",
         "period": "Jun 2023 — Jun 2024",
         "text": "Mechanical installation supervision and field coordination — the buildability check behind every model since."
-      }
-    ]
-  },
-  "vdc": {
-    "eyebrow": "Virtual Design & Construction",
-    "heading": "Coordination that resolves clashes before site.",
-    "text": "HVAC, plumbing and fire protection — coordinated crossing by crossing, clash-checked, and documented ready for construction.",
-    "items": [
-      {
-        "title": "Multidisciplinary model coordination",
-        "text": "Federated mechanical models coordinated against architectural, structural and electrical packages in weekly coordination cycles."
-      },
-      {
-        "title": "HVAC & plumbing coordination",
-        "text": "Ductwork, chilled-water, refrigerant and drainage routing resolved in shared ceiling voids and risers."
-      },
-      {
-        "title": "Structural clash detection & resolution",
-        "text": "Services checked against beams, slabs and footings, with rerouting proposed and documented — not just reported."
-      },
-      {
-        "title": "Underground plumbing coordination",
-        "text": "Every pipe invert checked where it passes a footing; clashing runs highlighted, solutions shown in a clash-free set."
-      },
-      {
-        "title": "Builders' work & penetrations",
-        "text": "Drainage sleeve setting-out and penetration layouts issued for structural coordination."
-      },
-      {
-        "title": "Model QA/QC & documentation",
-        "text": "Coordinated shop drawings, schedules and quantity take-offs checked before issue."
       }
     ]
   },

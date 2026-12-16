@@ -549,27 +549,6 @@ function Home() {
         </div>
       </section>
 
-      <section id="vdc" className="border-y border-border bg-navy text-white">
-        <div className={`${wrap} py-20 lg:py-24`}>
-          <Reveal>
-            <div className="max-w-3xl">
-              <Ed k="vdc.eyebrow" as="p" className="block font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300" />
-              <Ed k="vdc.heading" as="h2" className="mt-3 block text-4xl font-bold leading-tight text-white sm:text-5xl" />
-              <Ed k="vdc.text" as="p" className="mt-5 block leading-8 text-slate-300" />
-            </div>
-          </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
-            {c.vdc.items.map((_, i) => (
-              <div key={i} className="bg-navy p-7">
-                <span className="font-mono text-sm font-bold text-sky-300">{String(i + 1).padStart(2, "0")}</span>
-                <Ed k={`vdc.items.${i}.title`} as="h3" className="mt-4 block text-xl font-bold leading-snug" />
-                <Ed k={`vdc.items.${i}.text`} as="p" className="mt-3 block text-sm leading-7 text-slate-300" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="experience" className={`${wrap} py-20 lg:py-24`}>
         <Reveal>
           <Ed k="experience.eyebrow" as="p" className={eyebrow} />

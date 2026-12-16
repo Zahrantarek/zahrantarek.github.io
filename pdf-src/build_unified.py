@@ -162,20 +162,7 @@ add('About', f'''
 contents_idx = len(pages)
 add('Projects', 'CONTENTS_PLACEHOLDER')
 
-# ---------- 4 VDC ----------
-v = c['vdc']
-vdc_cards = ''.join(
-    f'<div style="background:#FCFEFF;border:1px solid #CBD6E0;border-radius:4mm;padding:6mm"><div style="font-family:\'IBM Plex Mono\';font-size:10pt;font-weight:600;color:#0059A7">{i+1:02d}</div>'
-    f'<h3 style="margin:3.5mm 0 2.5mm">{esc(x["title"])}</h3>'
-    f'<p style="color:#324152;font-size:9.5pt;line-height:1.6;margin:0">{esc(x["text"])}</p></div>'
-    for i, x in enumerate(v['items']))
-add('Virtual Design & Construction', f'''
-<p class="eyebrow">{esc(v['eyebrow'])}</p>
-<h2 style="max-width:190mm">{esc(v['heading'])}</h2>
-<p class="lead" style="margin:5mm 0 0;max-width:190mm">{esc(v['text'])}</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:9mm">{vdc_cards}</div>''', navy=True)
-
-# ---------- 5 Experience + BIM Development ----------
+# ---------- 4 Experience + BIM Development ----------
 e = c['experience']; b = c['bimDevelopment']
 exp_rows = ''.join(
     f'<div style="display:grid;grid-template-columns:42mm 1fr;gap:8mm;padding:4.5mm 0;border-bottom:1px solid #CBD6E0">'
@@ -197,7 +184,7 @@ add('Experience', f'''
 </div>
 <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:6mm">{bim_cards}</div>''')
 
-# ---------- 6 Core capabilities + How I work ----------
+# ---------- 5 Core capabilities + How I work ----------
 h = c['home']
 cap_groups = ''
 for heading, items in [(h['bimColumnHeading'], c['skillsPage']['bim'][:4]),

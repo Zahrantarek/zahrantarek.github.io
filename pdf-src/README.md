@@ -7,9 +7,9 @@ IBM Plex Mono labels; all pages off-white).
 - `build_unified.py` — generates `unified.html` from `src/content.json` and
   `assets/`; wording (Scope of Work, Responsibilities, Software Used) comes
   verbatim from the website content.
-- `unified.html` — generated 24-page A4 landscape document. The two
+- `unified.html` — generated 23-page A4 landscape document. The two
   Multi-Unit Residential projects are confidential: text only with the NDA
-  note, no drawings embedded. Title throughout: Mechanical BIM/VDC Engineer.
+  note, no drawings embedded. Title throughout: Mechanical BIM Engineer.
 - `assets/` — PDF images derived from the website and original portfolio
   evidence (binary; kept locally, not in the text snapshot).
 - `fonts/` — Sora, Inter and IBM Plex Mono woff2 (binary; kept locally).
