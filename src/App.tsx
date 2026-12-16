@@ -539,9 +539,9 @@ function Home() {
           </div>
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {/* Home shows only projects with drawings; confidential (NDA)
-              projects are listed on the Projects page only. */}
-          {c.projects.map((p, i) => ({ p, i })).filter(({ p }) => !p.drawingsWithheld).map(({ p, i }) => (
+          {/* Home shows all projects; confidential (NDA) projects show
+              their NDA panel instead of drawings. */}
+          {c.projects.map((p, i) => ({ p, i })).map(({ p, i }) => (
             <Reveal key={p.slug} delay={i * 70} className="h-full">
               <ProjectCard index={i} />
             </Reveal>
