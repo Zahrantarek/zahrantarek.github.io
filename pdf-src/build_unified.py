@@ -99,7 +99,7 @@ def opener(slug, num, cover_h=78):
     p = P[slug]
     starts[slug] = len(pages) + 1
     body = proj_header(slug, num) + f'<p class="lead" style="margin:4mm 0 0;max-width:235mm">{esc(p["summary"])}</p>'
-    body += '<div class="grid" style="grid-template-columns:1fr 1.25fr 1.35fr;margin-top:6mm">'
+    body += '<div class="grid" style="grid-template-columns:1fr 1.25fr 1.35fr;margin-top:4mm">'
     body += f'<div class="card"><h3 class="label">{esc(c["projectPage"]["scopeOfWorkLabel"])}</h3>{tick(p["scopeItems"])}</div>'
     body += f'<div class="card"><h3 class="label">{esc(c["projectPage"]["responsibilitiesLabel"])}</h3>{tick(p["responsibilities"])}</div>'
     body += '<div>' + dfig(p['cover'], cover_h)
@@ -212,15 +212,30 @@ add('Core capabilities', f'''
 <p class="eyebrow">{esc(h['capabilitiesEyebrow'])}</p>
 <h2 style="font-size:26pt">{esc(h['capabilitiesHeading'])}</h2>
 <p class="lead" style="margin:4mm 0 0;max-width:230mm">{esc(h['capabilitiesText'])}</p>
-<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:7mm">{cap_groups}</div>
-<p class="eyebrow" style="margin-top:10mm">{esc(h['workflowEyebrow'])}</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:5mm">{cap_groups}</div>
+<p class="eyebrow" style="margin-top:6mm">{esc(h['workflowEyebrow'])}</p>
 <div style="display:flex;gap:10mm;align-items:baseline">
  <h2 style="font-size:22pt;flex:none">{esc(h['workflowHeading'])}</h2>
  <p class="lead" style="margin:0">{esc(h['workflowText'])}</p>
 </div>
-<div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:6mm">{focus}</div>''')
+<div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:4mm">{focus}</div>''')
 
 # ---------- Projects ----------
+# NDA text pages
+def nda(slug, num):
+    starts[slug] = len(pages) + 1
+    p = P[slug]
+    add(p['title'], proj_header(slug, num) +
+        f'<p class="lead" style="margin:4mm 0 0;max-width:220mm">{esc(p["summary"])}</p>' +
+        f'''<div style="border:1px dashed #006CB4;border-radius:4mm;background:#E6EEF5;padding:6mm 8mm;margin-top:5mm;display:flex;gap:7mm;align-items:center">
+         <div style="flex:none;width:17mm;height:17mm;border:1px solid #006CB4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11pt;font-weight:600;color:#0059A7">NDA</div>
+         <div><p class="eyebrow" style="margin:0 0 2mm">{esc(c['projectPage']['ndaLabel'])}</p>
+         <p style="font-family:'Sora';font-weight:600;font-size:15pt;margin:0">{esc(c['projectPage']['ndaNote'])}</p></div></div>''' +
+        '<div class="grid" style="grid-template-columns:1fr 1.35fr 0.8fr;margin-top:5mm">' +
+        f'<div class="card" style="min-height:64mm"><h3 class="label">{esc(c["projectPage"]["scopeOfWorkLabel"])}</h3>{tick(p["scopeItems"])}</div>' +
+        f'<div class="card" style="min-height:64mm"><h3 class="label">{esc(c["projectPage"]["responsibilitiesLabel"])}</h3>{tick(p["responsibilities"])}</div>' +
+        f'<div class="card" style="min-height:64mm"><h3 class="label">{esc(c["projectPage"]["softwareLabel"])}</h3>{chips(p["software"])}</div>' +
+        '</div>')
 # Rovan Pharma opener + evidence
 opener('pharmaceutical-facility', 1, cover_h=72)
 add('Rovan Pharma', proj_header('pharmaceutical-facility', 1) +
@@ -234,12 +249,12 @@ valve_rows = ''.join(f'<tr><td>{x}</td></tr>' for x in
     ['Gate valve', 'Balancing valve', 'Two-way valve', 'Flexible connection',
      'Strainer', 'Drain valve', 'Thermometer', 'Pressure gauge'])
 add('Rovan Pharma', proj_header('pharmaceutical-facility', 1) +
-    '<div class="grid" style="grid-template-columns:1.25fr 1.25fr 0.8fr;margin-top:6mm">' +
-    fig('old-ahu-threaded', 'Threaded connection detail', 'Two-way, balancing, gate and bypass valves.', 54) +
-    fig('old-ahu-welded', 'Welded connection detail', 'Valve train, pipe sizes and accessories at the AHU connection.', 54) +
+    '<div class="grid" style="grid-template-columns:1.25fr 1.25fr 0.8fr;margin-top:5mm">' +
+    fig('old-ahu-threaded', 'Threaded connection detail', 'Two-way, balancing, gate and bypass valves.', 47) +
+    fig('old-ahu-welded', 'Welded connection detail', 'Valve train, pipe sizes and accessories at the AHU connection.', 47) +
     f'<div><table class="data-table"><tr><th>Valve set per AHU</th></tr>{valve_rows}</table></div></div>' +
-    '<div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:5mm">' +
-    dfig('pharma-chw-duct-combined-support', 34) +
+    '<div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:4mm">' +
+    dfig('pharma-chw-duct-combined-support', 27) +
     notes([('What the details resolve', 'Valve order, support positions and service connections that a plan view cannot show, with a repeatable arrangement per unit.')], 1) + '</div>')
 add('Rovan Pharma', proj_header('pharmaceutical-facility', 1) +
     '<div class="grid" style="grid-template-columns:1.65fr 1fr;margin-top:6mm">' +
@@ -328,24 +343,10 @@ add('Azizi Project', proj_header('azizi-project', 6) +
     dfig('duct-weight-straight-duct-1', 66) + '</div>')
 add('Azizi Project', proj_header('azizi-project', 6) +
     '<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6mm">' +
-    dfig('duct-weight-reducer', 56) + dfig('duct-weight-take-off', 56) +
-    dfig('duct-weight-elbow-90', 56) + dfig('duct-weight-end-cap', 56) + '</div>')
+    dfig('duct-weight-reducer', 51) + dfig('duct-weight-take-off', 51) +
+    dfig('duct-weight-elbow-90', 51) + dfig('duct-weight-end-cap', 51) + '</div>')
 
-# NDA text pages
-def nda(slug, num):
-    starts[slug] = len(pages) + 1
-    p = P[slug]
-    add(p['title'], proj_header(slug, num) +
-        f'<p class="lead" style="margin:4mm 0 0;max-width:220mm">{esc(p["summary"])}</p>' +
-        f'''<div style="border:1px dashed #006CB4;border-radius:4mm;background:#E6EEF5;padding:7mm 8mm;margin-top:7mm;display:flex;gap:7mm;align-items:center">
-         <div style="flex:none;width:17mm;height:17mm;border:1px solid #006CB4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11pt;font-weight:600;color:#0059A7">NDA</div>
-         <div><p class="eyebrow" style="margin:0 0 2mm">{esc(c['projectPage']['ndaLabel'])}</p>
-         <p style="font-family:'Sora';font-weight:600;font-size:15pt;margin:0">{esc(c['projectPage']['ndaNote'])}</p></div></div>''' +
-        '<div class="grid" style="grid-template-columns:1fr 1.35fr 0.8fr;margin-top:7mm">' +
-        f'<div class="card" style="min-height:72mm"><h3 class="label">{esc(c["projectPage"]["scopeOfWorkLabel"])}</h3>{tick(p["scopeItems"])}</div>' +
-        f'<div class="card" style="min-height:72mm"><h3 class="label">{esc(c["projectPage"]["responsibilitiesLabel"])}</h3>{tick(p["responsibilities"])}</div>' +
-        f'<div class="card" style="min-height:72mm"><h3 class="label">{esc(c["projectPage"]["softwareLabel"])}</h3>{chips(p["software"])}</div>' +
-        '</div>')
+# NDA residential projects last (07/08), as on the live website
 nda('residential-plumbing', 7)
 nda('apartment-hvac-duct-set', 8)
 
@@ -380,7 +381,7 @@ for i, slug in enumerate(order):
     p = P[slug]; s, en = ranges[slug]
     pg = f'{s:02d}' if s == en else f'{s:02d}–{en:02d}'
     nda_note = f'<div style="font-size:8.5pt;color:#5A6B7C;margin-top:1mm">{esc(c["projectPage"]["ndaNote"])}</div>' if p['drawingsWithheld'] else ''
-    rows += f'''<div style="display:grid;grid-template-columns:14mm 1fr auto auto;gap:6mm;align-items:center;padding:2.3mm 0;border-bottom:1px solid #CBD6E0">
+    rows += f'''<div style="display:grid;grid-template-columns:14mm 1fr auto auto;gap:6mm;align-items:center;padding:1.6mm 0;border-bottom:1px solid #CBD6E0">
      <span style="font-family:'IBM Plex Mono';font-size:10pt;font-weight:600;color:#0059A7">{i+1:02d}</span>
      <div><div style="font-family:'Sora';font-weight:600;font-size:12.5pt">{esc(p['title'])}</div>
      <div style="font-size:9pt;color:#5A6B7C">{esc(p['buildingType'])}</div>{nda_note}</div>
@@ -391,7 +392,7 @@ contents_body = f'''
 <p class="eyebrow">{esc(pp['eyebrow'])}</p>
 <h2>{esc(pp['heading'])}</h2>
 <p class="lead" style="margin:4mm 0 0;max-width:220mm">{esc(pp['intro'])}</p>
-<div style="border-top:1px solid #CBD6E0;margin-top:7mm">{rows}</div>'''
+<div style="border-top:1px solid #CBD6E0;margin-top:5mm">{rows}</div>'''
 pages[contents_idx] = (pages[contents_idx][0], contents_body, False)
 
 total = len(pages)
