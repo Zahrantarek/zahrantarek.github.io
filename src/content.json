@@ -613,15 +613,6 @@
       "alt": "3D stair core model with roof, second, first and ground floor levels and elevations"
     },
     {
-      "id": "pharma-stair-pressurization-esp",
-      "project": "pharmaceutical-facility",
-      "tag": "hvac",
-      "file": "/images/pharma-stair-pressurization-esp.webp",
-      "title": "Stair pressurization and ESP calculation",
-      "description": "Stair pressurization airflow calculation and duct-system pressure loss build-up with the calculated external static pressure.",
-      "alt": "Tables of stair pressurization airflow and duct-system pressure loss for fan selection"
-    },
-    {
       "id": "kitchen-main-level-ventilation",
       "project": "commercial-kitchen",
       "tag": "hvac",

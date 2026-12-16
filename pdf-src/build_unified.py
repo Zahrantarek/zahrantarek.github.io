@@ -253,12 +253,9 @@ add('Rovan Pharma', proj_header('pharmaceutical-facility', 1) +
            ('Leakage from pressure difference', 'Door leakage derived from the leakage area and the room pressure difference.'),
            ('Airflow closure', 'Supply, return, outdoor, exhaust and transfer airflows balanced for the air handling unit.')]))
 add('Rovan Pharma', proj_header('pharmaceutical-facility', 1) +
-    '<div class="grid" style="grid-template-columns:0.85fr 1.15fr 1.3fr;margin-top:6mm">' +
+    '<div class="grid" style="grid-template-columns:0.85fr 1.15fr;margin-top:6mm">' +
     dfig('pharma-stair-core-model', 88) +
-    dfig('pharma-stair-fan-duct-isometric', 88) +
-    dfig('pharma-stair-pressurization-esp', 88) + '</div>' +
-    notes([('Method', 'Pressurization airflow calculated for closed-door leakage and open-door conditions.'),
-           ('External static pressure', 'Duct-system pressure losses calculated to select the pressurization fans.')], 2))
+    dfig('pharma-stair-fan-duct-isometric', 88) + '</div>')
 
 # Kitchen
 opener('commercial-kitchen', 2, cover_h=72)
