@@ -34,8 +34,10 @@ export const baseContent: Content = base;
 export function counts(c: Content) {
   const projects = c.projects.length;
   const drawings = c.drawings.length;
-  const disciplines = new Set(c.drawings.map((d) => d.tag)).size;
-  return { projects, drawings, disciplines } as Record<string, number>;
+  // Work categories are the project categories (the Projects-page filters),
+  // not the gallery drawing tags: withheld projects have no drawings shown.
+  const categories = new Set(c.projects.map((p) => p.category)).size;
+  return { projects, drawings, categories } as Record<string, number>;
 }
 
 export function drawingsOf(c: Content, slug: string) {

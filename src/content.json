@@ -71,7 +71,7 @@
   "footer": {
     "line1": "Zahran Tarek, Mechanical BIM/VDC Engineer",
     "line2": "HVAC, Firefighting and Plumbing · Cairo, Egypt",
-    "note": "Client and company details are removed from drawings; named projects are shown with approval.",
+    "note": "Client and company details are removed from drawings.",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "pdfLabel": "PDF portfolio"
@@ -104,14 +104,14 @@
     "metrics": [
       {
         "kind": "projects",
-        "label": "Projects shown"
+        "label": "Projects in portfolio"
       },
       {
-        "kind": "disciplines",
+        "kind": "categories",
         "label": "Work categories"
       }
     ],
-    "featuredEyebrow": "All projects",
+    "featuredEyebrow": "Selected projects",
     "featuredHeading": "Selected mechanical BIM work, coordinated for construction.",
     "viewAllLink": "View all {projects} projects",
     "projectLink": "View project",
@@ -125,9 +125,7 @@
     "experienceLabel": "Years of experience",
     "marquee": [
       "Autodesk Revit",
-      "Navisworks",
       "Autodesk AutoCAD",
-      "Autodesk Construction Cloud",
       "Bluebeam",
       "PlanSwift",
       "HVAC",
