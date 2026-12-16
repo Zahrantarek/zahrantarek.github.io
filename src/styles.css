@@ -83,10 +83,15 @@ html[data-theme="dark"] {
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee 36s linear infinite; }
 .marquee-track:hover { animation-play-state: paused; }
+/* Showcase slides start fully zoomed out (whole picture visible) and
+   zoom in slowly and gently over the 3s each slide is shown. */
+@keyframes showcase-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+.showcase-zoom { animation: showcase-zoom 3000ms linear forwards; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track { animation: none; }
+  .showcase-zoom { animation: none; }
 }
 [data-edit-active="true"] { outline: 1px dashed color-mix(in oklch, var(--color-primary) 70%, transparent); outline-offset: 2px; cursor: text; min-width: 1ch; }
 [data-edit-active="true"]:focus { outline: 2px solid var(--color-primary); background: color-mix(in oklch, var(--color-primary) 12%, transparent); }

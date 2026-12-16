@@ -384,7 +384,7 @@ function HeroShowcase() {
           <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
         </span>
       </div>
-      <div className="drawing-frame relative aspect-[5/4] w-full overflow-hidden bg-navy sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[5/4]">
+      <div className="drawing-frame relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[5/4]">
         <div
           className={`flex h-full w-full ${transitionEnabled && !reducedMotion ? "transition-transform duration-700 ease-out" : ""}`}
           style={{ transform: `translateX(-${position * 100}%)` }}
@@ -412,13 +412,13 @@ function HeroShowcase() {
                   loading={slideIndex === 0 ? "eager" : "lazy"}
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   decoding="async"
-                  className={`h-full w-full object-cover object-center transition-transform duration-[3000ms] ease-out ${isActive && !reducedMotion ? "scale-[1.03]" : "scale-100"}`}
+                  style={isActive && paused ? { animationPlayState: "paused" } : undefined}
+                  className={`h-full w-full object-contain object-center p-3 sm:p-4 ${isActive && !reducedMotion ? "showcase-zoom" : ""}`}
                 />
               </Link>
             );
           })}
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-linear-to-t from-navy/45 to-transparent" />
       </div>
 
       <div className="absolute bottom-4 right-4 z-30 flex items-center gap-4 rounded-full bg-navy/70 py-2 pl-4 pr-3 shadow-lg shadow-black/25 backdrop-blur sm:bottom-6 sm:right-6">
